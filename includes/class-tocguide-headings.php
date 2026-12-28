@@ -405,7 +405,7 @@ class TOCguide_Headings {
 				 * children's text in innerHTML too, so reading it here would
 				 * double-count that text; recursion below handles those children.
 				 */
-				$text = trim( wp_strip_all_tags( $html ) );
+				$text = self::plain_text( $html );
 				if ( '' !== $text ) {
 					$flat[] = array(
 						'type' => 'content',
@@ -418,6 +418,17 @@ class TOCguide_Headings {
 				self::flatten_content( $block['innerBlocks'], $flat );
 			}
 		}
+	}
+
+	/**
+	 * Strip tags, keeping the last word of one line, paragraph, or list item
+	 * apart from the first word of the next.
+	 *
+	 * @param string $html HTML.
+	 * @return string
+	 */
+	private static function plain_text( $html ) {
+		return trim( wp_strip_all_tags( (string) preg_replace( self::BLOCK_TAG, ' $0', $html ) ) );
 	}
 
 	/**
@@ -434,7 +445,8 @@ class TOCguide_Headings {
 		$parts = array();
 
 		// Elementor: walk the element tree, collecting heading + rich-text content.
-		$el_raw = get_post_meta( (int) $post_id, '_elementor_data', true );
+		// Data left behind by a post that no longer uses Elementor is ignored, as in get_all().
+		$el_raw = 'builder' === get_post_meta( (int) $post_id, '_elementor_edit_mode', true ) ? get_post_meta( (int) $post_id, '_elementor_data', true ) : '';
 		if ( ! empty( $el_raw ) && is_string( $el_raw ) ) {
 			$elements = json_decode( $el_raw, true );
 			if ( is_array( $elements ) ) {
@@ -494,8 +506,7 @@ class TOCguide_Headings {
 	private static function flatten_html_to_sequence( $html, &$flat ) {
 		$parts = preg_split( '/(<h[1-6](?:\s[^>]*)?>.*?<\/h[1-6]>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 		foreach ( (array) $parts as $i => $part ) {
-			// The space keeps the last word of one paragraph or list item apart from the next.
-			$text = trim( wp_strip_all_tags( (string) preg_replace( self::BLOCK_TAG, ' $0', $part ) ) );
+			$text = self::plain_text( $part );
 			if ( '' === $text ) {
 				continue;
 			}
