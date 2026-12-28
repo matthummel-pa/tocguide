@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/matthummel-pa/tocguide/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/matthummel-pa/tocguide/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 1.7.0" src="https://img.shields.io/badge/version-1.7.0-1650b8">
+  <img alt="Version 1.8.0" src="https://img.shields.io/badge/version-1.8.0-1650b8">
   <img alt="WordPress 6.6 or later" src="https://img.shields.io/badge/WordPress-6.6%2B-1650b8">
   <img alt="PHP 7.4 or later" src="https://img.shields.io/badge/PHP-7.4%2B-1650b8">
   <img alt="License: GPLv2 or later" src="https://img.shields.io/badge/license-GPLv2%2B-15803d">
@@ -49,11 +49,19 @@ To leave a heading out, give it the CSS class `no-toc`.
 <table>
   <tr>
     <td width="50%"><img src="docs/assets/screens/editor.webp" alt="The WordPress editor with a Table of Contents block selected and its heading level settings open in the sidebar."></td>
-    <td width="50%"><img src="docs/assets/screens/design.webp" alt="The Design tab in TOCguide settings, with style choices on the left and a live outline preview on the right."></td>
+    <td width="50%"><img src="docs/assets/screens/design.webp" alt="The style editor in TOCguide settings, with presets and colors on the left and a live preview of a sample article on the right."></td>
   </tr>
   <tr>
     <td>Block settings in the editor</td>
-    <td>Site-wide design settings</td>
+    <td>Style editor with a live preview</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/screens/fixed-left.webp" alt="A blog post with a dark outline fixed on the left. The section being read is highlighted."></td>
+    <td width="50%"><img src="docs/assets/screens/styled.webp" alt="An outline with Roman numerals, a read time for each section, and a blue gradient border."></td>
+  </tr>
+  <tr>
+    <td>Fixed left keeps the outline beside the post</td>
+    <td>Roman numerals, section read times, and a gradient border</td>
   </tr>
 </table>
 

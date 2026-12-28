@@ -83,6 +83,48 @@ export function filterAndNormalize( headings, levels ) {
 	} ) );
 }
 
+const ROMAN = [
+	[ 'M', 1000 ],
+	[ 'CM', 900 ],
+	[ 'D', 500 ],
+	[ 'CD', 400 ],
+	[ 'C', 100 ],
+	[ 'XC', 90 ],
+	[ 'L', 50 ],
+	[ 'XL', 40 ],
+	[ 'X', 10 ],
+	[ 'IX', 9 ],
+	[ 'V', 5 ],
+	[ 'IV', 4 ],
+	[ 'I', 1 ],
+];
+
+/**
+ * Write a count as a number, letter, or Roman numeral, as PHP does.
+ *
+ * @param {number} count  Count, starting at 1.
+ * @param {string} format Numbering attribute.
+ * @return {string} Label.
+ */
+function formatCount( count, format ) {
+	let label = '';
+	if ( format.endsWith( '-alpha' ) ) {
+		// A to Z, then AA, AB, and so on.
+		for ( let n = count; n > 0; n = Math.floor( ( n - 1 ) / 26 ) ) {
+			label = String.fromCharCode( 65 + ( ( n - 1 ) % 26 ) ) + label;
+		}
+	} else if ( format.endsWith( '-roman' ) ) {
+		let rest = count;
+		ROMAN.forEach( ( [ numeral, value ] ) => {
+			label += numeral.repeat( Math.floor( rest / value ) );
+			rest %= value;
+		} );
+	} else {
+		return String( count );
+	}
+	return format.startsWith( 'lower' ) ? label.toLowerCase() : label;
+}
+
 /**
  * Marker label for one row in a nested preview list.
  *
@@ -92,7 +134,7 @@ export function filterAndNormalize( headings, levels ) {
  * @param {boolean} options.ordered
  * @param {string}  options.numbering
  * @param {boolean} options.hideMarkers
- * @return {string} Empty, "bullet", or a number such as "1.2".
+ * @return {string} Empty, "bullet", or a label such as "1.2", "B", or "iv".
  */
 export function itemMarker( index, parentMarker, options ) {
 	const ordered = !! options.ordered;
@@ -105,7 +147,7 @@ export function itemMarker( index, parentMarker, options ) {
 	if ( ! ordered ) {
 		return 'bullet';
 	}
-	const n = String( index + 1 );
+	const n = formatCount( index + 1, numbering );
 	if ( nested && parentMarker ) {
 		return `${ parentMarker }.${ n }`;
 	}

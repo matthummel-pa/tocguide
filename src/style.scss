@@ -239,6 +239,12 @@
 		position: static;
 		max-height: none;
 	}
+
+	/* Keeps the gradient ring on the outline once it stops being sticky. */
+	.wp-block-tocguide-table-of-contents.is-sticky.has-border-gradient {
+		position: relative;
+		top: auto;
+	}
 }
 
 .wp-block-tocguide-table-of-contents.is-style-minimal,
@@ -288,6 +294,51 @@
 .wp-block-tocguide-table-of-contents.is-style-boxed:not(.has-background):not([style*="--tocguide-bg:"]),
 .wp-block-tocguide-table-of-contents.is-style-card:not(.has-background):not([style*="--tocguide-bg:"]) {
 	color: var(--tocguide-color, #1f2937);
+}
+
+/*
+ * A border chosen in the style editor. It shows on every preset, so the presets
+ * without a box get room for one. A closed outline is only a button, so it gets
+ * none of this.
+ */
+.wp-block-tocguide-table-of-contents.has-border-solid:where(:not(.is-dismissed)) {
+	border: var(--tocguide-border-width, 2px) var(--tocguide-border-style, solid) var(--tocguide-border-color, var(--tocguide-accent));
+}
+
+.wp-block-tocguide-table-of-contents.has-border-gradient {
+	--tocguide-border-gradient: linear-gradient(135deg, var(--tocguide-border-color, var(--tocguide-accent)), var(--tocguide-border-end, color-mix(in srgb, var(--tocguide-accent) 35%, #fff)));
+}
+
+.wp-block-tocguide-table-of-contents.has-border-gradient:where(:not(.is-dismissed)) {
+
+	/* Browsers that cannot cut the ring out get the first color. */
+	border: var(--tocguide-border-width, 2px) solid var(--tocguide-border-color, var(--tocguide-accent));
+
+	@supports (mask-composite: exclude) {
+
+		border: 0;
+
+		/* A ring laid over the edge, so the page still shows through the outline. */
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			padding: var(--tocguide-border-width, 2px);
+			border-radius: inherit;
+			background: var(--tocguide-border-gradient);
+			mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+			pointer-events: none;
+		}
+	}
+
+	&:not(.is-sticky, .is-docked) {
+		position: relative;
+	}
+}
+
+.wp-block-tocguide-table-of-contents:where(.has-border-solid, .has-border-gradient):where(:not(.is-dismissed)):is(.is-style-minimal, .is-style-underline, .tocguide--minimal, .tocguide--underline) {
+	border-radius: var(--tocguide-radius, 8px);
+	padding: var(--tocguide-padding, 1.15rem 1.35rem);
 }
 
 .wp-block-tocguide-table-of-contents.has-shadow-soft {
@@ -469,7 +520,7 @@
 	min-width: 1.25rem;
 	height: 1.25rem;
 	padding: 0 0.28rem;
-	border-radius: 999px;
+	border-radius: var(--tocguide-marker-radius, 999px);
 	background: var(--tocguide-marker-bg, var(--tocguide-accent));
 	color: var(--tocguide-marker-color, #fff);
 	font-size: 0.72em;
@@ -600,7 +651,7 @@
 }
 
 .wp-block-tocguide-table-of-contents.is-marker-square .tocguide__marker {
-	border-radius: 5px;
+	border-radius: var(--tocguide-marker-radius, 5px);
 }
 
 .wp-block-tocguide-table-of-contents.is-marker-plain .tocguide__marker:not(.tocguide__marker--bullet) {
@@ -1077,7 +1128,30 @@
 	display: none;
 }
 
-.wp-block-tocguide-table-of-contents.tocguide.is-compact .tocguide__marker:not(.tocguide__marker--bullet) {
+/* A marker size from the style editor. The box is sized from its own text. */
+.wp-block-tocguide-table-of-contents.tocguide[style*="--tocguide-marker-size:"] .tocguide__marker {
+	font-size: calc(var(--tocguide-marker-size) * 0.6);
+
+	&:not(.tocguide__marker--bullet) {
+		min-width: 1.667em;
+		height: 1.667em;
+		padding-inline: 0.37em;
+	}
+}
+
+.wp-block-tocguide-table-of-contents.tocguide[style*="--tocguide-marker-size:"] .tocguide__marker--bullet {
+	width: 0.6em;
+	min-width: 0.6em;
+	height: 0.6em;
+}
+
+.wp-block-tocguide-table-of-contents.tocguide.is-marker-plain[style*="--tocguide-marker-size:"] .tocguide__marker:not(.tocguide__marker--bullet) {
+	min-width: 0;
+	height: auto;
+	padding: 0;
+}
+
+.wp-block-tocguide-table-of-contents.tocguide.is-compact:not([style*="--tocguide-marker-size:"]) .tocguide__marker:not(.tocguide__marker--bullet) {
 	min-width: 1.05rem;
 	height: 1.05rem;
 	font-size: 0.65em;
@@ -1366,6 +1440,41 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 			color: var(--tocguide-color, inherit) !important; /* stylelint-disable-line declaration-no-important */
 		}
 
+		/* A chosen border replaces the panel's own edge, corners included. Paper
+		   keeps the plain print styles below. */
+		@media screen {
+
+			&.tocguide:is(.has-border-solid, .has-border-gradient) {
+				border-radius: var(--tocguide-radius, 0 1rem 1rem 0);
+
+				&:dir(rtl) {
+					border-radius: var(--tocguide-radius, 1rem 0 0 1rem);
+				}
+			}
+
+			&.tocguide.has-border-solid {
+				border: var(--tocguide-border-width, 3px) var(--tocguide-border-style, solid) var(--tocguide-border-color, var(--tocguide-accent)) !important; /* stylelint-disable-line declaration-no-important */
+			}
+
+			&.tocguide.has-border-gradient {
+				border: var(--tocguide-border-width, 3px) solid var(--tocguide-border-color, var(--tocguide-accent)) !important; /* stylelint-disable-line declaration-no-important */
+
+				@supports (mask-composite: exclude) {
+					border: 0 !important; /* stylelint-disable-line declaration-no-important */
+				}
+
+				/* The panel scrolls, so its border belongs to the background. */
+				&:not(.has-design-colors.is-style-minimal, .has-design-colors.tocguide--minimal) {
+					border: var(--tocguide-border-width, 3px) solid transparent !important; /* stylelint-disable-line declaration-no-important */
+					background: linear-gradient(var(--tocguide-bg, #101820) 0 0) padding-box, var(--tocguide-border-gradient) border-box !important; /* stylelint-disable-line declaration-no-important */
+
+					&::before {
+						content: none;
+					}
+				}
+			}
+		}
+
 		&.is-dismissed {
 			width: max-content;
 			min-width: 10rem;
@@ -1420,6 +1529,10 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 		--tocguide-dock-line: #ccc;
 		--tocguide-dock-field-line: #ccc;
 		--tocguide-dock-marker-bg: transparent;
+
+		&::before {
+			content: none;
+		}
 	}
 }
 

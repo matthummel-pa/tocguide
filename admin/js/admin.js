@@ -284,6 +284,9 @@
 			design_border_color: '--tocguide-border-color',
 			design_border_style: '--tocguide-border-style',
 			design_border_radius: '--tocguide-radius',
+			design_border_end: '--tocguide-border-end',
+			design_marker_radius: '--tocguide-marker-radius',
+			design_marker_size: '--tocguide-marker-size',
 			design_padding: '--tocguide-padding',
 			design_title_color: '--tocguide-title-color',
 			design_icon_color: '--tocguide-icon-color',
@@ -330,6 +333,19 @@
 		const marker = value( 'design_marker_style' );
 		nav.classList.toggle( 'is-marker-square', 'square' === marker );
 		nav.classList.toggle( 'is-marker-plain', 'plain' === marker );
+
+		// A border set on the block itself wins, as on the published page.
+		const ownBorder =
+			own &&
+			( Array.from( nav.style ).some( function ( name ) {
+				return /^border-(top|right|bottom|left)-(width|style|color)$/.test(
+					name
+				);
+			} ) ||
+				nav.classList.contains( 'has-border-color' ) );
+		const fill = ownBorder ? '' : value( 'design_border_fill' );
+		nav.classList.toggle( 'has-border-solid', 'solid' === fill );
+		nav.classList.toggle( 'has-border-gradient', 'gradient' === fill );
 
 		const shadow = value( 'design_shadow' );
 		nav.classList.toggle( 'has-shadow-soft', 'soft' === shadow );

@@ -149,6 +149,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<code>previews="1"</code>
 								<code>density="1"</code>
 								<code>readtime="1"</code>
+								<code>sectiontime="1"</code>
 								<code>progress="1"</code>
 								<code>reactions="1"</code>
 								<code>citations="1"</code>
@@ -377,6 +378,10 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<select name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_numbering]" id="tocguide-auto-numbering">
 									<option value="default" <?php selected( $settings['auto_numbering'], 'default' ); ?>><?php esc_html_e( 'Sequential (1, 2, 3)', 'tocguide' ); ?></option>
 									<option value="nested" <?php selected( $settings['auto_numbering'], 'nested' ); ?>><?php esc_html_e( 'Nested (1, 1.1, 1.1.1)', 'tocguide' ); ?></option>
+									<option value="upper-alpha" <?php selected( $settings['auto_numbering'], 'upper-alpha' ); ?>><?php esc_html_e( 'Letters (A, B, C)', 'tocguide' ); ?></option>
+									<option value="lower-alpha" <?php selected( $settings['auto_numbering'], 'lower-alpha' ); ?>><?php esc_html_e( 'Small letters (a, b, c)', 'tocguide' ); ?></option>
+									<option value="upper-roman" <?php selected( $settings['auto_numbering'], 'upper-roman' ); ?>><?php esc_html_e( 'Roman numerals (I, II, III)', 'tocguide' ); ?></option>
+									<option value="lower-roman" <?php selected( $settings['auto_numbering'], 'lower-roman' ); ?>><?php esc_html_e( 'Small Roman numerals (i, ii, iii)', 'tocguide' ); ?></option>
 								</select>
 								<p class="description"><?php esc_html_e( 'Nested numbering applies when the list is numbered.', 'tocguide' ); ?></p>
 								<label>
@@ -404,6 +409,10 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_two_columns]" value="1" <?php checked( $settings['auto_two_columns'], 1 ); ?>>
 									<?php esc_html_e( 'Two columns (stacks on small screens)', 'tocguide' ); ?>
+								</label><br>
+								<label>
+									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_section_time]" value="1" <?php checked( $settings['auto_section_time'], 1 ); ?>>
+									<?php esc_html_e( 'Reading time beside each section', 'tocguide' ); ?>
 								</label><br>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_underline]" value="1" <?php checked( $settings['auto_underline'], 1 ); ?>>

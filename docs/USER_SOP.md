@@ -83,17 +83,17 @@ If a post already has the block, `[tocguide]`, or the WordPress Table of Content
 
 On/off attributes accept `1`, `true`, `yes`, or `on`.
 
-Layout and behavior: `title`, `showtitle`, `titletag`, `h1`–`h6`, `ordered`, `numbering`, `markers`, `collapsible`, `collapsed`, `close` (default on), `focus` (default off), `sticky`, `fixed` (default off; `fixed="1"` docks on a wide single post or page), `compact`, `columns`, `underline`, `highlight`, `maxheight`, `min` (`-1` uses the site minimum), `smooth` (`inherit`, `on`, or `off`), `style`, `theme` (`inherit`, `exclude`, or `include`).
+Layout and behavior: `title`, `showtitle`, `titletag`, `h1`–`h6`, `ordered`, `numbering` (`default`, `nested`, `upper-alpha`, `lower-alpha`, `upper-roman`, or `lower-roman`; any value except `default` also numbers the list), `markers`, `collapsible`, `collapsed`, `close` (default on), `focus` (default off), `sticky`, `fixed` (default off; `fixed="1"` docks on a wide single post or page), `compact`, `columns`, `underline`, `highlight`, `maxheight`, `min` (`-1` uses the site minimum), `smooth` (`inherit`, `on`, or `off`), `style`, `theme` (`inherit`, `exclude`, or `include`).
 
 Reading Guide: `preview`, `guide`, `previews`, `density`, `readtime`, `progress`, `reactions`, `citations`, `citation` (`apa`, `mla`, `chicago`, `harvard`, or `plain`).
 
-Study tools: `export="1"` (Copy, .md, .doc, Print), `rprogress="1"`, `bookmark="1"` (resume; the button stays hidden until `tocguide-bm-{postId}` holds a heading in this post), `rnotes="1"`.
+Study tools: `export="1"` (Copy, .md, .doc, Print), `rprogress="1"`, `bookmark="1"` (resume; the button stays hidden until `tocguide-bm-{postId}` holds a heading in this post), `rnotes="1"`. Reading time beside each section: `sectiontime="1"`.
 
 ---
 
-## 6. Design settings
+## 6. Style editor
 
-**Settings → TOCguide → Design** sets the style, colours, type size, and spacing. The preview updates as you edit. A whole number such as `15` is saved as `15px`. A small decimal such as `0.95` is saved as `0.95rem`. Font choices are sans-serif or monospace already on the device. Save publishes that look on every outline.
+**Settings → TOCguide → Style editor** sets the style, colours, type size, spacing, borders, and markers. The preview updates as you edit, on a sample article or one of your own posts. **Undo**, **Back to saved**, and **Show saved look** let you try changes before you save. A whole number such as `15` is saved as `15px`. A small decimal such as `0.95` is saved as `0.95rem`. Font choices are sans-serif or monospace already on the device. Save publishes that look on every outline.
 
 ---
 
@@ -119,7 +119,7 @@ On the Heading block: **Advanced → Additional CSS class(es)** → `no-toc` (or
 
 **Styles clash with the theme**
 - Try another preset, or CSS on `.tocguide`, `.tocguide__link`, `.tocguide__link.is-active`.
-- **Settings → TOCguide → Design** can exclude theme list styles. The preview updates as you edit.
+- **Settings → TOCguide → Style editor** can exclude theme list styles. The preview updates as you edit.
 
 **Fixed left stays in the post**
 - The left column applies on a single post or page at 1100px and wider. Archives, the blog index, and smaller screens keep the outline with the content.

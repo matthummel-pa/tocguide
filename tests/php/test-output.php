@@ -81,4 +81,77 @@ class Test_TOCguide_Output extends TOCguide_TestCase {
 		update_post_meta( $post, '_bricks_page_content_2', serialize( array( array( 'name' => 'heading', 'settings' => array( 'text' => 'Injected' ) ) ) ) ); // phpcs:ignore
 		$this->assertSame( array(), TOCguide_Headings::get_all( $post ) );
 	}
+
+	/**
+	 * Reading time per section works without the full guide, and is off by default.
+	 */
+	public function test_section_time_without_the_guide() {
+		$content = $this->heading( 'Long' ) . $this->paragraph( str_repeat( 'word ', 450 ) ) . $this->heading( 'Short' ) . $this->paragraph( 'A few words.' );
+
+		$this->assertStringNotContainsString( 'tocguide__time', $this->view( $this->make_post( '[tocguide]' . $content ) ) );
+
+		$html = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '3', '1' ), $found[1] );
+		$this->assertStringNotContainsString( 'has-guide-mode', $html );
+		$this->assertStringNotContainsString( 'tocguide__total-time', $html );
+
+		$this->set_options(
+			array(
+				'auto_insert'       => 'before',
+				'auto_insert_types' => array( 'post' ),
+				'auto_section_time' => 1,
+			)
+		);
+		$this->assertStringContainsString( '~3&thinsp;min', $this->view( $this->make_post( $content ) ) );
+	}
+
+	/**
+	 * Classic editor posts have no heading blocks and no <p> tags.
+	 */
+	public function test_section_time_in_a_classic_post() {
+		$content = "<h2>Long</h2>\n" . str_repeat( 'word ', 450 ) . "\n\n<h2 class=\"b\">Short</h2>\n<ul><li>One</li><li>Two</li></ul>";
+		$html    = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . "\n\n" . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '3', '1' ), $found[1] );
+	}
+
+	/**
+	 * A skipped heading must not shift the times, and bold text inside a word is one word.
+	 */
+	public function test_classic_section_time_skips_and_counts_words() {
+		$content = '<h2 class="no-toc">Hidden</h2>' . str_repeat( 'word ', 450 )
+			. '<h2>First</h2>' . str_repeat( 'Word<strong>Press</strong> ', 200 )
+			. '<h2>Second</h2><ul>' . str_repeat( '<li>One</li>', 201 ) . '</ul>';
+		$html    = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . "\n\n" . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '1', '2' ), $found[1] );
+	}
+
+	/**
+	 * Words on separate lines are separate words.
+	 */
+	public function test_section_time_counts_words_across_line_breaks() {
+		$content = $this->heading( 'Poem' ) . $this->paragraph( str_repeat( 'word<br>', 201 ) ) . $this->heading( 'End' );
+		$html    = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '2', '1' ), $found[1] );
+	}
+
+	/**
+	 * Data left behind by Elementor is not read once the post stops using it.
+	 */
+	public function test_section_time_ignores_old_elementor_data() {
+		$post = $this->make_post( '[tocguide sectiontime="1"]' . "\n\n<h2>First</h2>\nShort.\n\n<h2>Second</h2>\nShort." );
+		$data = array(
+			array(
+				'elType'     => 'widget',
+				'widgetType' => 'text-editor',
+				'settings'   => array( 'editor' => '<h2>Old</h2><p>' . str_repeat( 'word ', 450 ) . '</p>' ),
+			),
+		);
+		update_post_meta( $post, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $this->view( $post ), $found );
+		$this->assertSame( array( '1', '1' ), $found[1] );
+	}
 }

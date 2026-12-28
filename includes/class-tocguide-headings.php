@@ -14,6 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOCguide_Headings {
 
+	/**
+	 * Matches the attributes of an HTML heading that opts out of the outline.
+	 */
+	private const SKIP_CLASS = '/class=["\'][^"\']*(?:no-toc|tocguide-skip)[^"\']*["\']/i';
+
+	/**
+	 * Matches where a new block of text starts in HTML, as opposed to inline
+	 * formatting inside a word.
+	 */
+	private const BLOCK_TAG = '/<\/?(?:address|article|aside|blockquote|br|caption|dd|div|dl|dt|figcaption|figure|footer|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b/i';
+
 	const SCRIPT_HANDLE = 'tocguide-table-of-contents-view-script';
 	const STYLE_HANDLE  = 'tocguide-table-of-contents-style';
 
@@ -394,7 +405,7 @@ class TOCguide_Headings {
 				 * children's text in innerHTML too, so reading it here would
 				 * double-count that text; recursion below handles those children.
 				 */
-				$text = trim( wp_strip_all_tags( $html ) );
+				$text = self::plain_text( $html );
 				if ( '' !== $text ) {
 					$flat[] = array(
 						'type' => 'content',
@@ -407,6 +418,17 @@ class TOCguide_Headings {
 				self::flatten_content( $block['innerBlocks'], $flat );
 			}
 		}
+	}
+
+	/**
+	 * Strip tags, keeping the last word of one line, paragraph, or list item
+	 * apart from the first word of the next.
+	 *
+	 * @param string $html HTML.
+	 * @return string
+	 */
+	private static function plain_text( $html ) {
+		return trim( wp_strip_all_tags( (string) preg_replace( self::BLOCK_TAG, ' $0', $html ) ) );
 	}
 
 	/**
@@ -423,7 +445,8 @@ class TOCguide_Headings {
 		$parts = array();
 
 		// Elementor: walk the element tree, collecting heading + rich-text content.
-		$el_raw = get_post_meta( (int) $post_id, '_elementor_data', true );
+		// Data left behind by a post that no longer uses Elementor is ignored, as in get_all().
+		$el_raw = 'builder' === get_post_meta( (int) $post_id, '_elementor_edit_mode', true ) ? get_post_meta( (int) $post_id, '_elementor_data', true ) : '';
 		if ( ! empty( $el_raw ) && is_string( $el_raw ) ) {
 			$elements = json_decode( $el_raw, true );
 			if ( is_array( $elements ) ) {
@@ -471,28 +494,28 @@ class TOCguide_Headings {
 	/**
 	 * Build a flat heading/content sequence from an HTML string.
 	 *
-	 * Parses heading tags and paragraph tags into the same type-keyed array that
+	 * Splits the HTML at its headings into the same type-keyed array that
 	 * flatten_content() produces from block data, so get_sections() can process
-	 * both Gutenberg and builder content with the same downstream logic.
+	 * both Gutenberg and builder content with the same downstream logic. All text
+	 * between headings counts, because the classic editor saves paragraphs
+	 * without <p> tags.
 	 *
 	 * @param string $html Raw HTML.
 	 * @param array  $flat Growing flat sequence, passed by reference.
 	 */
 	private static function flatten_html_to_sequence( $html, &$flat ) {
-		preg_match_all(
-			'/<(h[1-6]|p)(?:\s[^>]*)?>(.+?)<\/\1>/is',
-			$html,
-			$matches,
-			PREG_SET_ORDER
-		);
-		foreach ( $matches as $m ) {
-			$tag  = strtolower( $m[1] );
-			$text = trim( wp_strip_all_tags( $m[2] ) );
+		$parts = preg_split( '/(<h[1-6](?:\s[^>]*)?>.*?<\/h[1-6]>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		foreach ( (array) $parts as $i => $part ) {
+			$text = self::plain_text( $part );
 			if ( '' === $text ) {
 				continue;
 			}
+			// get_all_from_html() leaves these out, and the two lists are matched by position.
+			if ( $i % 2 && preg_match( self::SKIP_CLASS, strstr( $part, '>', true ) ) ) {
+				continue;
+			}
 			$flat[] = array(
-				'type' => ( 'p' === $tag ) ? 'content' : 'heading',
+				'type' => ( $i % 2 ) ? 'heading' : 'content',
 				'text' => $text,
 			);
 		}
@@ -526,17 +549,18 @@ class TOCguide_Headings {
 		self::flatten_content( self::post_blocks( $post ), $flat );
 
 		/*
-		 * Fallback for page-builder content: when parse_blocks() finds no items
-		 * (because the post uses Elementor, Divi, Bricks, WPBakery, etc.),
+		 * Fallback for classic and page-builder content: when parse_blocks()
+		 * finds no heading blocks (the classic editor, Elementor, Divi, etc.),
 		 * extract text directly from builder-specific meta or from post_content
 		 * so hover previews, read-time estimates, and density bars still work.
 		 *
 		 * We do NOT call apply_filters('the_content') here — that would risk
 		 * recursion through our own auto_insert hook.
 		 */
-		if ( empty( $flat ) ) {
+		if ( ! in_array( 'heading', array_column( $flat, 'type' ), true ) ) {
 			$builder_html = self::builder_raw_html( $post_id );
 			if ( '' !== $builder_html ) {
+				$flat = array();
 				self::flatten_html_to_sequence( $builder_html, $flat );
 			}
 		}
@@ -651,9 +675,9 @@ class TOCguide_Headings {
 	 * @param array  $counts    Depth => count, updated by reference.
 	 * @param int    $level     Normalized depth, starting at 1.
 	 * @param bool   $ordered   Numbered list.
-	 * @param string $numbering 'default' or 'nested'.
+	 * @param string $numbering One of TOCguide_Settings::NUMBERING.
 	 * @param bool   $hide      Hide bullets and numbers.
-	 * @return string Empty, "bullet", or a number label such as "1.2".
+	 * @return string Empty, "bullet", or a label such as "1.2", "B", or "iv".
 	 */
 	private static function marker_label( &$counts, $level, $ordered, $numbering, $hide ) {
 		$level = max( 1, (int) $level );
@@ -681,7 +705,47 @@ class TOCguide_Headings {
 			}
 			return implode( '.', $parts );
 		}
-		return (string) (int) $counts[ $level ];
+		return self::format_count( (int) $counts[ $level ], $numbering );
+	}
+
+	/**
+	 * Write a count as a number, letter, or Roman numeral.
+	 *
+	 * @param int    $count  Count, starting at 1.
+	 * @param string $format One of TOCguide_Settings::NUMBERING.
+	 * @return string
+	 */
+	private static function format_count( $count, $format ) {
+		$label = '';
+		if ( 'upper-alpha' === $format || 'lower-alpha' === $format ) {
+			// A to Z, then AA, AB, and so on.
+			for ( $n = $count; $n > 0; $n = intdiv( $n - 1, 26 ) ) {
+				$label = chr( 65 + ( $n - 1 ) % 26 ) . $label;
+			}
+		} elseif ( 'upper-roman' === $format || 'lower-roman' === $format ) {
+			$numerals = array(
+				'M'  => 1000,
+				'CM' => 900,
+				'D'  => 500,
+				'CD' => 400,
+				'C'  => 100,
+				'XC' => 90,
+				'L'  => 50,
+				'XL' => 40,
+				'X'  => 10,
+				'IX' => 9,
+				'V'  => 5,
+				'IV' => 4,
+				'I'  => 1,
+			);
+			foreach ( $numerals as $numeral => $value ) {
+				$label .= str_repeat( $numeral, intdiv( $count, $value ) );
+				$count %= $value;
+			}
+		} else {
+			return (string) $count;
+		}
+		return 0 === strpos( $format, 'lower' ) ? strtolower( $label ) : $label;
 	}
 
 	/**
@@ -1000,7 +1064,7 @@ class TOCguide_Headings {
 		// ── Section data (shared by guide mode and hover previews) ───────────
 		$sections      = array();
 		$section_map   = array();
-		$need_sections = ! empty( $attributes['guideMode'] ) || ! empty( $attributes['previewOnHover'] );
+		$need_sections = ! empty( $attributes['guideMode'] ) || ! empty( $attributes['previewOnHover'] ) || ! empty( $attributes['sectionTime'] );
 		if ( $need_sections ) {
 			$sections = self::get_sections( $post_id );
 			foreach ( $sections as $section ) {
@@ -1048,6 +1112,17 @@ class TOCguide_Headings {
 			}
 			unset( $item );
 			$guide = array( 'preview_on_hover' => true );
+		}
+
+		// Reading time beside each section, with or without the full guide.
+		if ( ! empty( $attributes['sectionTime'] ) ) {
+			foreach ( $items as &$item ) {
+				if ( isset( $section_map[ $item['slug'] ] ) ) {
+					$item['read_minutes'] = $section_map[ $item['slug'] ]['read_minutes'];
+				}
+			}
+			unset( $item );
+			$guide['show_read_time'] = true;
 		}
 
 		// Always propagate the hover flag so render_list() can use it.
@@ -1136,7 +1211,7 @@ class TOCguide_Headings {
 		if ( $isolate ) {
 			$classes[] = 'is-theme-isolated';
 		}
-		$classes = array_merge( $classes, TOCguide_Settings::appearance_classes() );
+		$classes = array_merge( $classes, TOCguide_Settings::appearance_classes( $attributes ) );
 
 		$highlight = array_key_exists( 'highlightActive', $attributes )
 			? ! empty( $attributes['highlightActive'] )
@@ -1523,7 +1598,7 @@ class TOCguide_Headings {
 			}
 
 			// Honour skip classes.
-			if ( preg_match( '/class=["\'][^"\']*(?:no-toc|tocguide-skip)[^"\']*["\']/i', $attrs ) ) {
+			if ( preg_match( self::SKIP_CLASS, $attrs ) ) {
 				continue;
 			}
 

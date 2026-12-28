@@ -5,7 +5,7 @@ Tags: table of contents, toc, gutenberg block, navigation, reading time
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,7 +50,7 @@ Every feature here is free, with no account and no tracking.
 = Choose your headings and numbering =
 
 * Include any level from H1 to H6
-* Use bullets, plain numbers, or nested 1.1.1 numbering
+* Use bullets, numbers, nested 1.1.1 numbering, letters, or Roman numerals
 * Leave out a single heading with the CSS class `no-toc`
 * Keep your own HTML anchors. TOCguide adds one only where it's missing
 
@@ -58,14 +58,15 @@ Every feature here is free, with no account and no tracking.
 
 * Default, Minimal, Boxed, Underline, and Card styles
 * Color, border, spacing, and type controls in the Gutenberg sidebar
-* Site-wide design settings with a live preview
+* A style editor with a live preview on desktop, tablet, and phone widths
+* Solid or gradient borders, rounded corners, and marker size
 * Two columns, compact spacing, and a maximum height with scroll
 
 = Reading Guide: read times, previews, and more =
 
 Reading Guide is off until you want it. Turn on only the parts you need:
 
-* **Read time** for each section and the whole post
+* **Read time** for each section and the whole post. Section times also work without the rest of Reading Guide
 * **Section previews** with the first words of each section
 * **Length bars** that show which sections are short or long
 * **Reading progress** that fades sections as readers pass them
@@ -174,33 +175,39 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 == Screenshots ==
 
-1. An automatic table of contents in a WordPress post.
-2. Reading Guide adds read times, previews, and length bars to each section.
-3. The Table of Contents block in the editor, with heading levels in the sidebar.
-4. Auto-insert settings: choose the position and post types.
-5. Design settings with a live preview.
+1. An automatic table of contents in a WordPress post, in the Card style.
+2. The same table of contents with Roman numerals, section read times, and a gradient border.
+3. Fixed left: a floating table of contents that stays beside the post and highlights the current section.
+4. Reading Guide adds read times, previews, and length bars to each section.
+5. The Table of Contents block in the editor, with heading levels in the sidebar.
+6. The style editor: change colors, type, borders, and markers beside a live preview.
+7. Auto-insert settings: choose the position and post types.
 
 == Changelog ==
 
-= 1.7.0 =
-* Security: auto-inserted outlines no longer show the headings, previews, or schema of a password-protected post before the password is entered.
-* Requires WordPress 6.6 or newer. The block never loaded in the editor on older versions.
-* Tested with WordPress 7.2.
-* Links go to the right heading with synced patterns, repeated headings, custom anchors, and on blog and archive pages.
-* Block settings for theme styles, smooth scroll, minimum headings, and scroll offset are kept when you save.
-* Highlighting, progress, Resume, Focus, and author notes work with non-Latin headings.
-* Read time counts Chinese, Japanese, Thai, and Cyrillic text.
-* Works beside the WordPress Table of Contents block. Auto-insert skips posts that already have it.
-* Accessibility: better keyboard focus, dark theme contrast, larger targets, and clearer screen reader labels. Sticky outlines no longer cover headings, and they stay in place on phones.
-* Speed: styles and scripts load only on pages that show an outline.
-* New logo and a clearer settings screen.
+= 1.8.0 =
+* New style editor in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, borders, and markers beside a live preview, then save.
+* Letters and Roman numerals for numbered outlines.
+* Reading time per section works without the Reading Guide.
+* Round the box and marker corners, set the marker size, and add a solid or gradient border.
+* Fixed: with Fixed left, some colors from the settings were hard to read.
+* Fixed: reading time per section was always 1 minute in classic editor posts.
+* New options are off until you turn them on. Your saved settings are kept.
 
-= 1.6.15 =
-* Fixed left stays in the post on blog and archive pages. It still sits in a left column of the main content when you open a single post or page on a wide screen.
+= 1.7.0 =
+* Security: auto-inserted outlines no longer show the headings of a password-protected post before the password is entered.
+* Requires WordPress 6.6 or newer.
+* Links go to the right heading with synced patterns, repeated headings, and custom anchors.
+* Block settings are kept when you save, and non-Latin headings are fully supported.
+* Better keyboard focus, contrast, and screen reader labels.
+* Styles and scripts load only on pages that show an outline.
 
 Older versions are in the [full changelog](https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Adds a style editor with a live preview, more marker and border options, and reading time per section. Your saved settings are kept.
 
 = 1.7.0 =
 Security fix: auto-inserted outlines could show headings from password-protected posts. Update soon. Requires WordPress 6.6 or newer.
