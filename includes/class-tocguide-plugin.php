@@ -437,7 +437,7 @@ class TOCguide_Plugin {
 	 */
 	public static function render_auto_block( $post_id ) {
 		$attributes = TOCguide_Settings::block_attributes();
-		if ( ! TOCguide_Headings::outline_items( $attributes, $post_id ) ) {
+		if ( post_password_required( $post_id ) || ! TOCguide_Headings::outline_items( $attributes, $post_id ) ) {
 			// Rendering the block would load its CSS and script even with nothing to show.
 			return '';
 		}

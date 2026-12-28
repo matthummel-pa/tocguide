@@ -37,11 +37,13 @@ class Test_TOCguide_Password_Protected extends TOCguide_TestCase {
 				'schema_markup'   => 1,
 			)
 		);
+		wp_dequeue_script( TOCguide_Headings::SCRIPT_HANDLE );
 		$html = $this->view( $this->secret_post( 'pw' ) );
 
 		$this->assertStringContainsString( 'post-password-form', $html );
 		$this->assertStringNotContainsString( 'Secret', $html );
 		$this->assertStringNotContainsString( 'Hidden body', $html );
+		$this->assertFalse( wp_script_is( TOCguide_Headings::SCRIPT_HANDLE, 'enqueued' ) );
 	}
 
 	/**

@@ -75,6 +75,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 | Scroll highlighting and Focus changed the page on every scroll. | The page changes only when the section does. | [#50] |
 | Most CSS selectors were listed twice. | Each is listed once. | [#50] |
 | A shortcode outline in a text widget or theme template printed without its stylesheet and script. | Each outline loads its own files when it prints. | [#50] |
+| On WordPress 6.6, a locked password-protected post still loaded the outline script with auto-insert on. | It loads nothing until the password is entered. | [#51] |
 
 **Documentation and testing**
 
@@ -106,6 +107,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 [#48]: https://github.com/matthummel-pa/tocguide/pull/48
 [#49]: https://github.com/matthummel-pa/tocguide/pull/49
 [#50]: https://github.com/matthummel-pa/tocguide/pull/50
+[#51]: https://github.com/matthummel-pa/tocguide/pull/51
 
 ## [1.6.15] - 2026-10-01
 
