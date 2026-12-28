@@ -1,26 +1,18 @@
+import { sanitizeTitle } from './slug';
+
 /**
  * Collect core/heading blocks in document order for the editor preview.
  *
- * @param {Array}  blocks Parsed editor blocks.
- * @param {Object} used   Slug collision map (mutated).
+ * @param {Array} blocks Parsed editor blocks.
  * @return {Array} Heading objects in document order.
  */
-export function collectHeadings( blocks, used = {} ) {
+export function collectHeadings( blocks ) {
 	const headings = [];
+	const used = {};
 
-	const slugify = ( text ) => {
-		let slug = String( text )
-			.toLowerCase()
-			.normalize( 'NFKD' )
-			.replace( /[\u0300-\u036f]/g, '' )
-			.replace( /[^a-z0-9\s-]/g, '' )
-			.trim()
-			.replace( /\s+/g, '-' )
-			.replace( /-+/g, '-' );
-		if ( ! slug ) {
-			slug = 'section';
-		}
-		const base = slug;
+	const uniqueSlug = ( text ) => {
+		const base = sanitizeTitle( text ) || 'section';
+		let slug = base;
 		let i = 2;
 		while ( used[ slug ] ) {
 			slug = `${ base }-${ i }`;
@@ -45,9 +37,10 @@ export function collectHeadings( blocks, used = {} ) {
 					.trim();
 				if ( text ) {
 					const level = block.attributes?.level || 2;
-					const slug = block.attributes?.anchor
-						? String( block.attributes.anchor )
-						: slugify( text );
+					const slug = String( block.attributes?.anchor || '' );
+					if ( slug ) {
+						used[ slug ] = true;
+					}
 					headings.push( { level, text, slug } );
 				}
 			}
@@ -58,7 +51,12 @@ export function collectHeadings( blocks, used = {} ) {
 	};
 
 	walk( blocks );
-	return headings;
+
+	// Custom anchors are all known now, so generated slugs can avoid them.
+	return headings.map( ( heading ) => ( {
+		...heading,
+		slug: heading.slug || uniqueSlug( heading.text ),
+	} ) );
 }
 
 /**

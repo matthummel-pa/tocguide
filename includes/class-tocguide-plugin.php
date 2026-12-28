@@ -85,6 +85,7 @@ class TOCguide_Plugin {
 			'markerStyle'        => isset( $design['design_marker_style'] ) ? $design['design_marker_style'] : '',
 			'shadow'             => isset( $design['design_shadow'] ) ? $design['design_shadow'] : '',
 			'designVars'         => TOCguide_Settings::design_css_vars(),
+			'accents'            => self::accent_map(),
 		);
 
 		wp_add_inline_script(
@@ -92,6 +93,26 @@ class TOCguide_Plugin {
 			'window.tocguideEditor = ' . wp_json_encode( $config ) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * How WordPress strips accents in the site language.
+	 *
+	 * The editor uses it to work out the same heading slugs as sanitize_title().
+	 *
+	 * @return array<string, string> Accented text to plain text, changed entries only.
+	 */
+	public static function accent_map() {
+		$from = array( 'l·l', '€', '£' );
+		// Latin-1 Supplement to Latin Extended-B, then Latin Extended Additional.
+		foreach ( array_merge( range( 0xA0, 0x24F ), range( 0x1E00, 0x1EFF ) ) as $code ) {
+			$from[] = html_entity_decode( '&#' . $code . ';', ENT_QUOTES, 'UTF-8' );
+		}
+
+		$from = array_values( array_unique( $from ) );
+		$to   = explode( "\n", remove_accents( implode( "\n", $from ) ) );
+
+		return count( $from ) === count( $to ) ? array_diff_assoc( array_combine( $from, $to ), array_combine( $from, $from ) ) : array();
 	}
 
 	/**
