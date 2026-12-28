@@ -9,6 +9,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 - **Style editor** in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, markers, and features beside a live preview of a sample article or one of your own posts. Undo, compare with the saved look, check phone and tablet widths, and see text contrast before you save. Existing settings and the default look are unchanged.
 
+### Errors found and fixed
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| The docs site said headings from Divi, Beaver Builder, WPBakery, Oxygen, and Breakdance are read from the finished HTML. TOCguide reads only headings saved as HTML in the post content. | The docs now say so and suggest testing one page first. | [#53] |
+
 ### Found, not fixed yet
 
 - In a post split by page breaks, TOCguide links to a heading on another page do nothing.
@@ -112,6 +118,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 [#49]: https://github.com/matthummel-pa/tocguide/pull/49
 [#50]: https://github.com/matthummel-pa/tocguide/pull/50
 [#51]: https://github.com/matthummel-pa/tocguide/pull/51
+[#53]: https://github.com/matthummel-pa/tocguide/pull/53
 
 ## [1.6.15] - 2026-10-01
 
