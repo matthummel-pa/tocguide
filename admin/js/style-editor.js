@@ -388,10 +388,13 @@
 			} );
 
 			let markers = 'bullets';
-			if ( 'nested' === read( 'auto_numbering' ) ) {
+			const numbering = read( 'auto_numbering' );
+			if ( 'nested' === numbering ) {
 				markers = 'nested';
 			} else if ( read( 'auto_hide_markers' ) ) {
 				markers = 'none';
+			} else if ( 'default' !== numbering ) {
+				markers = numbering;
 			} else if ( read( 'auto_ordered' ) ) {
 				markers = 'numbers';
 			}
@@ -414,13 +417,19 @@
 				range.setAttribute( 'aria-valuetext', value || text.builtIn );
 			} );
 
-			$( 'border-note' ).textContent = [
-				'minimal',
-				'underline',
-				'card',
-			].includes( read( 'auto_style' ) )
-				? text.noBorder
-				: '';
+			let note = '';
+			if ( ! read( 'design_border_fill' ) ) {
+				if ( 'fixed-left' === read( 'auto_insert' ) ) {
+					note = text.docked;
+				} else if (
+					[ 'minimal', 'underline', 'card' ].includes(
+						read( 'auto_style' )
+					)
+				) {
+					note = text.noBorder;
+				}
+			}
+			$( 'border-note' ).textContent = note;
 		};
 
 		const syncState = function () {
@@ -509,12 +518,12 @@
 		} );
 		$( 'markers' ).addEventListener( 'input', function ( event ) {
 			const choice = event.target.value;
-			const numbered = 'numbers' === choice || 'nested' === choice;
-			write( 'auto_ordered', numbered ? '1' : '' );
+			const plain = [ 'bullets', 'numbers', 'none' ].includes( choice );
 			write(
-				'auto_numbering',
-				'nested' === choice ? 'nested' : 'default'
+				'auto_ordered',
+				'bullets' === choice || 'none' === choice ? '' : '1'
 			);
+			write( 'auto_numbering', plain ? 'default' : choice );
 			write( 'auto_hide_markers', 'none' === choice ? '1' : '' );
 			comparing = false;
 		} );

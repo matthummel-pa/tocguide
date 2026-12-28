@@ -377,6 +377,10 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<select name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_numbering]" id="tocguide-auto-numbering">
 									<option value="default" <?php selected( $settings['auto_numbering'], 'default' ); ?>><?php esc_html_e( 'Sequential (1, 2, 3)', 'tocguide' ); ?></option>
 									<option value="nested" <?php selected( $settings['auto_numbering'], 'nested' ); ?>><?php esc_html_e( 'Nested (1, 1.1, 1.1.1)', 'tocguide' ); ?></option>
+									<option value="upper-alpha" <?php selected( $settings['auto_numbering'], 'upper-alpha' ); ?>><?php esc_html_e( 'Letters (A, B, C)', 'tocguide' ); ?></option>
+									<option value="lower-alpha" <?php selected( $settings['auto_numbering'], 'lower-alpha' ); ?>><?php esc_html_e( 'Small letters (a, b, c)', 'tocguide' ); ?></option>
+									<option value="upper-roman" <?php selected( $settings['auto_numbering'], 'upper-roman' ); ?>><?php esc_html_e( 'Roman numerals (I, II, III)', 'tocguide' ); ?></option>
+									<option value="lower-roman" <?php selected( $settings['auto_numbering'], 'lower-roman' ); ?>><?php esc_html_e( 'Small Roman numerals (i, ii, iii)', 'tocguide' ); ?></option>
 								</select>
 								<p class="description"><?php esc_html_e( 'Nested numbering applies when the list is numbered.', 'tocguide' ); ?></p>
 								<label>

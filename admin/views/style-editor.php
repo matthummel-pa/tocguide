@@ -197,11 +197,28 @@ $tocguide_features = array(
 		</details>
 
 		<details>
-			<summary><?php esc_html_e( 'Spacing and border', 'tocguide' ); ?></summary>
+			<summary><?php esc_html_e( 'Spacing', 'tocguide' ); ?></summary>
 			<?php
 			$tocguide_size( 'design_item_gap', __( 'Item spacing', 'tocguide' ), 'size', array( 0, 24, 1, 'px', 6 ) );
 			$tocguide_size( 'design_padding', __( 'Padding', 'tocguide' ), 'box', array( 0, 56, 2, 'px', 26 ) );
-			$tocguide_size( 'design_border_radius', __( 'Corner radius', 'tocguide' ), 'size', array( 0, 32, 1, 'px', 8 ) );
+			?>
+		</details>
+
+		<details>
+			<summary><?php esc_html_e( 'Border and corners', 'tocguide' ); ?></summary>
+			<?php
+			$tocguide_size( 'design_border_radius', __( 'Box corners', 'tocguide' ), 'size', array( 0, 32, 1, 'px', 8 ) );
+			$tocguide_select(
+				'design_border_fill',
+				__( 'Border', 'tocguide' ),
+				array(
+					''         => __( 'Preset border', 'tocguide' ),
+					'solid'    => __( 'Solid color', 'tocguide' ),
+					'gradient' => __( 'Gradient', 'tocguide' ),
+				)
+			);
+			$tocguide_color( 'design_border_color', __( 'Border color', 'tocguide' ), '#dcdcde' );
+			$tocguide_color( 'design_border_end', __( 'Gradient end', 'tocguide' ), '#b6cdc1' );
 			$tocguide_size( 'design_border_width', __( 'Border width', 'tocguide' ), 'size', array( 0, 8, 1, 'px', 1 ) );
 			$tocguide_select(
 				'design_border_style',
@@ -215,7 +232,6 @@ $tocguide_features = array(
 					'none'   => __( 'None', 'tocguide' ),
 				)
 			);
-			$tocguide_color( 'design_border_color', __( 'Border', 'tocguide' ), '#dcdcde' );
 			$tocguide_select(
 				'design_shadow',
 				__( 'Shadow', 'tocguide' ),
@@ -237,6 +253,10 @@ $tocguide_features = array(
 					<option value="bullets"><?php esc_html_e( 'Bullets', 'tocguide' ); ?></option>
 					<option value="numbers"><?php esc_html_e( 'Numbers (1, 2, 3)', 'tocguide' ); ?></option>
 					<option value="nested"><?php esc_html_e( 'Nested (1, 1.1, 1.1.1)', 'tocguide' ); ?></option>
+					<option value="upper-alpha"><?php esc_html_e( 'Letters (A, B, C)', 'tocguide' ); ?></option>
+					<option value="lower-alpha"><?php esc_html_e( 'Small letters (a, b, c)', 'tocguide' ); ?></option>
+					<option value="upper-roman"><?php esc_html_e( 'Roman numerals (I, II, III)', 'tocguide' ); ?></option>
+					<option value="lower-roman"><?php esc_html_e( 'Small Roman numerals (i, ii, iii)', 'tocguide' ); ?></option>
 					<option value="none"><?php esc_html_e( 'None', 'tocguide' ); ?></option>
 				</select>
 			</div>
@@ -250,6 +270,8 @@ $tocguide_features = array(
 					'plain'  => __( 'Plain number', 'tocguide' ),
 				)
 			);
+			$tocguide_size( 'design_marker_radius', __( 'Marker corners', 'tocguide' ), 'size', array( 0, 20, 1, 'px', 20 ) );
+			$tocguide_size( 'design_marker_size', __( 'Marker size', 'tocguide' ), 'size', array( 14, 40, 1, 'px', 20 ) );
 			$tocguide_color( 'design_marker_color', __( 'Marker', 'tocguide' ), '#2f6f4e' );
 			$tocguide_color( 'design_marker_text', __( 'Marker number', 'tocguide' ), '#ffffff' );
 			?>

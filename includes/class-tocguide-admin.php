@@ -132,7 +132,8 @@ class TOCguide_Admin {
 				'failed'    => __( 'This page could not be previewed. Choose Sample article instead.', 'tocguide' ),
 				'noOutline' => __( 'No outline shows here. The page may have too few headings at the chosen levels.', 'tocguide' ),
 				'own'       => __( 'This page has its own Table of Contents block or shortcode. It keeps that outline’s preset and features, and takes colors, type, and spacing from here.', 'tocguide' ),
-				'noBorder'  => __( 'This preset draws no box border, so border settings do not show on it.', 'tocguide' ),
+				'noBorder'  => __( 'This preset draws no box border. Choose Solid color or Gradient to add one.', 'tocguide' ),
+				'docked'    => __( 'The Fixed left panel follows Box corners after you choose Solid color or Gradient.', 'tocguide' ),
 			)
 		);
 	}

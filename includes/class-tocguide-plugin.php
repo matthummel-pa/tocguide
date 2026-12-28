@@ -88,6 +88,7 @@ class TOCguide_Plugin {
 		$config = array(
 			'excludeThemeStyles' => ! empty( $design['exclude_theme_styles'] ),
 			'markerStyle'        => isset( $design['design_marker_style'] ) ? $design['design_marker_style'] : '',
+			'borderFill'         => isset( $design['design_border_fill'] ) ? $design['design_border_fill'] : '',
 			'shadow'             => isset( $design['design_shadow'] ) ? $design['design_shadow'] : '',
 			'designVars'         => TOCguide_Settings::design_css_vars(),
 			'accents'            => self::accent_map(),
@@ -231,7 +232,7 @@ class TOCguide_Plugin {
 		}
 
 		$numbering = sanitize_key( $atts['numbering'] );
-		if ( ! in_array( $numbering, array( 'default', 'nested' ), true ) ) {
+		if ( ! in_array( $numbering, TOCguide_Settings::NUMBERING, true ) ) {
 			$numbering = 'default';
 		}
 
@@ -279,7 +280,7 @@ class TOCguide_Plugin {
 			'showH4'              => $this->is_truthy( $atts['h4'] ),
 			'showH5'              => $this->is_truthy( $atts['h5'] ),
 			'showH6'              => $this->is_truthy( $atts['h6'] ),
-			'ordered'             => $this->is_truthy( $atts['ordered'] ) || 'nested' === $numbering,
+			'ordered'             => $this->is_truthy( $atts['ordered'] ) || 'default' !== $numbering,
 			'numbering'           => $numbering,
 			'hideMarkers'         => ! $this->is_truthy( $atts['markers'] ),
 			'collapsible'         => $this->is_truthy( $atts['collapsible'] ),

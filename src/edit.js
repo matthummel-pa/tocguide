@@ -305,6 +305,13 @@ export default function Edit( { attributes, setAttributes } ) {
 			: {};
 	const markerStyle = editorConfig.markerStyle || '';
 	const shadow = editorConfig.shadow || '';
+	// A border set on the block itself wins over the site-wide one.
+	const ownBorder =
+		attributes.borderColor ||
+		Object.keys( attributes.style?.border || {} ).some(
+			( key ) => key !== 'radius'
+		);
+	const borderFill = ownBorder ? '' : editorConfig.borderFill || '';
 	let isolateTheme = editorConfig.excludeThemeStyles !== false;
 	if ( excludeThemeStyles === 'yes' ) {
 		isolateTheme = true;
@@ -339,6 +346,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			isolateTheme ? 'is-theme-isolated' : '',
 			markerStyle === 'square' ? 'is-marker-square' : '',
 			markerStyle === 'plain' ? 'is-marker-plain' : '',
+			borderFill ? `has-border-${ borderFill }` : '',
 			shadow === 'soft' ? 'has-shadow-soft' : '',
 			shadow === 'medium' ? 'has-shadow-medium' : '',
 			sticky ? 'is-sticky' : '',
@@ -507,7 +515,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { excludeThemeStyles: value } )
 						}
 						help={ __(
-							'Exclude theme styles removes the theme’s list numbers, including a stray “0.”, and uses TOCguide badges instead. Fonts, colours, and shadow are set under Settings → TOCguide → Design.',
+							'Exclude theme styles removes the theme’s list numbers, including a stray “0.”, and uses TOCguide badges instead. Fonts, colours, and shadow are set under Settings → TOCguide → Style editor.',
 							'tocguide'
 						) }
 					/>
@@ -531,6 +539,34 @@ export default function Edit( { attributes, setAttributes } ) {
 										'tocguide'
 									),
 									value: 'nested',
+								},
+								{
+									label: __(
+										'Letters (A, B, C)',
+										'tocguide'
+									),
+									value: 'upper-alpha',
+								},
+								{
+									label: __(
+										'Small letters (a, b, c)',
+										'tocguide'
+									),
+									value: 'lower-alpha',
+								},
+								{
+									label: __(
+										'Roman numerals (I, II, III)',
+										'tocguide'
+									),
+									value: 'upper-roman',
+								},
+								{
+									label: __(
+										'Small Roman numerals (i, ii, iii)',
+										'tocguide'
+									),
+									value: 'lower-roman',
 								},
 							] }
 							onChange={ ( value ) =>

@@ -17,6 +17,11 @@ class TOCguide_Settings {
 	const OPTION = 'tocguide_settings';
 
 	/**
+	 * Number formats for a numbered outline. "default" is 1, 2, 3.
+	 */
+	const NUMBERING = array( 'default', 'nested', 'upper-alpha', 'lower-alpha', 'upper-roman', 'lower-roman' );
+
+	/**
 	 * Default settings.
 	 *
 	 * @return array
@@ -91,11 +96,15 @@ class TOCguide_Settings {
 			'design_border_color'   => '',
 			'design_border_style'   => '',
 			'design_border_radius'  => '',
+			'design_border_fill'    => '',
+			'design_border_end'     => '',
 			'design_padding'        => '',
 			'design_title_color'    => '',
 			'design_icon_color'     => '',
 			'design_text_transform' => '',
 			'design_marker_style'   => '',
+			'design_marker_radius'  => '',
+			'design_marker_size'    => '',
 			'design_shadow'         => '',
 
 			// Accessibility.
@@ -151,7 +160,7 @@ class TOCguide_Settings {
 		}
 
 		$numbering = isset( $settings['auto_numbering'] ) ? sanitize_key( $settings['auto_numbering'] ) : 'default';
-		if ( ! in_array( $numbering, array( 'default', 'nested' ), true ) ) {
+		if ( ! in_array( $numbering, self::NUMBERING, true ) ) {
 			$numbering = 'default';
 		}
 
@@ -165,7 +174,7 @@ class TOCguide_Settings {
 			$title = __( 'Table of Contents', 'tocguide' );
 		}
 
-		$ordered        = ! empty( $settings['auto_ordered'] ) || 'nested' === $numbering;
+		$ordered        = ! empty( $settings['auto_ordered'] ) || 'default' !== $numbering;
 		$guide_mode     = ! empty( $settings['auto_guide_mode'] );
 		$allowed_cite   = array( 'apa', 'mla', 'chicago', 'harvard', 'plain' );
 		$citation_style = isset( $settings['auto_citation_style'] ) && in_array( $settings['auto_citation_style'], $allowed_cite, true )
@@ -394,6 +403,9 @@ class TOCguide_Settings {
 			'design_border_color'   => '--tocguide-border-color',
 			'design_border_style'   => '--tocguide-border-style',
 			'design_border_radius'  => '--tocguide-radius',
+			'design_border_end'     => '--tocguide-border-end',
+			'design_marker_radius'  => '--tocguide-marker-radius',
+			'design_marker_size'    => '--tocguide-marker-size',
 			'design_padding'        => '--tocguide-padding',
 			'design_title_color'    => '--tocguide-title-color',
 			'design_icon_color'     => '--tocguide-icon-color',
@@ -438,16 +450,22 @@ class TOCguide_Settings {
 	}
 
 	/**
-	 * Extra classes for marker shape and shadow from Design settings.
+	 * Extra classes for marker shape, border, and shadow from the style editor.
 	 *
+	 * @param array $attributes Block attributes. A border set on the block itself wins.
 	 * @return string[]
 	 */
-	public static function appearance_classes() {
+	public static function appearance_classes( $attributes = array() ) {
 		$settings = self::get();
 		$classes  = array();
 		$marker   = isset( $settings['design_marker_style'] ) ? $settings['design_marker_style'] : '';
 		if ( in_array( $marker, array( 'square', 'plain' ), true ) ) {
 			$classes[] = 'is-marker-' . $marker;
+		}
+		$fill = isset( $settings['design_border_fill'] ) ? $settings['design_border_fill'] : '';
+		$own  = isset( $attributes['style']['border'] ) ? array_diff_key( (array) $attributes['style']['border'], array( 'radius' => '' ) ) : array();
+		if ( in_array( $fill, array( 'solid', 'gradient' ), true ) && ! $own && empty( $attributes['borderColor'] ) ) {
+			$classes[] = 'has-border-' . $fill;
 		}
 		$shadow = isset( $settings['design_shadow'] ) ? $settings['design_shadow'] : '';
 		if ( in_array( $shadow, array( 'soft', 'medium' ), true ) ) {
@@ -543,7 +561,7 @@ class TOCguide_Settings {
 		$clean['auto_title_tag'] = in_array( $title_tag, array( 'p', 'h2', 'h3', 'h4' ), true ) ? $title_tag : 'p';
 
 		$numbering               = isset( $input['auto_numbering'] ) ? sanitize_key( $input['auto_numbering'] ) : 'default';
-		$clean['auto_numbering'] = in_array( $numbering, array( 'default', 'nested' ), true ) ? $numbering : 'default';
+		$clean['auto_numbering'] = in_array( $numbering, self::NUMBERING, true ) ? $numbering : 'default';
 
 		$style               = isset( $input['auto_style'] ) ? sanitize_key( $input['auto_style'] ) : 'default';
 		$allowed_styles      = array( 'default', 'minimal', 'boxed', 'underline', 'card' );
@@ -581,6 +599,13 @@ class TOCguide_Settings {
 		$clean['design_border_color']  = self::sanitize_hex_color( isset( $input['design_border_color'] ) ? $input['design_border_color'] : '' );
 		$clean['design_border_radius'] = self::sanitize_css_length( isset( $input['design_border_radius'] ) ? $input['design_border_radius'] : '' );
 		$clean['design_padding']       = self::sanitize_css_box( isset( $input['design_padding'] ) ? $input['design_padding'] : '' );
+
+		$clean['design_border_end']    = self::sanitize_hex_color( isset( $input['design_border_end'] ) ? $input['design_border_end'] : '' );
+		$clean['design_marker_radius'] = self::sanitize_css_length( isset( $input['design_marker_radius'] ) ? $input['design_marker_radius'] : '' );
+		$clean['design_marker_size']   = self::sanitize_css_length( isset( $input['design_marker_size'] ) ? $input['design_marker_size'] : '' );
+
+		$fill                        = isset( $input['design_border_fill'] ) ? sanitize_key( $input['design_border_fill'] ) : '';
+		$clean['design_border_fill'] = in_array( $fill, array( 'solid', 'gradient' ), true ) ? $fill : '';
 
 		$allowed_bs                   = array( '', 'solid', 'dashed', 'dotted', 'double', 'none' );
 		$bs                           = isset( $input['design_border_style'] ) ? sanitize_key( $input['design_border_style'] ) : '';

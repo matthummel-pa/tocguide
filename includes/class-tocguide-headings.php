@@ -651,9 +651,9 @@ class TOCguide_Headings {
 	 * @param array  $counts    Depth => count, updated by reference.
 	 * @param int    $level     Normalized depth, starting at 1.
 	 * @param bool   $ordered   Numbered list.
-	 * @param string $numbering 'default' or 'nested'.
+	 * @param string $numbering One of TOCguide_Settings::NUMBERING.
 	 * @param bool   $hide      Hide bullets and numbers.
-	 * @return string Empty, "bullet", or a number label such as "1.2".
+	 * @return string Empty, "bullet", or a label such as "1.2", "B", or "iv".
 	 */
 	private static function marker_label( &$counts, $level, $ordered, $numbering, $hide ) {
 		$level = max( 1, (int) $level );
@@ -681,7 +681,47 @@ class TOCguide_Headings {
 			}
 			return implode( '.', $parts );
 		}
-		return (string) (int) $counts[ $level ];
+		return self::format_count( (int) $counts[ $level ], $numbering );
+	}
+
+	/**
+	 * Write a count as a number, letter, or Roman numeral.
+	 *
+	 * @param int    $count  Count, starting at 1.
+	 * @param string $format One of TOCguide_Settings::NUMBERING.
+	 * @return string
+	 */
+	private static function format_count( $count, $format ) {
+		$label = '';
+		if ( 'upper-alpha' === $format || 'lower-alpha' === $format ) {
+			// A to Z, then AA, AB, and so on.
+			for ( $n = $count; $n > 0; $n = intdiv( $n - 1, 26 ) ) {
+				$label = chr( 65 + ( $n - 1 ) % 26 ) . $label;
+			}
+		} elseif ( 'upper-roman' === $format || 'lower-roman' === $format ) {
+			$numerals = array(
+				'M'  => 1000,
+				'CM' => 900,
+				'D'  => 500,
+				'CD' => 400,
+				'C'  => 100,
+				'XC' => 90,
+				'L'  => 50,
+				'XL' => 40,
+				'X'  => 10,
+				'IX' => 9,
+				'V'  => 5,
+				'IV' => 4,
+				'I'  => 1,
+			);
+			foreach ( $numerals as $numeral => $value ) {
+				$label .= str_repeat( $numeral, intdiv( $count, $value ) );
+				$count %= $value;
+			}
+		} else {
+			return (string) $count;
+		}
+		return 0 === strpos( $format, 'lower' ) ? strtolower( $label ) : $label;
 	}
 
 	/**
@@ -1136,7 +1176,7 @@ class TOCguide_Headings {
 		if ( $isolate ) {
 			$classes[] = 'is-theme-isolated';
 		}
-		$classes = array_merge( $classes, TOCguide_Settings::appearance_classes() );
+		$classes = array_merge( $classes, TOCguide_Settings::appearance_classes( $attributes ) );
 
 		$highlight = array_key_exists( 'highlightActive', $attributes )
 			? ! empty( $attributes['highlightActive'] )
