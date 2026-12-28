@@ -135,7 +135,7 @@ msgid "WordPress &amp; PHP"
 msgstr ""
 
 #: admin/views/settings.php:73
-msgid "WordPress 6.4 through 7.1"
+msgid "WordPress 6.6 through 7.1"
 msgstr ""
 
 #: admin/views/settings.php:74

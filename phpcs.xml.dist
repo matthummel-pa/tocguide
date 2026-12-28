@@ -14,13 +14,18 @@
 	<arg value="sp"/>
 
 	<config name="text_domain" value="tocguide"/>
-	<config name="minimum_supported_wp_version" value="6.4"/>
+	<config name="minimum_supported_wp_version" value="6.6"/>
 	<config name="testVersion" value="7.4-"/>
 
+	<rule ref="PHPCompatibilityWP"/>
 	<rule ref="WordPress">
 		<exclude name="WordPress.Files.FileName"/>
 		<exclude name="Generic.Formatting.MultipleStatementAlignment.NotSameWarning"/>
 		<exclude name="Universal.Operators.DisallowStandalonePostIncrementDecrement"/>
+	</rule>
+	<!-- PHPUnit reads names and assertions; docblocks and prefixes add nothing there. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>*/tests/*</exclude-pattern>
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
