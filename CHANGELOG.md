@@ -5,44 +5,100 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Security
-- Password-protected posts no longer show their headings, section previews, or schema in an auto-inserted outline before the password is entered.
+### Errors found and fixed
 
-### Fixed
-- Outline links reach the right heading when a post uses synced patterns, when the outline title is a heading, when the theme prints its own headings, and when a plugin builds an excerpt first. Headings inside synced patterns are listed too.
-- On blog and archive pages, outline links open the post at that heading instead of doing nothing.
-- Dollar amounts such as "$10" stay in the outline when it is inserted after the first heading.
-- A generated anchor never repeats a custom HTML anchor used elsewhere in the post.
-- Read time counts Chinese, Japanese, Thai, and Cyrillic text.
-- The optional ItemList schema prints once per post, in the footer, even with two outlines on the page.
-- Theme styles, smooth scroll, minimum headings, and scroll offset set on a single block are kept when the post is saved.
-- Highlighting, scroll offset, progress, Resume, and Focus work for headings in Japanese, Russian, and other non-Latin scripts.
-- A `%` in a custom HTML anchor no longer stops the outline's script.
-- Author notes appear for headings with non-Latin text, or with capitals or dots in the custom anchor.
-- Posts can use TOCguide and the WordPress Table of Contents block together. Both outlines link to the same headings, including headings with no custom anchor. The WordPress block currently ships in the Gutenberg plugin, not in WordPress 7.2.
-- In a post split by page breaks, a heading that repeats the text of one on an earlier page gets its own anchor.
-- A sticky outline no longer covers the heading it jumps to. When the post scrolls under it, it has a solid background and takes up at most 40% of the window. On phones and at high zoom it stays in place.
-- A long Fixed left or sticky outline scrolls on its own, so every link can be reached.
-- The outline is readable on dark themes: active link, buttons, and the Boxed and Card styles.
-- Opening an author note in a second outline no longer opens the one in the first. Notes also open for non-Latin headings.
-- Bricks data is no longer unserialized a second time.
+Every error found in the plugin or its docs since 1.6.15, and what was done about it. Add a row with each new fix. Rows count as released once their pull request is merged and a version ships.
+
+**Security**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| Auto-insert showed the headings, section previews, and schema of password-protected posts before the password was entered. | The outline stays empty until the password is entered. | [#43] |
+| Bricks page data was unserialized a second time, so a crafted value could have created PHP objects. | The second unserialize is removed. WordPress already does it once. | [#44] |
+
+**Outline and links**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| Links went to the wrong heading when a post used a synced pattern, when the outline title was a heading, when the theme printed its own headings, or when a plugin built an excerpt first. | Anchors are matched to headings by text and level, not by counting. Headings inside synced patterns are listed too. | [#44] |
+| Outline links did nothing on blog and archive pages. | They open the post at that heading. | [#44] |
+| Dollar amounts such as "$10" disappeared from the outline when it was inserted after the first heading. | The amount is kept. | [#44] |
+| A generated anchor could repeat a custom HTML anchor, so two links went to the same heading. | Custom anchors are reserved first. | [#44] |
+| Read time was far too short for Chinese, Japanese, and Thai, and wrong for Cyrillic. | Text in those scripts is counted correctly. | [#44] |
+| Two outlines on a page printed the ItemList schema twice. | It prints once per post, in the footer. | [#44] |
+| In a post split by page breaks, a heading that repeated one from an earlier page shared its anchor. | Each one gets its own anchor. | [#47] |
+| With TOCguide and the WordPress Table of Contents block in one post, the WordPress block showed headings without a custom anchor as plain text. That block ships in the Gutenberg plugin, not in WordPress 7.2. | Both outlines link to the same headings. | [#47] |
+
+**Block editor and front-end script**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| The block was missing from the editor on WordPress 6.4 and 6.5, because the editor script needs a file that arrived in 6.6. | WordPress 6.6 is now the minimum. | [#43] |
+| Theme styles, smooth scroll, minimum headings, scroll offset, and the older style preset were lost when a post was saved. | All five are saved with the block. | [#45] |
+| Highlighting, scroll offset, progress, Resume, and Focus failed for headings in Japanese, Russian, and other non-Latin scripts. | They find headings in any script. | [#45] |
+| A `%` in a custom HTML anchor stopped the outline's script. | The anchor is read safely. | [#45] |
+| Author notes were missing for headings with non-Latin text, or with capitals or dots in the anchor. | The editor and the published page use the same anchor. | [#45] |
+| Opening an author note in a second outline opened the one in the first. | Each outline opens its own notes. | [#49] |
+
+**Accessibility**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| Starting or ending Focus lost the keyboard position. | Keyboard focus moves to Show page, then back to the Focus button. | [#49] |
+| A sticky outline covered the heading it jumped to, and much of a phone screen. | It has a solid background, takes up at most 40% of the window, and leaves room for the heading. On phones and at high zoom it stays in place. | [#49] |
+| Some links in a long Fixed left or sticky outline could not be reached. | The outline scrolls on its own. | [#49] |
+| The active link, buttons, and the Boxed and Card styles were hard to read on dark themes. | Their colors now have enough contrast. | [#49] |
+| Links in Compact outlines and some small buttons were too small to tap. | They are at least 24px tall. | [#49] |
+| Section previews on hover could not be closed from the keyboard, and vanished when the pointer moved onto them. | Escape closes them, and they stay open under the pointer. | [#49] |
+| Repeated buttons had the same name, and screen readers missed list numbers, read times, and saved-note status. | Each button names its section, and the rest is read out. | [#49] |
+| A failed copy gave no message, and several script messages could not be translated. | The failure is announced, and the messages are translatable. | [#49] |
+| Focus rings were hard to see on some backgrounds, and the ring styles in Settings skipped buttons. | Rings show on light and dark, and the styles cover buttons too. | [#49] |
+| Some settings fields and Clear buttons had no name, and the section tabs did not follow the standard keyboard pattern. | Every group and button is named, and the tabs work with the arrow keys. | [#49] |
+
+**Speed**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| Auto-insert loaded the stylesheet and script on every post, page, and custom post type, even with no outline. | They load only where an outline shows. | [#50] |
+| Classic themes on WordPress 6.6 to 6.8 loaded the stylesheet on every page. | It loads only where an outline shows. | [#50] |
+| Settings were not loaded with WordPress's other options, which could add a database query to each page view. | They load together. | [#50] |
+| The front-end script waited on an extra WordPress script, `wp-dom-ready`. | It no longer needs it. | [#50] |
+| Scroll highlighting and Focus changed the page on every scroll. | The page changes only when the section does. | [#50] |
+| Most CSS selectors were listed twice. | Each is listed once. | [#50] |
+
+**Documentation and testing**
+
+| Error found | Fix | Pull request |
+| --- | --- | --- |
+| The docs listed three PHP filters the plugin never had: `tocguide_nav_classes`, `tocguide_render_nav`, and `tocguide_skip_post_types`. | Removed. | [#48] |
+| The docs gave 0 as the default scroll offset. | Corrected to 96px. | [#48] |
+| The docs said the outline inherits theme styles. It leaves them out by default. | Corrected. | [#48] |
+| Themes and plugins were labelled "Tested" or "Confirmed" with no test record. | Labels removed. | [#48] |
+| There were no automated tests, and the PHP 7.4 compatibility check was not switched on. | Jest and PHPUnit tests run on every pull request, and the check is on. | [#43], [#45] |
+
+### Found, not fixed yet
+
+- In a post split by page breaks, TOCguide links to a heading on another page do nothing.
+- Schema names contain HTML entities, such as `Q&amp;A` instead of `Q&A`.
+- On multisite, uninstall cleans up only the current site.
+- Plugin Check warns about the LiteSpeed purge hook. The call is intentional and needs a code comment.
 
 ### Changed
 - Auto-insert skips posts that already contain the WordPress Table of Contents block, so readers do not see two outlines.
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 
-### Accessibility
-- Keyboard focus moves to Show page when Focus starts, and back to the Focus button when it ends.
-- Section previews on hover close with Escape, and stay open while the pointer is on them.
-- Screen readers get list numbers, read times, saved-note status, and which section each repeated button belongs to. Script messages can be translated, and a failed copy is announced.
-- Focus rings show on light and dark backgrounds, and the ring styles in Settings cover buttons too.
-- Links in Compact outlines and all small buttons are at least 24px tall.
-- Settings: every field group and Clear button has a name, and the section tabs follow the standard arrow-key pattern.
-
 ### Development
 - Jest tests cover the page and editor scripts.
 - PHPUnit tests run on PHP 7.4, 8.3, and 8.4 against WordPress 6.6 and 7.2. PHPCS now checks PHP 7.4 compatibility.
+
+[#43]: https://github.com/matthummel-pa/tocguide/pull/43
+[#44]: https://github.com/matthummel-pa/tocguide/pull/44
+[#45]: https://github.com/matthummel-pa/tocguide/pull/45
+[#47]: https://github.com/matthummel-pa/tocguide/pull/47
+[#48]: https://github.com/matthummel-pa/tocguide/pull/48
+[#49]: https://github.com/matthummel-pa/tocguide/pull/49
+[#50]: https://github.com/matthummel-pa/tocguide/pull/50
 
 ## [1.6.15] - 2026-10-01
 
