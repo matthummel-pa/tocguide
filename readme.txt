@@ -50,7 +50,7 @@ Every feature here is free, with no account and no tracking.
 = Choose your headings and numbering =
 
 * Include any level from H1 to H6
-* Use bullets, plain numbers, or nested 1.1.1 numbering
+* Use bullets, numbers, nested 1.1.1 numbering, letters, or Roman numerals
 * Leave out a single heading with the CSS class `no-toc`
 * Keep your own HTML anchors. TOCguide adds one only where it's missing
 
@@ -58,14 +58,15 @@ Every feature here is free, with no account and no tracking.
 
 * Default, Minimal, Boxed, Underline, and Card styles
 * Color, border, spacing, and type controls in the Gutenberg sidebar
-* Site-wide design settings with a live preview
+* A style editor with a live preview on desktop, tablet, and phone widths
+* Solid or gradient borders, rounded corners, and marker size
 * Two columns, compact spacing, and a maximum height with scroll
 
 = Reading Guide: read times, previews, and more =
 
 Reading Guide is off until you want it. Turn on only the parts you need:
 
-* **Read time** for each section and the whole post
+* **Read time** for each section and the whole post. Section times also work without the rest of Reading Guide
 * **Section previews** with the first words of each section
 * **Length bars** that show which sections are short or long
 * **Reading progress** that fades sections as readers pass them
@@ -174,11 +175,13 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 == Screenshots ==
 
-1. An automatic table of contents in a WordPress post.
-2. Reading Guide adds read times, previews, and length bars to each section.
-3. The Table of Contents block in the editor, with heading levels in the sidebar.
-4. Auto-insert settings: choose the position and post types.
-5. Design settings with a live preview.
+1. An automatic table of contents in a WordPress post, in the Card style.
+2. The same table of contents with Roman numerals, section read times, and a gradient border.
+3. Fixed left: a floating table of contents that stays beside the post and highlights the current section.
+4. Reading Guide adds read times, previews, and length bars to each section.
+5. The Table of Contents block in the editor, with heading levels in the sidebar.
+6. The style editor: change colors, type, borders, and markers beside a live preview.
+7. Auto-insert settings: choose the position and post types.
 
 == Changelog ==
 
