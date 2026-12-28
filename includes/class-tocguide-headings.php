@@ -142,6 +142,41 @@ class TOCguide_Headings {
 	}
 
 	/**
+	 * How many headings come before a page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return int
+	 */
+	public static function count_before_page( $post_id, $page ) {
+		$post = get_post( $post_id );
+		if ( ! $post || $page < 2 ) {
+			return 0;
+		}
+		$earlier  = array_slice( explode( '<!--nextpage-->', $post->post_content ), 0, $page - 1 );
+		$headings = array();
+		self::collect( self::expand_patterns( parse_blocks( implode( "\n", $earlier ) ) ), $headings );
+		return count( $headings );
+	}
+
+	/**
+	 * The outline headings printed on one page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return array All headings when the post is not split, or not made of heading blocks.
+	 */
+	public static function get_page( $post_id, $page ) {
+		$headings = array_values( self::get_all( $post_id ) );
+		$pages    = substr_count( (string) get_post_field( 'post_content', $post_id, 'raw' ), '<!--nextpage-->' ) + 1;
+		if ( $pages < 2 || self::count_before_page( $post_id, $pages + 1 ) !== count( $headings ) ) {
+			return $headings;
+		}
+		$start = self::count_before_page( $post_id, $page );
+		return array_slice( $headings, $start, self::count_before_page( $post_id, $page + 1 ) - $start );
+	}
+
+	/**
 	 * Put the content of synced and registered patterns in the block tree.
 	 *
 	 * Follows the same rules as core's render_block_core_block(): unpublished,

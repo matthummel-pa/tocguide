@@ -19,9 +19,12 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Highlighting, scroll offset, progress, Resume, and Focus work for headings in Japanese, Russian, and other non-Latin scripts.
 - A `%` in a custom HTML anchor no longer stops the outline's script.
 - Author notes appear for headings with non-Latin text, or with capitals or dots in the custom anchor.
+- Posts can use TOCguide and the WordPress Table of Contents block together. Both outlines link to the same headings, including headings with no custom anchor. The WordPress block currently ships in the Gutenberg plugin, not in WordPress 7.2.
+- In a post split by page breaks, a heading that repeats the text of one on an earlier page gets its own anchor.
 - Bricks data is no longer unserialized a second time.
 
 ### Changed
+- Auto-insert skips posts that already contain the WordPress Table of Contents block, so readers do not see two outlines.
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 
