@@ -10,18 +10,37 @@
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/#view-script
  */
 import domReady from '@wordpress/dom-ready';
-import { __ } from '@wordpress/i18n';
 
 import { headingFor } from './anchors';
 
 const prefersReduced = () =>
 	window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
+// A sticky outline above the text covers its top, so land below the outline.
 const offsetOf = ( nav ) =>
-	parseInt( nav.getAttribute( 'data-tocguide-offset' ) || '0', 10 ) || 0;
+	( parseInt( nav.getAttribute( 'data-tocguide-offset' ) || '0', 10 ) || 0 ) +
+	( nav.classList.contains( 'is-overlay' ) &&
+	! nav.classList.contains( 'is-docked' )
+		? nav.offsetHeight + 8
+		: 0 );
 
 const smoothEnabled = ( nav ) =>
 	nav.getAttribute( 'data-tocguide-smooth' ) !== '0';
+
+/**
+ * Translated text printed by PHP.
+ *
+ * @param {HTMLElement} nav The TOC nav element.
+ * @param {string}      key Message name.
+ * @return {string} Message, or '' when the page has none.
+ */
+const textOf = ( nav, key ) => {
+	try {
+		return JSON.parse( nav.dataset.tocguideText )[ key ] || '';
+	} catch {
+		return '';
+	}
+};
 
 /**
  * Announce a short message to screen readers via the nav's live region.
@@ -226,7 +245,6 @@ const initClose = ( nav ) => {
 		restore.removeAttribute( 'hidden' );
 		if ( persist ) {
 			remember( key, true );
-			announce( nav, 'Table of contents hidden.' );
 			restore.focus();
 		}
 	};
@@ -235,7 +253,6 @@ const initClose = ( nav ) => {
 		nav.classList.remove( 'is-dismissed' );
 		restore.setAttribute( 'hidden', '' );
 		remember( key, false );
-		announce( nav, 'Table of contents shown.' );
 		button.focus();
 	};
 
@@ -386,8 +403,7 @@ const listenForFocusScroll = () => {
 };
 
 const focusRestoreText = ( button ) =>
-	button.getAttribute( 'data-tocguide-restore' ) ||
-	__( 'Show page', 'tocguide' );
+	button.getAttribute( 'data-tocguide-restore' ) || 'Show page';
 
 const appendFocusExitGlyph = ( host ) => {
 	const svg = document.createElementNS( 'http://www.w3.org/2000/svg', 'svg' );
@@ -437,7 +453,7 @@ const fillFocusExit = ( exit, restore ) => {
 	label.textContent = restore;
 	const detail = document.createElement( 'span' );
 	detail.className = 'tocguide__focus-exit-detail';
-	detail.textContent = __( 'Bring the rest back', 'tocguide' );
+	detail.textContent = focusNav ? textOf( focusNav, 'focusDetail' ) : '';
 	copy.append( label, detail );
 
 	const hint = document.createElement( 'span' );
@@ -446,7 +462,6 @@ const fillFocusExit = ( exit, restore ) => {
 	hint.textContent = 'Esc';
 
 	exit.append( icon, copy, hint );
-	exit.setAttribute( 'aria-label', restore );
 	exit.setAttribute( 'aria-keyshortcuts', 'Escape' );
 };
 
@@ -460,7 +475,8 @@ const ensureFocusExit = () => {
 	exit.id = FOCUS_EXIT_ID;
 	exit.className = 'tocguide__focus-exit';
 	exit.hidden = true;
-	document.body.appendChild( exit );
+	// First on the page, so the next Tab stop is in the post.
+	document.body.prepend( exit );
 	exit.addEventListener( 'click', () => {
 		if ( typeof stopFocus === 'function' ) {
 			stopFocus( true );
@@ -473,29 +489,7 @@ const syncFocusChrome = ( on ) => {
 	document
 		.querySelectorAll( '.tocguide__focus:not(.tocguide__focus-exit)' )
 		.forEach( ( btn ) => {
-			if ( ! btn.dataset.tocguideFocusLabel ) {
-				btn.dataset.tocguideFocusLabel =
-					btn.getAttribute( 'aria-label' ) ||
-					__( 'Focused reading', 'tocguide' );
-			}
-			if ( ! btn.dataset.tocguideFocusText ) {
-				const span = btn.querySelector( 'span' );
-				btn.dataset.tocguideFocusText = span
-					? span.textContent
-					: __( 'Focus', 'tocguide' );
-			}
-			const restore = focusRestoreText( btn );
 			btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-			btn.setAttribute(
-				'aria-label',
-				on ? restore : btn.dataset.tocguideFocusLabel
-			);
-			const label = btn.querySelector( 'span' );
-			if ( label ) {
-				label.textContent = on
-					? restore
-					: btn.dataset.tocguideFocusText;
-			}
 		} );
 
 	if ( ! on ) {
@@ -508,9 +502,7 @@ const syncFocusChrome = ( on ) => {
 	const source = document.querySelector(
 		'.tocguide__focus:not(.tocguide__focus-exit)'
 	);
-	const restore = source
-		? focusRestoreText( source )
-		: __( 'Show page', 'tocguide' );
+	const restore = source ? focusRestoreText( source ) : 'Show page';
 	const exit = ensureFocusExit();
 	fillFocusExit( exit, restore );
 	exit.hidden = false;
@@ -546,7 +538,10 @@ const initFocus = ( nav ) => {
 		listenForFocusScroll();
 		if ( persist ) {
 			remember( key, true );
-			announce( nav, __( 'Focused reading on.', 'tocguide' ) );
+			// The Focus button is hidden now, so move to the way back.
+			document
+				.getElementById( FOCUS_EXIT_ID )
+				.focus( { preventScroll: true } );
 		}
 		const paper = paintFocus();
 		if ( persist && paper && paper.scrollIntoView ) {
@@ -566,7 +561,8 @@ const initFocus = ( nav ) => {
 		}
 		if ( persist ) {
 			remember( key, false );
-			announce( nav, __( 'Focused reading off.', 'tocguide' ) );
+			// Keep the reading position: the button may be far up the page.
+			button.focus( { preventScroll: true } );
 		}
 	};
 
@@ -589,7 +585,13 @@ const initFocus = ( nav ) => {
 const initSmoothScroll = ( nav ) => {
 	nav.addEventListener( 'click', ( event ) => {
 		const link = event.target.closest( 'a[href^="#"]' );
-		if ( ! link || ! nav.contains( link ) ) {
+		if (
+			! link ||
+			! nav.contains( link ) ||
+			event.ctrlKey ||
+			event.metaKey ||
+			event.shiftKey
+		) {
 			return;
 		}
 		const target = headingFor( link );
@@ -610,6 +612,42 @@ const initSmoothScroll = ( nav ) => {
 		target.setAttribute( 'tabindex', '-1' );
 		target.focus( { preventScroll: true } );
 	} );
+};
+
+// ── Sticky outline above the text ─────────────────────────────────────────────
+
+/**
+ * Mark a sticky outline that sits in the same column as the post, because the
+ * text scrolls under it. The class caps its height and makes it opaque.
+ *
+ * @param {HTMLElement} nav The TOC nav element.
+ */
+const initSticky = ( nav ) => {
+	const heading = trackedHeadings( nav )[ 0 ];
+	if ( ! nav.classList.contains( 'is-sticky' ) || ! heading ) {
+		return;
+	}
+	const update = () => {
+		const box = nav.getBoundingClientRect();
+		const text = heading.getBoundingClientRect();
+		nav.classList.toggle(
+			'is-overlay',
+			window.getComputedStyle( nav ).position === 'sticky' &&
+				nav.parentElement.contains( heading ) &&
+				box.left < text.right &&
+				text.left < box.right
+		);
+	};
+	let parent = nav.parentElement;
+	let surface = '';
+	while ( parent && ! surface ) {
+		const color = window.getComputedStyle( parent ).backgroundColor;
+		surface = /^(transparent|rgba\(.*, 0\))$/.test( color ) ? '' : color;
+		parent = parent.parentElement;
+	}
+	nav.style.setProperty( '--tocguide-surface', surface || '#fff' );
+	update();
+	window.addEventListener( 'resize', update );
 };
 
 // ── Scroll spy (highlight active section) ────────────────────────────────────
@@ -829,41 +867,33 @@ const formatCitation = ( meta, headingText, slug, style ) => {
 };
 
 /**
- * @param {HTMLElement}      btn The button to mark as copied.
- * @param {HTMLElement|null} nav Optional nav for live-region announcement.
+ * Copy text and say whether it worked.
+ *
+ * @param {HTMLElement} nav     The TOC nav element.
+ * @param {HTMLElement} btn     Button that was pressed.
+ * @param {string}      value   Text to copy.
+ * @param {string}      message Name of the success message.
  */
-const showCopied = ( btn, nav ) => {
-	btn.classList.add( 'is-copied' );
-	if ( nav ) {
-		announce( nav, 'Citation copied.' );
-	}
-	setTimeout( () => btn.classList.remove( 'is-copied' ), 2200 );
-};
-
-/**
- * @param {string}           text Text to copy.
- * @param {HTMLElement}      btn  Button triggering the copy.
- * @param {HTMLElement|null} nav  Optional nav for live-region announcement.
- */
-const copyText = ( text, btn, nav = null ) => {
-	if ( navigator.clipboard && navigator.clipboard.writeText ) {
-		navigator.clipboard
-			.writeText( text )
-			.then( () => showCopied( btn, nav ) );
-		return;
-	}
-	// execCommand fallback for older browsers.
-	const ta = document.createElement( 'textarea' );
-	ta.value = text;
-	ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-	document.body.appendChild( ta );
-	ta.focus();
-	ta.select();
+const copyText = async ( nav, btn, value, message ) => {
+	let copied = false;
 	try {
-		document.execCommand( 'copy' );
-		showCopied( btn, nav );
-	} finally {
-		document.body.removeChild( ta );
+		await window.navigator.clipboard.writeText( value );
+		copied = true;
+	} catch {
+		// No clipboard API (plain HTTP, older browsers), or it was refused.
+		const field = document.createElement( 'textarea' );
+		field.value = value;
+		field.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+		document.body.appendChild( field );
+		field.select();
+		copied = document.execCommand( 'copy' );
+		field.remove();
+		btn.focus();
+	}
+	announce( nav, textOf( nav, copied ? message : 'copyFailed' ) );
+	if ( copied ) {
+		btn.classList.add( 'is-copied' );
+		setTimeout( () => btn.classList.remove( 'is-copied' ), 2200 );
 	}
 };
 
@@ -892,9 +922,10 @@ const initCitations = ( nav ) => {
 
 		btn.addEventListener( 'click', () => {
 			copyText(
-				formatCitation( meta, headingText, slug, style ),
+				nav,
 				btn,
-				nav
+				formatCitation( meta, headingText, slug, style ),
+				'cited'
 			);
 		} );
 	} );
@@ -932,12 +963,22 @@ const initReaderNotes = ( nav ) => {
 			return;
 		}
 
+		// Show in the button's name, not only its colour, that a note exists.
+		const label = btn.getAttribute( 'aria-label' );
+		const mark = ( on ) => {
+			btn.classList.toggle( 'has-content', on );
+			btn.setAttribute(
+				'aria-label',
+				on ? `${ label } (${ textOf( nav, 'noteSaved' ) })` : label
+			);
+		};
+
 		// Restore saved note and show indicator.
 		try {
 			const saved = localStorage.getItem( noteKey( postId, slug ) );
 			if ( saved ) {
 				ta.value = saved;
-				btn.classList.add( 'has-content' );
+				mark( true );
 			}
 		} catch {
 			// localStorage may be blocked.
@@ -964,10 +1005,10 @@ const initReaderNotes = ( nav ) => {
 					const val = ta.value.trim();
 					if ( val ) {
 						localStorage.setItem( noteKey( postId, slug ), val );
-						btn.classList.add( 'has-content' );
+						mark( true );
 					} else {
 						localStorage.removeItem( noteKey( postId, slug ) );
-						btn.classList.remove( 'has-content' );
+						mark( false );
 					}
 				} catch {
 					// localStorage may be blocked.
@@ -1157,9 +1198,13 @@ const initHoverPreviews = ( nav ) => {
 	document.body.appendChild( bubble );
 
 	let hideTimer = null;
+	let anchor = null;
 
-	const positionBubble = ( anchor ) => {
-		const rect = anchor.getBoundingClientRect();
+	const positionBubble = () => {
+		// Measure the words: the link itself can be as wide as the outline.
+		const words = document.createRange();
+		words.selectNodeContents( anchor );
+		const rect = words.getBoundingClientRect();
 		const gap = 12;
 		const vw = window.innerWidth;
 		const vh = window.innerHeight;
@@ -1180,13 +1225,22 @@ const initHoverPreviews = ( nav ) => {
 			left = rect.left - gap - bw;
 			side = 'is-left';
 		}
-		left = Math.max( 8, left );
 
 		// Center vertically on the anchor; clamp to viewport.
 		let top = rect.top + rect.height / 2 - bh / 2;
 		top = Math.max( 8, Math.min( top, vh - bh - 8 ) );
 
-		bubble.classList.remove( 'is-right', 'is-left' );
+		// No room on either side: go above, so the next link down stays clear.
+		if ( left < 8 ) {
+			side = 'is-stacked';
+			left = Math.max( 8, Math.min( rect.left, vw - bw - 8 ) );
+			top = rect.top - bh - gap / 2;
+			if ( top < 8 ) {
+				top = rect.bottom + gap / 2;
+			}
+		}
+
+		bubble.classList.remove( 'is-right', 'is-left', 'is-stacked' );
 		bubble.classList.add( side );
 		bubble.style.visibility = '';
 		bubble.style.top = Math.round( top ) + 'px';
@@ -1200,20 +1254,30 @@ const initHoverPreviews = ( nav ) => {
 		if ( ! text ) {
 			return;
 		}
-		const anchor = item.querySelector( '.tocguide__link' ) || item;
+		anchor = item.querySelector( '.tocguide__link' ) || item;
 		bubble.textContent = text;
 		bubble.classList.add( 'is-visible' );
-		positionBubble( anchor );
+		positionBubble();
 	};
 
 	const hideBubble = () => {
 		clearTimeout( hideTimer );
-		// Brief delay so moving between tight items feels smooth.
+		// Long enough to move the pointer onto the bubble.
 		hideTimer = setTimeout(
 			() => bubble.classList.remove( 'is-visible' ),
-			60
+			250
 		);
 	};
+
+	bubble.addEventListener( 'mouseenter', () => clearTimeout( hideTimer ) );
+	bubble.addEventListener( 'mouseleave', hideBubble );
+	// The bubble can cover the empty end of its link, so clicks still count.
+	bubble.addEventListener( 'click', () => anchor.click() );
+	document.addEventListener( 'keydown', ( event ) => {
+		if ( event.key === 'Escape' ) {
+			bubble.classList.remove( 'is-visible' );
+		}
+	} );
 
 	items.forEach( ( item ) => {
 		const link = item.querySelector( '.tocguide__link' );
@@ -1313,7 +1377,7 @@ const toWordHtml = ( title, items ) => {
 	} );
 	inner += '</li></ul>'.repeat( prevDepth - minDepth + 1 );
 	return (
-		`<!DOCTYPE html>\n<html><head><meta charset="utf-8">` +
+		`<!DOCTYPE html>\n<html lang="${ document.documentElement.lang }"><head><meta charset="utf-8">` +
 		`<title>${ esc( title ) }</title></head><body>${ inner }</body></html>`
 	);
 };
@@ -1390,49 +1454,12 @@ const initExport = ( nav ) => {
 			const docHtml = toWordHtml( pageTitle, items );
 
 			switch ( action ) {
-				case 'copy-md': {
-					const onCopy = () => {
-						announce( nav, 'Outline copied as Markdown.' );
-						btn.classList.add( 'is-copied' );
-						const confirm = btn.querySelector(
-							'.tocguide__export-confirm'
-						);
-						if ( confirm ) {
-							confirm.textContent = '✓';
-						}
-						setTimeout( () => {
-							btn.classList.remove( 'is-copied' );
-							if ( confirm ) {
-								confirm.textContent = '';
-							}
-						}, 2200 );
-					};
-
-					if (
-						navigator.clipboard &&
-						navigator.clipboard.writeText
-					) {
-						navigator.clipboard.writeText( md ).then( onCopy );
-					} else {
-						const ta = document.createElement( 'textarea' );
-						ta.value = md;
-						ta.style.cssText =
-							'position:fixed;opacity:0;top:0;left:0';
-						document.body.appendChild( ta );
-						ta.focus();
-						ta.select();
-						try {
-							document.execCommand( 'copy' );
-							onCopy();
-						} finally {
-							document.body.removeChild( ta );
-						}
-					}
+				case 'copy-md':
+					copyText( nav, btn, md, 'copied' );
 					break;
-				}
 				case 'download-md':
 					downloadFile( md, `${ slug }.md`, 'text/markdown' );
-					announce( nav, 'Markdown file downloaded.' );
+					announce( nav, textOf( nav, 'downloaded' ) );
 					break;
 				case 'download-doc':
 					downloadFile(
@@ -1440,7 +1467,7 @@ const initExport = ( nav ) => {
 						`${ slug }.doc`,
 						'application/msword'
 					);
-					announce( nav, 'Word document downloaded.' );
+					announce( nav, textOf( nav, 'downloaded' ) );
 					break;
 				case 'print':
 					printOutline( pageTitle, docHtml );
@@ -1469,6 +1496,7 @@ const initNav = ( nav ) => {
 	initClose( nav );
 	initFocus( nav );
 	initSmoothScroll( nav );
+	initSticky( nav );
 	initScrollSpy( nav );
 
 	if ( nav.classList.contains( 'has-hover-preview' ) ) {

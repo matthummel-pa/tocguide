@@ -38,6 +38,9 @@ Block Directory (those cannot have wp-admin UI).
 - Helpers live under `includes/` (loaded once from `tocguide.php`).
   `src/render.php` is output only — never declare functions there.
 - Admin UI loads only when `is_admin()`.
+- **Log every fix:** add a row (error, fix, pull request) to "Errors found and
+  fixed" under `[Unreleased]` in `CHANGELOG.md`. Errors left open go under
+  "Found, not fixed yet".
 - Front-end JS is `src/view.js` via `block.json` `viewScript`.
 - **Typography:** bold sans-serif only (Outfit / system UI). Never serif.
   See `.cursor/rules/brand-typography.mdc`. The front-end TOC block
