@@ -51,7 +51,15 @@ abstract class TOCguide_TestCase extends WP_UnitTestCase {
 	 * @return int
 	 */
 	protected function make_post( $content, $args = array() ) {
-		return self::factory()->post->create( array_merge( array( 'post_content' => $content ), $args ) );
+		return self::factory()->post->create(
+			array_merge(
+				array(
+					'post_content' => $content,
+					'post_excerpt' => '',
+				),
+				$args
+			)
+		);
 	}
 
 	/**

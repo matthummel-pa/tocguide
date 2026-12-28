@@ -44,11 +44,9 @@ class TOCguide_Plugin {
 		add_action( 'add_option_' . TOCguide_Settings::OPTION, array( $this, 'purge_page_cache' ) );
 		add_action( 'admin_init', array( 'TOCguide_Settings', 'register' ) );
 
-		// Gutenberg: ID injection via block rendering pipeline.
-		add_filter( 'render_block', array( 'TOCguide_Headings', 'add_heading_ids' ), 10, 2 );
-
-		// Page builders: ID injection via rendered HTML (runs after builder output).
-		add_filter( 'the_content', array( $this, 'inject_builder_heading_ids' ), 999 );
+		// Late, so blocks, shortcodes, and page builders have all printed their headings.
+		add_filter( 'the_content', array( $this, 'inject_heading_ids' ), 999 );
+		add_action( 'wp_footer', array( 'TOCguide_Headings', 'print_schema' ), 20 );
 
 		add_filter( 'the_content', array( $this, 'auto_insert' ), 12 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front_assets' ), 20 );
@@ -118,42 +116,26 @@ class TOCguide_Plugin {
 	}
 
 	/**
-	 * Inject heading IDs into page-builder-rendered HTML via the_content filter.
+	 * Add the outline's anchor ids to the headings in the finished content.
 	 *
-	 * This runs at priority 999 — after Elementor, Divi, Beaver Builder, Bricks,
-	 * WPBakery, and Oxygen have all generated their output — so headings that exist
-	 * only inside builder widgets receive the same ID slugs as the TOC links.
-	 * Skips gracefully on pure Gutenberg posts (render_block already handled those).
+	 * Working on the_content rather than on each block keeps headings from the
+	 * theme's templates out of it, and every call starts fresh, so building an
+	 * excerpt first does not use the ids up.
 	 *
 	 * @param string $content Rendered post content.
 	 * @return string
 	 */
-	public function inject_builder_heading_ids( $content ) {
-		if ( is_admin() || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+	public function inject_heading_ids( $content ) {
+		$post_id = (int) get_the_ID();
+		if ( is_admin() || ! $post_id || ! in_the_loop() || ! TOCguide_Headings::is_current_post( $post_id ) ) {
 			return $content;
 		}
 
-		if ( ! TOCguide_Headings::should_inject_ids() ) {
+		if ( post_password_required( $post_id ) || ! TOCguide_Headings::should_inject_ids() ) {
 			return $content;
 		}
 
-		$post_id = get_the_ID();
-		if ( ! $post_id ) {
-			return $content;
-		}
-
-		// Pure Gutenberg posts: render_block already injected the IDs.
-		$post = get_post( $post_id );
-		if ( $post && has_blocks( $post->post_content ) ) {
-			return $content;
-		}
-
-		$headings = TOCguide_Headings::get_all( $post_id );
-		if ( empty( $headings ) ) {
-			return $content;
-		}
-
-		return TOCguide_Headings::inject_ids_in_html( $content, $headings );
+		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_all( $post_id ) );
 	}
 
 	/**
@@ -389,7 +371,15 @@ class TOCguide_Plugin {
 		}
 
 		if ( 'after_first_heading' === $settings['auto_insert'] ) {
-			$updated = preg_replace( '/(<\/h[1-6]>)/i', '$1' . $toc, $content, 1 );
+			// A callback, because "$1" in a heading would be read as a backreference.
+			$updated = preg_replace_callback(
+				'/<\/h[1-6]>/i',
+				static function ( $closing_tag ) use ( $toc ) {
+					return $closing_tag[0] . $toc;
+				},
+				$content,
+				1
+			);
 			return is_string( $updated ) ? $updated : $content . $toc;
 		}
 
