@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 - **Style editor** in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, markers, and features beside a live preview of a sample article or one of your own posts. Undo, compare with the saved look, check phone and tablet widths, and see text contrast before you save. Existing settings and the default look are unchanged.
 - Border and marker options in the style editor: round the box corners and the marker corners separately, set the marker size, and give any preset a solid or gradient border.
+- **Reading time per section** as its own option in the style editor, the block, and the shortcode (`sectiontime="1"`). Until now it needed the full Reading Guide. Off by default.
 - Letters and Roman numerals for numbered outlines, in the style editor, the block, and the shortcode: `numbering="upper-alpha"`, `lower-alpha`, `upper-roman`, or `lower-roman`.
 
 ### Errors found and fixed

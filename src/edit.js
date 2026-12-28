@@ -261,6 +261,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		smoothScroll,
 		scrollOffset,
 		previewOnHover,
+		sectionTime,
 		guideMode,
 		showPreviews,
 		showDensity,
@@ -849,6 +850,18 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 						help={ __(
 							'Show the opening sentence of each section in a floating tooltip when hovering over its TOC link. Works on its own — no need to enable the full Reading Guide.',
+							'tocguide'
+						) }
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Reading time per section', 'tocguide' ) }
+						checked={ sectionTime }
+						onChange={ ( value ) =>
+							setAttributes( { sectionTime: value } )
+						}
+						help={ __(
+							'Show an estimate such as ~3 min beside each link on the published page.',
 							'tocguide'
 						) }
 					/>

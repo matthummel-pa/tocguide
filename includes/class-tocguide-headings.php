@@ -1040,7 +1040,7 @@ class TOCguide_Headings {
 		// ── Section data (shared by guide mode and hover previews) ───────────
 		$sections      = array();
 		$section_map   = array();
-		$need_sections = ! empty( $attributes['guideMode'] ) || ! empty( $attributes['previewOnHover'] );
+		$need_sections = ! empty( $attributes['guideMode'] ) || ! empty( $attributes['previewOnHover'] ) || ! empty( $attributes['sectionTime'] );
 		if ( $need_sections ) {
 			$sections = self::get_sections( $post_id );
 			foreach ( $sections as $section ) {
@@ -1088,6 +1088,17 @@ class TOCguide_Headings {
 			}
 			unset( $item );
 			$guide = array( 'preview_on_hover' => true );
+		}
+
+		// Reading time beside each section, with or without the full guide.
+		if ( ! empty( $attributes['sectionTime'] ) ) {
+			foreach ( $items as &$item ) {
+				if ( isset( $section_map[ $item['slug'] ] ) ) {
+					$item['read_minutes'] = $section_map[ $item['slug'] ]['read_minutes'];
+				}
+			}
+			unset( $item );
+			$guide['show_read_time'] = true;
 		}
 
 		// Always propagate the hover flag so render_list() can use it.

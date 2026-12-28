@@ -203,6 +203,7 @@ class TOCguide_Plugin {
 				'theme'       => 'inherit',
 				// Reading Guide shortcode attributes.
 				'preview'     => '0',   // hover-preview tooltip on TOC links.
+				'sectiontime' => '0',   // reading time per section, without the full guide.
 				'guide'       => '0',   // full Reading Guide mode.
 				'previews'    => '0',   // inline section content previews.
 				'density'     => '0',   // section density bars.
@@ -302,6 +303,7 @@ class TOCguide_Plugin {
 			'smoothScroll'        => $smooth,
 			// Reading Guide attributes.
 			'previewOnHover'      => $preview_hover,
+			'sectionTime'         => $this->is_truthy( $atts['sectiontime'] ),
 			'guideMode'           => $guide_mode,
 			'showPreviews'        => $guide_mode && $this->is_truthy( $atts['previews'] ),
 			'showDensity'         => $guide_mode && $this->is_truthy( $atts['density'] ),

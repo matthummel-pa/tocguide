@@ -102,6 +102,7 @@
 		"stylePreset": { "type": "string", "default": "default" },
 		"scrollOffset": { "type": "number", "default": -1 },
 		"previewOnHover": { "type": "boolean", "default": false },
+		"sectionTime": { "type": "boolean", "default": false },
 		"guideMode": { "type": "boolean", "default": false },
 		"showPreviews": { "type": "boolean", "default": true },
 		"showDensity": { "type": "boolean", "default": true },

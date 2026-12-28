@@ -81,4 +81,28 @@ class Test_TOCguide_Output extends TOCguide_TestCase {
 		update_post_meta( $post, '_bricks_page_content_2', serialize( array( array( 'name' => 'heading', 'settings' => array( 'text' => 'Injected' ) ) ) ) ); // phpcs:ignore
 		$this->assertSame( array(), TOCguide_Headings::get_all( $post ) );
 	}
+
+	/**
+	 * Reading time per section works without the full guide, and is off by default.
+	 */
+	public function test_section_time_without_the_guide() {
+		$content = $this->heading( 'Long' ) . $this->paragraph( str_repeat( 'word ', 450 ) ) . $this->heading( 'Short' ) . $this->paragraph( 'A few words.' );
+
+		$this->assertStringNotContainsString( 'tocguide__time', $this->view( $this->make_post( '[tocguide]' . $content ) ) );
+
+		$html = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '3', '1' ), $found[1] );
+		$this->assertStringNotContainsString( 'has-guide-mode', $html );
+		$this->assertStringNotContainsString( 'tocguide__total-time', $html );
+
+		$this->set_options(
+			array(
+				'auto_insert'       => 'before',
+				'auto_insert_types' => array( 'post' ),
+				'auto_section_time' => 1,
+			)
+		);
+		$this->assertStringContainsString( '~3&thinsp;min', $this->view( $this->make_post( $content ) ) );
+	}
 }

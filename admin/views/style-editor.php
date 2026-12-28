@@ -102,6 +102,7 @@ foreach ( array( 'normal', 'bold' ) as $tocguide_word ) {
 }
 
 $tocguide_features = array(
+	'auto_section_time'     => __( 'Reading time per section', 'tocguide' ),
 	'auto_guide_mode'       => __( 'Reading Guide', 'tocguide' ),
 	'auto_reading_progress' => __( 'Reading progress bar', 'tocguide' ),
 	'auto_export'           => __( 'Copy, download, and print bar', 'tocguide' ),

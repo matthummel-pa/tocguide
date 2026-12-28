@@ -62,6 +62,7 @@ class TOCguide_Settings {
 
 			// Reading Guide & Study Tools global defaults.
 			'auto_preview_hover'    => 0,
+			'auto_section_time'     => 0,
 			'auto_guide_mode'       => 0,
 			'auto_show_previews'    => 1,
 			'auto_show_density'     => 1,
@@ -211,6 +212,7 @@ class TOCguide_Settings {
 			'smoothScroll'        => 'inherit',
 			// Reading Guide global defaults.
 			'previewOnHover'      => ! empty( $settings['auto_preview_hover'] ),
+			'sectionTime'         => ! empty( $settings['auto_section_time'] ),
 			'guideMode'           => $guide_mode,
 			'showPreviews'        => $guide_mode && ! empty( $settings['auto_show_previews'] ),
 			'showDensity'         => $guide_mode && ! empty( $settings['auto_show_density'] ),
@@ -512,6 +514,7 @@ class TOCguide_Settings {
 			'auto_underline',
 			// Reading Guide & Study Tools checkboxes.
 			'auto_preview_hover',
+			'auto_section_time',
 			'auto_guide_mode',
 			'auto_show_previews',
 			'auto_show_density',

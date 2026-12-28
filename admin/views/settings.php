@@ -149,6 +149,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<code>previews="1"</code>
 								<code>density="1"</code>
 								<code>readtime="1"</code>
+								<code>sectiontime="1"</code>
 								<code>progress="1"</code>
 								<code>reactions="1"</code>
 								<code>citations="1"</code>
@@ -408,6 +409,10 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_two_columns]" value="1" <?php checked( $settings['auto_two_columns'], 1 ); ?>>
 									<?php esc_html_e( 'Two columns (stacks on small screens)', 'tocguide' ); ?>
+								</label><br>
+								<label>
+									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_section_time]" value="1" <?php checked( $settings['auto_section_time'], 1 ); ?>>
+									<?php esc_html_e( 'Reading time beside each section', 'tocguide' ); ?>
 								</label><br>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_underline]" value="1" <?php checked( $settings['auto_underline'], 1 ); ?>>
