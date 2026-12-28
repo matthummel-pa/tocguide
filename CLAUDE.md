@@ -38,6 +38,9 @@ Block Directory (those cannot have wp-admin UI).
 - Helpers live under `includes/` (loaded once from `tocguide.php`).
   `src/render.php` is output only — never declare functions there.
 - Admin UI loads only when `is_admin()`.
+- **Log every fix:** add a row (error, fix, pull request) to "Errors found and
+  fixed" under `[Unreleased]` in `CHANGELOG.md`. Errors left open go under
+  "Found, not fixed yet".
 - Front-end JS is `src/view.js` via `block.json` `viewScript`.
 - **Brand:** matthummel.com design system. Sans-serif only (Inter / IBM Plex on
   the docs site, system UI in wp-admin). Never serif.

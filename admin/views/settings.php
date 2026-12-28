@@ -30,8 +30,8 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 	</div>
 
 	<nav class="nav-tab-wrapper tocguide-admin__tabs" aria-label="<?php esc_attr_e( 'TOCguide sections', 'tocguide' ); ?>">
-		<a href="<?php echo esc_url( admin_url( 'options-general.php?page=tocguide' ) ); ?>" class="nav-tab <?php echo 'settings' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Settings', 'tocguide' ); ?></a>
-		<a href="<?php echo esc_url( admin_url( 'options-general.php?page=tocguide&tab=support' ) ); ?>" class="nav-tab <?php echo 'support' === $tab ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( 'Docs &amp; Support', 'tocguide' ); ?></a>
+		<a href="<?php echo esc_url( admin_url( 'options-general.php?page=tocguide' ) ); ?>" class="nav-tab <?php echo 'settings' === $tab ? 'nav-tab-active' : ''; ?>"<?php echo 'settings' === $tab ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Settings', 'tocguide' ); ?></a>
+		<a href="<?php echo esc_url( admin_url( 'options-general.php?page=tocguide&tab=support' ) ); ?>" class="nav-tab <?php echo 'support' === $tab ? 'nav-tab-active' : ''; ?>"<?php echo 'support' === $tab ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Docs &amp; Support', 'tocguide' ); ?></a>
 	</nav>
 
 	<?php if ( 'support' === $tab ) : ?>
@@ -70,7 +70,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 					<div class="tocguide-compat-group">
 						<strong><?php esc_html_e( 'WordPress &amp; PHP', 'tocguide' ); ?></strong>
 						<ul>
-							<li><?php esc_html_e( 'WordPress 6.4 through 7.1', 'tocguide' ); ?></li>
+							<li><?php esc_html_e( 'WordPress 6.6 through 7.1', 'tocguide' ); ?></li>
 							<li><?php esc_html_e( 'PHP 7.4, 8.0, 8.1, 8.2, 8.3', 'tocguide' ); ?></li>
 							<li><?php esc_html_e( 'Block editor + Classic Editor (shortcode)', 'tocguide' ); ?></li>
 						</ul>
@@ -198,7 +198,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 				'<span class="tocguide-color-field">'
 				. '<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" aria-label="%5$s">'
 				. '<input type="color" value="%6$s" aria-label="%7$s">'
-				. '<button type="button" class="tocguide-color-clear">%8$s</button>'
+				. '<button type="button" class="tocguide-color-clear" aria-label="%9$s">%8$s</button>'
 				. '</span>',
 				esc_attr( $field_id ),
 				esc_attr( $tocguide_opt ),
@@ -207,7 +207,8 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 				esc_attr( $label ),
 				esc_attr( $swatch_val ),
 				esc_attr( sprintf( /* translators: %s: colour field name. */ __( 'Pick %s', 'tocguide' ), $label ) ),
-				esc_html__( 'Clear', 'tocguide' )
+				esc_html__( 'Clear', 'tocguide' ),
+				esc_attr( sprintf( /* translators: %s: colour field name. */ __( 'Clear %s', 'tocguide' ), $label ) )
 			);
 		};
 	?>
@@ -319,6 +320,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'Position', 'tocguide' ); ?></th>
 						<td>
 							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Position', 'tocguide' ); ?></legend>
 								<label><input type="radio" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_insert]" value="none" <?php checked( $settings['auto_insert'], 'none' ); ?>> <?php esc_html_e( 'Off - only show when the block or shortcode is added', 'tocguide' ); ?></label><br>
 								<label><input type="radio" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_insert]" value="before" <?php checked( $settings['auto_insert'], 'before' ); ?>> <?php esc_html_e( 'Top of content', 'tocguide' ); ?></label><br>
 								<label><input type="radio" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_insert]" value="after_first_heading" <?php checked( $settings['auto_insert'], 'after_first_heading' ); ?>> <?php esc_html_e( 'After the first heading', 'tocguide' ); ?></label><br>
@@ -331,6 +333,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'Post types', 'tocguide' ); ?></th>
 						<td>
 							<fieldset class="tocguide-admin__checks">
+								<legend class="screen-reader-text"><?php esc_html_e( 'Post types', 'tocguide' ); ?></legend>
 								<?php foreach ( $types as $tocguide_post_type_obj ) : ?>
 									<label>
 										<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_insert_types][]" value="<?php echo esc_attr( $tocguide_post_type_obj->name ); ?>" <?php checked( in_array( $tocguide_post_type_obj->name, $settings['auto_insert_types'], true ) ); ?>>
@@ -367,6 +370,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'Heading levels', 'tocguide' ); ?></th>
 						<td>
 							<fieldset class="tocguide-admin__checks">
+								<legend class="screen-reader-text"><?php esc_html_e( 'Heading levels', 'tocguide' ); ?></legend>
 								<?php
 								$tocguide_level_keys = array(
 									'auto_show_h1' => 'H1',
@@ -391,6 +395,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'List', 'tocguide' ); ?></th>
 						<td>
 							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'List', 'tocguide' ); ?></legend>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_ordered]" value="1" <?php checked( $settings['auto_ordered'], 1 ); ?>>
 									<?php esc_html_e( 'Numbered list', 'tocguide' ); ?>
@@ -418,6 +423,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'Layout', 'tocguide' ); ?></th>
 						<td>
 							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Layout', 'tocguide' ); ?></legend>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_compact]" value="1" <?php checked( $settings['auto_compact'], 1 ); ?>>
 									<?php esc_html_e( 'Compact spacing', 'tocguide' ); ?>
@@ -440,6 +446,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><?php esc_html_e( 'Behavior', 'tocguide' ); ?></th>
 						<td>
 							<fieldset>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Behavior', 'tocguide' ); ?></legend>
 								<label>
 									<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_sticky]" value="1" <?php checked( $settings['auto_sticky'], 1 ); ?>>
 									<?php esc_html_e( 'Sticky while scrolling', 'tocguide' ); ?>
@@ -643,9 +650,9 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Link font weight', 'tocguide' ); ?></th>
+						<th scope="row"><label for="tocguide-design-font-weight"><?php esc_html_e( 'Link font weight', 'tocguide' ); ?></label></th>
 						<td>
-							<select name="<?php echo esc_attr( $tocguide_opt ); ?>[design_font_weight]">
+							<select id="tocguide-design-font-weight" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_font_weight]">
 								<option value="" <?php selected( $settings['design_font_weight'], '' ); ?>><?php esc_html_e( '— inherit from theme —', 'tocguide' ); ?></option>
 								<?php
 								foreach ( array( '300', '400', '500', '600', '700', '800' ) as $tocguide_fw ) :
@@ -889,9 +896,9 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<th scope="row"><label for="tocguide-focus-style"><?php esc_html_e( 'Focus ring style', 'tocguide' ); ?></label></th>
 						<td>
 							<select id="tocguide-focus-style" name="<?php echo esc_attr( $tocguide_opt ); ?>[focus_style]">
-								<option value="default" <?php selected( $settings['focus_style'], 'default' ); ?>><?php esc_html_e( 'Default — underline only (follows theme)', 'tocguide' ); ?></option>
-								<option value="bold" <?php selected( $settings['focus_style'], 'bold' ); ?>><?php esc_html_e( 'Bold — 3 px outline, offset 2 px (WCAG 2.1 AA)', 'tocguide' ); ?></option>
-								<option value="high-contrast" <?php selected( $settings['focus_style'], 'high-contrast' ); ?>><?php esc_html_e( 'High contrast — black outline on yellow background (WCAG 2.1 AAA)', 'tocguide' ); ?></option>
+								<option value="default" <?php selected( $settings['focus_style'], 'default' ); ?>><?php esc_html_e( 'Default — 2 px outline', 'tocguide' ); ?></option>
+								<option value="bold" <?php selected( $settings['focus_style'], 'bold' ); ?>><?php esc_html_e( 'Bold — 3 px outline', 'tocguide' ); ?></option>
+								<option value="high-contrast" <?php selected( $settings['focus_style'], 'high-contrast' ); ?>><?php esc_html_e( 'High contrast — black outline on yellow background', 'tocguide' ); ?></option>
 							</select>
 							<p class="description"><?php esc_html_e( 'Tab to a sample link in the preview to see this ring. It applies on the published outline and does not affect the block editor.', 'tocguide' ); ?></p>
 						</td>
@@ -901,7 +908,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 
 			</div>
 
-			<aside class="tocguide-preview">
+			<aside class="tocguide-preview" aria-labelledby="tocguide-preview-label">
 				<p class="tocguide-preview__label" id="tocguide-preview-label"><?php esc_html_e( 'Outline preview', 'tocguide' ); ?></p>
 				<p class="description"><?php esc_html_e( 'Updates as you change style, colours, and type. Save to publish this look.', 'tocguide' ); ?></p>
 				<p class="tocguide-preview__status screen-reader-text" id="tocguide-preview-status" aria-live="polite"></p>
@@ -922,19 +929,19 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 					<div class="tocguide__list" role="list">
 						<div class="tocguide__item" role="listitem">
 							<div class="tocguide__item-row">
-								<span class="tocguide__marker" aria-hidden="true">1</span>
+								<span class="tocguide__marker">1</span>
 								<a class="tocguide__link" href="#tocguide-preview-nav"><?php esc_html_e( 'Getting started', 'tocguide' ); ?></a>
 							</div>
 						</div>
 						<div class="tocguide__item" role="listitem">
 							<div class="tocguide__item-row">
-								<span class="tocguide__marker" aria-hidden="true">2</span>
+								<span class="tocguide__marker">2</span>
 								<a class="tocguide__link" href="#tocguide-preview-nav"><?php esc_html_e( 'How the styles differ', 'tocguide' ); ?></a>
 							</div>
 						</div>
 						<div class="tocguide__item" role="listitem">
 							<div class="tocguide__item-row">
-								<span class="tocguide__marker" aria-hidden="true">3</span>
+								<span class="tocguide__marker">3</span>
 								<a class="tocguide__link" href="#tocguide-preview-nav"><?php esc_html_e( 'Colours, type, and spacing', 'tocguide' ); ?></a>
 							</div>
 						</div>

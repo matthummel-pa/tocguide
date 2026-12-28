@@ -43,12 +43,12 @@ class TOCguide_Plugin {
 		add_action( 'update_option_' . TOCguide_Settings::OPTION, array( $this, 'purge_page_cache' ) );
 		add_action( 'add_option_' . TOCguide_Settings::OPTION, array( $this, 'purge_page_cache' ) );
 		add_action( 'admin_init', array( 'TOCguide_Settings', 'register' ) );
+		add_action( 'admin_init', array( 'TOCguide_Settings', 'autoload' ) );
 
-		// Gutenberg: ID injection via block rendering pipeline.
-		add_filter( 'render_block', array( 'TOCguide_Headings', 'add_heading_ids' ), 10, 2 );
-
-		// Page builders: ID injection via rendered HTML (runs after builder output).
-		add_filter( 'the_content', array( $this, 'inject_builder_heading_ids' ), 999 );
+		// Late, so blocks, shortcodes, and page builders have all printed their headings.
+		add_filter( 'the_content', array( $this, 'inject_heading_ids' ), 999 );
+		add_action( 'wp_footer', array( 'TOCguide_Headings', 'print_schema' ), 20 );
+		TOCguide_Core_Toc::boot();
 
 		add_filter( 'the_content', array( $this, 'auto_insert' ), 12 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front_assets' ), 20 );
@@ -87,6 +87,7 @@ class TOCguide_Plugin {
 			'markerStyle'        => isset( $design['design_marker_style'] ) ? $design['design_marker_style'] : '',
 			'shadow'             => isset( $design['design_shadow'] ) ? $design['design_shadow'] : '',
 			'designVars'         => TOCguide_Settings::design_css_vars(),
+			'accents'            => self::accent_map(),
 		);
 
 		wp_add_inline_script(
@@ -94,6 +95,26 @@ class TOCguide_Plugin {
 			'window.tocguideEditor = ' . wp_json_encode( $config ) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * How WordPress strips accents in the site language.
+	 *
+	 * The editor uses it to work out the same heading slugs as sanitize_title().
+	 *
+	 * @return array<string, string> Accented text to plain text, changed entries only.
+	 */
+	public static function accent_map() {
+		$from = array( 'l·l', '€', '£' );
+		// Latin-1 Supplement to Latin Extended-B, then Latin Extended Additional.
+		foreach ( array_merge( range( 0xA0, 0x24F ), range( 0x1E00, 0x1EFF ) ) as $code ) {
+			$from[] = html_entity_decode( '&#' . $code . ';', ENT_QUOTES, 'UTF-8' );
+		}
+
+		$from = array_values( array_unique( $from ) );
+		$to   = explode( "\n", remove_accents( implode( "\n", $from ) ) );
+
+		return count( $from ) === count( $to ) ? array_diff_assoc( array_combine( $from, $to ), array_combine( $from, $from ) ) : array();
 	}
 
 	/**
@@ -118,42 +139,26 @@ class TOCguide_Plugin {
 	}
 
 	/**
-	 * Inject heading IDs into page-builder-rendered HTML via the_content filter.
+	 * Add the outline's anchor ids to the headings in the finished content.
 	 *
-	 * This runs at priority 999 — after Elementor, Divi, Beaver Builder, Bricks,
-	 * WPBakery, and Oxygen have all generated their output — so headings that exist
-	 * only inside builder widgets receive the same ID slugs as the TOC links.
-	 * Skips gracefully on pure Gutenberg posts (render_block already handled those).
+	 * Working on the_content rather than on each block keeps headings from the
+	 * theme's templates out of it, and every call starts fresh, so building an
+	 * excerpt first does not use the ids up.
 	 *
 	 * @param string $content Rendered post content.
 	 * @return string
 	 */
-	public function inject_builder_heading_ids( $content ) {
-		if ( is_admin() || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+	public function inject_heading_ids( $content ) {
+		$post_id = (int) get_the_ID();
+		if ( is_admin() || ! $post_id || ! in_the_loop() || ! TOCguide_Headings::is_current_post( $post_id ) ) {
 			return $content;
 		}
 
-		if ( ! TOCguide_Headings::should_inject_ids() ) {
+		if ( post_password_required( $post_id ) || ! TOCguide_Headings::should_inject_ids() ) {
 			return $content;
 		}
 
-		$post_id = get_the_ID();
-		if ( ! $post_id ) {
-			return $content;
-		}
-
-		// Pure Gutenberg posts: render_block already injected the IDs.
-		$post = get_post( $post_id );
-		if ( $post && has_blocks( $post->post_content ) ) {
-			return $content;
-		}
-
-		$headings = TOCguide_Headings::get_all( $post_id );
-		if ( empty( $headings ) ) {
-			return $content;
-		}
-
-		return TOCguide_Headings::inject_ids_in_html( $content, $headings );
+		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_page( $post_id, max( 1, (int) get_query_var( 'page' ) ) ) );
 	}
 
 	/**
@@ -320,38 +325,75 @@ class TOCguide_Plugin {
 	}
 
 	/**
-	 * Ensure view script + block CSS load for shortcode and auto-insert
-	 * (block.json assets only auto-enqueue when the block is in content).
+	 * Load the outline's CSS and script in the head, only on pages that show one.
+	 *
+	 * Outlines found later (widgets, templates) load their own when they print.
 	 */
 	public function enqueue_front_assets() {
-		if ( ! is_singular() ) {
-			return;
-		}
-		$post = get_post();
-		if ( ! $post ) {
-			return;
-		}
-		$settings = TOCguide_Settings::get();
-		$needed   = has_block( 'tocguide/table-of-contents', $post )
-			|| TOCguide_Headings::content_has_shortcode( $post->post_content )
-			|| ( 'none' !== $settings['auto_insert'] && in_array( $post->post_type, $settings['auto_insert_types'], true ) )
-			|| TOCguide_Headings::should_inject_ids(); // Covers page-builder shortcode placements.
-		if ( ! $needed ) {
+		if ( $this->page_has_outline() ) {
+			TOCguide_Headings::enqueue_assets();
 			return;
 		}
 
-		$script = 'tocguide-table-of-contents-view-script';
-		$style  = 'tocguide-table-of-contents-style';
-		if ( wp_script_is( $script, 'registered' ) ) {
-			wp_enqueue_script( $script );
-		}
-		if ( wp_style_is( $style, 'registered' ) ) {
-			wp_enqueue_style( $style );
+		// Before 6.9, WordPress loads every block's CSS on every page of a classic theme.
+		if ( ! TOCguide_Headings::has_printed() && ! $this->widgets_have_outline() ) {
+			wp_dequeue_style( TOCguide_Headings::STYLE_HANDLE );
 		}
 	}
 
 	/**
-	 * Auto-insert a TOC when no block/shortcode is present.
+	 * Whether the post being viewed will show an outline.
+	 *
+	 * @return bool
+	 */
+	private function page_has_outline() {
+		$post = is_singular() ? get_post() : null;
+		if ( ! $post || post_password_required( $post ) ) {
+			return false;
+		}
+		if ( TOCguide_Headings::post_has_outline( $post ) ) {
+			return true;
+		}
+		return $this->auto_inserts_into( $post )
+			&& TOCguide_Headings::outline_items( TOCguide_Settings::block_attributes(), $post->ID );
+	}
+
+	/**
+	 * Whether auto-insert applies to this post.
+	 *
+	 * It skips posts where the author already placed an outline, ours or the
+	 * WordPress one, so there are never two.
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return bool
+	 */
+	private function auto_inserts_into( $post ) {
+		$settings = TOCguide_Settings::get();
+		return 'none' !== $settings['auto_insert']
+			&& in_array( $post->post_type, (array) $settings['auto_insert_types'], true )
+			&& ! has_block( 'tocguide/table-of-contents', $post )
+			&& ! TOCguide_Headings::content_has_shortcode( $post->post_content )
+			&& ! TOCguide_Core_Toc::in_post( $post );
+	}
+
+	/**
+	 * Whether a widget holds the block or shortcode.
+	 *
+	 * Sidebars print after the head, so this keeps their CSS from arriving late.
+	 *
+	 * @return bool
+	 */
+	private function widgets_have_outline() {
+		foreach ( array( 'widget_block', 'widget_text', 'widget_custom_html' ) as $option ) {
+			if ( false !== strpos( (string) wp_json_encode( get_option( $option, array() ) ), 'tocguide' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Auto-insert a TOC when no block, shortcode, or core outline is present.
 	 *
 	 * @param string $content Post content.
 	 * @return string
@@ -361,25 +403,8 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		$settings = TOCguide_Settings::get();
-		if ( 'none' === $settings['auto_insert'] ) {
-			return $content;
-		}
-
 		$post = get_post();
-		if ( ! $post ) {
-			return $content;
-		}
-
-		$types = $settings['auto_insert_types'];
-		if ( empty( $types ) || ! in_array( $post->post_type, $types, true ) ) {
-			return $content;
-		}
-
-		if ( has_block( 'tocguide/table-of-contents', $post ) ) {
-			return $content;
-		}
-		if ( TOCguide_Headings::content_has_shortcode( $post->post_content ) ) {
+		if ( ! $post || ! $this->auto_inserts_into( $post ) ) {
 			return $content;
 		}
 
@@ -388,8 +413,16 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		if ( 'after_first_heading' === $settings['auto_insert'] ) {
-			$updated = preg_replace( '/(<\/h[1-6]>)/i', '$1' . $toc, $content, 1 );
+		if ( 'after_first_heading' === TOCguide_Settings::get_value( 'auto_insert' ) ) {
+			// A callback, because "$1" in a heading would be read as a backreference.
+			$updated = preg_replace_callback(
+				'/<\/h[1-6]>/i',
+				static function ( $closing_tag ) use ( $toc ) {
+					return $closing_tag[0] . $toc;
+				},
+				$content,
+				1
+			);
 			return is_string( $updated ) ? $updated : $content . $toc;
 		}
 
@@ -404,7 +437,11 @@ class TOCguide_Plugin {
 	 */
 	public static function render_auto_block( $post_id ) {
 		$attributes = TOCguide_Settings::block_attributes();
-		$registry   = WP_Block_Type_Registry::get_instance();
+		if ( ! TOCguide_Headings::outline_items( $attributes, $post_id ) ) {
+			// Rendering the block would load its CSS and script even with nothing to show.
+			return '';
+		}
+		$registry = WP_Block_Type_Registry::get_instance();
 
 		if ( class_exists( 'WP_Block' ) && $registry->is_registered( 'tocguide/table-of-contents' ) ) {
 			$block = new WP_Block(
@@ -473,7 +510,7 @@ class TOCguide_Plugin {
 	 */
 	public static function activate() {
 		if ( false === get_option( TOCguide_Settings::OPTION ) ) {
-			add_option( TOCguide_Settings::OPTION, TOCguide_Settings::defaults(), '', false );
+			add_option( TOCguide_Settings::OPTION, TOCguide_Settings::defaults(), '', true );
 		}
 		set_transient( 'tocguide_activation_redirect', 1, 30 );
 	}

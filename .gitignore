@@ -4,3 +4,4 @@ build/
 *.zip
 .DS_Store
 svn-tocguide/
+.phpunit.result.cache

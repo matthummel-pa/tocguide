@@ -12,7 +12,7 @@ Standard operating procedure for contributing to **TOCguide**. Architecture: [`C
 | npm | 9+ | Lockfile |
 | Composer | 2+ (optional) | `phpcs` via `composer.json` |
 | Git | recent | VCS |
-| WordPress | 6.4+ / PHP 7.4+ | `wp-env`, Local, or Docker |
+| WordPress | 6.6+ / PHP 7.4+ | `wp-env`, Local, or Docker |
 
 ---
 

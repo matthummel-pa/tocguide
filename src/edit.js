@@ -7,7 +7,7 @@
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	useBlockProps,
 	InspectorControls,
@@ -147,10 +147,7 @@ function PreviewList( {
 									/>
 								) : null }
 								{ marker && marker !== 'bullet' ? (
-									<span
-										className="tocguide__marker"
-										aria-hidden="true"
-									>
+									<span className="tocguide__marker">
 										{ marker }
 									</span>
 								) : null }
@@ -1019,9 +1016,13 @@ export default function Edit( { attributes, setAttributes } ) {
 								} }
 							/>
 							<TextareaControl
-								label={ __(
-									'Reader teaser (optional)',
-									'tocguide'
+								label={ sprintf(
+									/* translators: %s: heading text. */
+									__(
+										'Reader teaser for “%s” (optional)',
+										'tocguide'
+									),
+									heading.text
 								) }
 								value={ sectionNotes[ heading.slug ] || '' }
 								onChange={ ( value ) => {
@@ -1058,7 +1059,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						placeholder={ __( 'Table of Contents', 'tocguide' ) }
 						allowedFormats={ [] }
 						withoutInteractiveFormatting
-						style={ showTitle ? undefined : { opacity: 0.45 } }
+						style={ showTitle ? undefined : { opacity: 0.7 } }
 					/>
 					<div
 						className="tocguide__header-actions"

@@ -85,11 +85,7 @@
 		"ordered": { "type": "boolean", "default": false },
 		"numbering": { "type": "string", "default": "default" },
 		"hideMarkers": { "type": "boolean", "default": false },
-		"excludeThemeStyles": {
-			"type": "string",
-			"default": "inherit",
-			"role": "local"
-		},
+		"excludeThemeStyles": { "type": "string", "default": "inherit" },
 		"collapsible": { "type": "boolean", "default": false },
 		"collapsedDefault": { "type": "boolean", "default": false },
 		"showClose": { "type": "boolean", "default": true },
@@ -101,26 +97,10 @@
 		"underlineLinks": { "type": "boolean", "default": false },
 		"highlightActive": { "type": "boolean", "default": true },
 		"maxHeight": { "type": "number", "default": 0 },
-		"minHeadings": {
-			"type": "number",
-			"default": -1,
-			"role": "local"
-		},
-		"smoothScroll": {
-			"type": "string",
-			"default": "inherit",
-			"role": "local"
-		},
-		"stylePreset": {
-			"type": "string",
-			"default": "default",
-			"role": "local"
-		},
-		"scrollOffset": {
-			"type": "number",
-			"default": -1,
-			"role": "local"
-		},
+		"minHeadings": { "type": "number", "default": -1 },
+		"smoothScroll": { "type": "string", "default": "inherit" },
+		"stylePreset": { "type": "string", "default": "default" },
+		"scrollOffset": { "type": "number", "default": -1 },
 		"previewOnHover": { "type": "boolean", "default": false },
 		"guideMode": { "type": "boolean", "default": false },
 		"showPreviews": { "type": "boolean", "default": true },
