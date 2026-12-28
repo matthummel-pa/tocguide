@@ -19,11 +19,26 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Highlighting, scroll offset, progress, Resume, and Focus work for headings in Japanese, Russian, and other non-Latin scripts.
 - A `%` in a custom HTML anchor no longer stops the outline's script.
 - Author notes appear for headings with non-Latin text, or with capitals or dots in the custom anchor.
+- Posts can use TOCguide and the WordPress Table of Contents block together. Both outlines link to the same headings, including headings with no custom anchor. The WordPress block currently ships in the Gutenberg plugin, not in WordPress 7.2.
+- In a post split by page breaks, a heading that repeats the text of one on an earlier page gets its own anchor.
+- A sticky outline no longer covers the heading it jumps to. When the post scrolls under it, it has a solid background and takes up at most 40% of the window. On phones and at high zoom it stays in place.
+- A long Fixed left or sticky outline scrolls on its own, so every link can be reached.
+- The outline is readable on dark themes: active link, buttons, and the Boxed and Card styles.
+- Opening an author note in a second outline no longer opens the one in the first. Notes also open for non-Latin headings.
 - Bricks data is no longer unserialized a second time.
 
 ### Changed
+- Auto-insert skips posts that already contain the WordPress Table of Contents block, so readers do not see two outlines.
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
+
+### Accessibility
+- Keyboard focus moves to Show page when Focus starts, and back to the Focus button when it ends.
+- Section previews on hover close with Escape, and stay open while the pointer is on them.
+- Screen readers get list numbers, read times, saved-note status, and which section each repeated button belongs to. Script messages can be translated, and a failed copy is announced.
+- Focus rings show on light and dark backgrounds, and the ring styles in Settings cover buttons too.
+- Links in Compact outlines and all small buttons are at least 24px tall.
+- Settings: every field group and Clear button has a name, and the section tabs follow the standard arrow-key pattern.
 
 ### Performance
 - The stylesheet and script load only on pages that show an outline. Before, auto-insert loaded them on every single post, page, and custom post type, including posts with too few headings.
@@ -32,7 +47,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Outlines in widgets and theme templates load their own stylesheet and script.
 - Scroll highlighting measures once per frame and changes the page only when the section changes. Focus stops rewriting the page while the reader scrolls.
 - The front-end script no longer needs `wp-dom-ready`.
-- The stylesheet is 21% smaller (52 KB to 41 KB before compression). Selectors listed under both `.tocguide` and `.wp-block-tocguide-table-of-contents` now appear once, with no visual change.
+- The stylesheet is 21% smaller before compression. Selectors listed under both `.tocguide` and `.wp-block-tocguide-table-of-contents` now appear once, with no visual change.
 
 ### Development
 - Jest tests cover the page and editor scripts.

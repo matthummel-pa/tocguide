@@ -106,6 +106,22 @@ class Test_Assets extends TOCguide_TestCase {
 	}
 
 	/**
+	 * Auto-insert skips posts with the WordPress outline, so nothing loads there.
+	 */
+	public function test_core_outline_does_not_load_assets() {
+		$this->set_options( array( 'auto_insert' => 'before' ) );
+		$stand_in = ! WP_Block_Type_Registry::get_instance()->is_registered( TOCguide_Core_Toc::BLOCK );
+		if ( $stand_in ) {
+			register_block_type( TOCguide_Core_Toc::BLOCK );
+		}
+		$this->load_head( $this->make_post( '<!-- wp:table-of-contents /-->' . $this->two_headings() ) );
+		if ( $stand_in ) {
+			unregister_block_type( TOCguide_Core_Toc::BLOCK );
+		}
+		$this->assert_loaded( false );
+	}
+
+	/**
 	 * CSS that WordPress loaded for every block is removed again.
 	 */
 	public function test_unused_stylesheet_is_removed() {

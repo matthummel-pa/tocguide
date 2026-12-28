@@ -152,6 +152,41 @@ class TOCguide_Headings {
 	}
 
 	/**
+	 * How many headings come before a page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return int
+	 */
+	public static function count_before_page( $post_id, $page ) {
+		$post = get_post( $post_id );
+		if ( ! $post || $page < 2 ) {
+			return 0;
+		}
+		$earlier  = array_slice( explode( '<!--nextpage-->', $post->post_content ), 0, $page - 1 );
+		$headings = array();
+		self::collect( self::expand_patterns( parse_blocks( implode( "\n", $earlier ) ) ), $headings );
+		return count( $headings );
+	}
+
+	/**
+	 * The outline headings printed on one page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return array All headings when the post is not split, or not made of heading blocks.
+	 */
+	public static function get_page( $post_id, $page ) {
+		$headings = array_values( self::get_all( $post_id ) );
+		$pages    = substr_count( (string) get_post_field( 'post_content', $post_id, 'raw' ), '<!--nextpage-->' ) + 1;
+		if ( $pages < 2 || self::count_before_page( $post_id, $pages + 1 ) !== count( $headings ) ) {
+			return $headings;
+		}
+		$start = self::count_before_page( $post_id, $page );
+		return array_slice( $headings, $start, self::count_before_page( $post_id, $page + 1 ) - $start );
+	}
+
+	/**
 	 * Put the content of synced and registered patterns in the block tree.
 	 *
 	 * Follows the same rules as core's render_block_core_block(): unpublished,
@@ -750,7 +785,8 @@ class TOCguide_Headings {
 			}
 
 			// ── Item opening tag ──────────────────────────────────────────────
-			$tip_id = $preview_on_hover ? 'tocguide-tip-' . sanitize_html_class( $slug ) : '';
+			// Unique ids, because a page can hold more than one outline.
+			$tip_id = $preview_on_hover && ! empty( $heading['preview'] ) ? wp_unique_id( 'tocguide-tip-' ) : '';
 			if ( $any_guide ) {
 				$item_extra = '';
 				if ( $preview_on_hover ) {
@@ -772,8 +808,8 @@ class TOCguide_Headings {
 			}
 
 			$has_author_note = isset( $notes[ $slug ] ) && '' !== (string) $notes[ $slug ];
-			$note_id         = $has_author_note ? 'tocguide-note-' . sanitize_html_class( $slug ) : '';
-			$rnote_id        = $show_reader_notes ? 'tocguide-rnote-' . sanitize_html_class( $slug ) : '';
+			$note_id         = $has_author_note ? wp_unique_id( 'tocguide-note-' ) : '';
+			$rnote_id        = $show_reader_notes ? wp_unique_id( 'tocguide-rnote-' ) : '';
 			$has_tools       = $show_reader_notes || $has_author_note || $show_citations;
 
 			// ── Link row: marker, heading, then icons on the right ───────────
@@ -781,7 +817,7 @@ class TOCguide_Headings {
 			if ( 'bullet' === $marker ) {
 				$html .= '<span class="tocguide__marker tocguide__marker--bullet" aria-hidden="true"></span>';
 			} elseif ( '' !== $marker ) {
-				$html .= '<span class="tocguide__marker" aria-hidden="true">' . esc_html( $marker ) . '</span>';
+				$html .= '<span class="tocguide__marker">' . esc_html( $marker ) . '</span>';
 			}
 
 			if ( $tip_id ) {
@@ -793,7 +829,7 @@ class TOCguide_Headings {
 			}
 			if ( $show_time && isset( $heading['read_minutes'] ) ) {
 				$mins  = (int) $heading['read_minutes'];
-				$html .= '<span class="tocguide__time" aria-hidden="true">~'
+				$html .= '<span class="tocguide__time">~'
 					. $mins . '&thinsp;'
 					/* translators: abbreviation for "minute" in read-time estimates, e.g. "~3 min" */
 					. esc_html( __( 'min', 'tocguide' ) )
@@ -814,26 +850,24 @@ class TOCguide_Headings {
 					$html .= '<button type="button" class="tocguide__icon-btn tocguide__note-toggle"'
 						. ' aria-expanded="false"'
 						. ' aria-controls="' . esc_attr( $note_id ) . '"'
-						. ' aria-label="' . esc_attr__( "Author's note", 'tocguide' ) . '">'
+						. ' aria-label="' . esc_attr( sprintf( /* translators: %s = heading text */ __( "Author's note for: %s", 'tocguide' ), $text ) ) . '">'
 						. self::icon_svg( 'pencil' )
 						. '</button>';
 				}
 				if ( $show_citations ) {
 					$html .= '<button type="button" class="tocguide__icon-btn tocguide__cite-btn"'
-						. ' aria-label="' . esc_attr__( 'Copy citation for this section', 'tocguide' ) . '">'
+						. ' aria-label="' . esc_attr( sprintf( /* translators: %s = heading text */ __( 'Copy citation for: %s', 'tocguide' ), $text ) ) . '">'
 						. self::icon_svg( 'cite' )
-						. '<span class="tocguide__visually-hidden">' . esc_html__( 'Cite', 'tocguide' ) . '</span>'
 						. '</button>';
 				}
 				$html .= '</span>';
 			}
 			$html .= '</div>';
 
-			// ── Hover tooltip label (screen-reader target for aria-describedby) ─
-			if ( $preview_on_hover && ! empty( $heading['preview'] ) ) {
-				$html .= '<span class="tocguide__tip-label tocguide__visually-hidden"'
-					. ' id="' . esc_attr( $tip_id ) . '"'
-					. ' role="tooltip">'
+			// ── Hover tooltip text. Hidden, so it is read only as the link's description ─
+			if ( $tip_id ) {
+				$html .= '<span class="tocguide__tip-label"'
+					. ' id="' . esc_attr( $tip_id ) . '" hidden>'
 					. esc_html( $heading['preview'] )
 					. '</span>';
 			}
@@ -875,7 +909,7 @@ class TOCguide_Headings {
 				);
 				$html        .= '<div class="tocguide__actions">';
 				$html        .= '<div class="tocguide__reactions" role="group" aria-label="'
-					. esc_attr__( 'React to this section', 'tocguide' ) . '">';
+					. esc_attr( sprintf( /* translators: %s = heading text */ __( 'React to: %s', 'tocguide' ), $text ) ) . '">';
 				foreach ( $reaction_map as $emoji => $label ) {
 					$html .= '<button type="button" class="tocguide__reaction"'
 						. ' aria-pressed="false"'
@@ -1207,6 +1241,11 @@ class TOCguide_Headings {
 			$guide_attrs['data-tocguide-reader-notes'] = '1';
 		}
 
+		$messages = self::script_messages( $attributes, $focus_mode );
+		if ( ! empty( $messages ) ) {
+			$guide_attrs['data-tocguide-text'] = (string) wp_json_encode( $messages );
+		}
+
 		if ( $wrap ) {
 			$wrapper_args = array_merge(
 				array(
@@ -1249,7 +1288,7 @@ class TOCguide_Headings {
 			}
 			$html .= '<div class="tocguide__header-actions">';
 			if ( $focus_mode ) {
-				$html .= '<button type="button" class="tocguide__focus" aria-pressed="false" aria-label="' . esc_attr__( 'Focused reading', 'tocguide' ) . '" data-tocguide-restore="' . esc_attr__( 'Show page', 'tocguide' ) . '">';
+				$html .= '<button type="button" class="tocguide__focus" aria-pressed="false" aria-label="' . esc_attr__( 'Focus: show only the post', 'tocguide' ) . '" data-tocguide-restore="' . esc_attr__( 'Show page', 'tocguide' ) . '">';
 				$html .= self::icon_svg( 'focus' );
 				$html .= '<span>' . esc_html__( 'Focus', 'tocguide' ) . '</span>';
 				$html .= '</button>';
@@ -1289,7 +1328,7 @@ class TOCguide_Headings {
 				}
 				$total_mins = max( 1, (int) ceil( $total_words / 200 ) );
 				/* translators: %d = estimated total reading time in minutes */
-				$html .= '<span class="tocguide__total-time" aria-hidden="true">'
+				$html .= '<span class="tocguide__total-time">'
 					/* translators: %d = estimated total reading time in minutes */
 					. sprintf( esc_html__( '~%d min total', 'tocguide' ), $total_mins )
 					. '</span>';
@@ -1336,17 +1375,16 @@ class TOCguide_Headings {
 				. ' aria-label="' . esc_attr__( 'Copy outline as Markdown', 'tocguide' ) . '">'
 				. self::icon_svg( 'copy' )
 				. '<span>' . esc_html__( 'Copy', 'tocguide' ) . '</span>'
-				. '<span class="tocguide__export-confirm tocguide__visually-hidden" role="status" aria-live="polite"></span>'
 				. '</button>';
 
 			$html .= '<button type="button" class="tocguide__export-btn" data-tocguide-action="download-md"'
-				. ' aria-label="' . esc_attr__( 'Download outline as Markdown file', 'tocguide' ) . '">'
+				. ' aria-label="' . esc_attr__( 'Download outline as .md file', 'tocguide' ) . '">'
 				. self::icon_svg( 'download' )
 				. '<span>' . esc_html__( '.md', 'tocguide' ) . '</span>'
 				. '</button>';
 
 			$html .= '<button type="button" class="tocguide__export-btn" data-tocguide-action="download-doc"'
-				. ' aria-label="' . esc_attr__( 'Download outline as Word document', 'tocguide' ) . '">'
+				. ' aria-label="' . esc_attr__( 'Download outline as .doc file', 'tocguide' ) . '">'
 				. self::icon_svg( 'download' )
 				. '<span>' . esc_html__( '.doc', 'tocguide' ) . '</span>'
 				. '</button>';
@@ -1367,6 +1405,36 @@ class TOCguide_Headings {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Translated text that view.js shows or announces, for the features in use.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @param bool  $focus_mode Whether the Focus button is shown.
+	 * @return array<string, string>
+	 */
+	private static function script_messages( $attributes, $focus_mode ) {
+		$messages = array();
+		$cites    = ! empty( $attributes['guideMode'] ) && ! empty( $attributes['showCitations'] );
+		$exports  = ! empty( $attributes['showExport'] );
+		if ( $focus_mode ) {
+			$messages['focusDetail'] = __( 'Bring the rest back', 'tocguide' );
+		}
+		if ( ! empty( $attributes['showReaderNotes'] ) ) {
+			$messages['noteSaved'] = __( 'has a note', 'tocguide' );
+		}
+		if ( $cites ) {
+			$messages['cited'] = __( 'Citation copied.', 'tocguide' );
+		}
+		if ( $exports ) {
+			$messages['copied']     = __( 'Outline copied as Markdown.', 'tocguide' );
+			$messages['downloaded'] = __( 'Outline downloaded.', 'tocguide' );
+		}
+		if ( $cites || $exports ) {
+			$messages['copyFailed'] = __( 'Copying failed. Your browser blocked it.', 'tocguide' );
+		}
+		return $messages;
 	}
 
 	/**

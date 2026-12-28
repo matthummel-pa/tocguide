@@ -48,6 +48,7 @@ class TOCguide_Plugin {
 		// Late, so blocks, shortcodes, and page builders have all printed their headings.
 		add_filter( 'the_content', array( $this, 'inject_heading_ids' ), 999 );
 		add_action( 'wp_footer', array( 'TOCguide_Headings', 'print_schema' ), 20 );
+		TOCguide_Core_Toc::boot();
 
 		add_filter( 'the_content', array( $this, 'auto_insert' ), 12 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front_assets' ), 20 );
@@ -157,7 +158,7 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_all( $post_id ) );
+		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_page( $post_id, max( 1, (int) get_query_var( 'page' ) ) ) );
 	}
 
 	/**
@@ -353,11 +354,26 @@ class TOCguide_Plugin {
 		if ( TOCguide_Headings::post_has_outline( $post ) ) {
 			return true;
 		}
+		return $this->auto_inserts_into( $post )
+			&& TOCguide_Headings::outline_items( TOCguide_Settings::block_attributes(), $post->ID );
+	}
 
+	/**
+	 * Whether auto-insert applies to this post.
+	 *
+	 * It skips posts where the author already placed an outline, ours or the
+	 * WordPress one, so there are never two.
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return bool
+	 */
+	private function auto_inserts_into( $post ) {
 		$settings = TOCguide_Settings::get();
 		return 'none' !== $settings['auto_insert']
-			&& in_array( $post->post_type, $settings['auto_insert_types'], true )
-			&& ! empty( TOCguide_Headings::outline_items( TOCguide_Settings::block_attributes(), $post->ID ) );
+			&& in_array( $post->post_type, (array) $settings['auto_insert_types'], true )
+			&& ! has_block( 'tocguide/table-of-contents', $post )
+			&& ! TOCguide_Headings::content_has_shortcode( $post->post_content )
+			&& ! TOCguide_Core_Toc::in_post( $post );
 	}
 
 	/**
@@ -377,7 +393,7 @@ class TOCguide_Plugin {
 	}
 
 	/**
-	 * Auto-insert a TOC when no block/shortcode is present.
+	 * Auto-insert a TOC when no block, shortcode, or core outline is present.
 	 *
 	 * @param string $content Post content.
 	 * @return string
@@ -387,25 +403,8 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		$settings = TOCguide_Settings::get();
-		if ( 'none' === $settings['auto_insert'] ) {
-			return $content;
-		}
-
 		$post = get_post();
-		if ( ! $post ) {
-			return $content;
-		}
-
-		$types = $settings['auto_insert_types'];
-		if ( empty( $types ) || ! in_array( $post->post_type, $types, true ) ) {
-			return $content;
-		}
-
-		if ( has_block( 'tocguide/table-of-contents', $post ) ) {
-			return $content;
-		}
-		if ( TOCguide_Headings::content_has_shortcode( $post->post_content ) ) {
+		if ( ! $post || ! $this->auto_inserts_into( $post ) ) {
 			return $content;
 		}
 
@@ -414,7 +413,7 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		if ( 'after_first_heading' === $settings['auto_insert'] ) {
+		if ( 'after_first_heading' === TOCguide_Settings::get_value( 'auto_insert' ) ) {
 			// A callback, because "$1" in a heading would be read as a backreference.
 			$updated = preg_replace_callback(
 				'/<\/h[1-6]>/i',
