@@ -65,6 +65,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 | The front-end script waited on an extra WordPress script, `wp-dom-ready`. | It no longer needs it. | [#50] |
 | Scroll highlighting and Focus changed the page on every scroll. | The page changes only when the section does. | [#50] |
 | Most CSS selectors were listed twice. | Each is listed once. | [#50] |
+| A shortcode outline in a text widget or theme template printed without its stylesheet and script. | Each outline loads its own files when it prints. | [#50] |
 
 **Documentation and testing**
 
@@ -87,6 +88,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 - Auto-insert skips posts that already contain the WordPress Table of Contents block, so readers do not see two outlines.
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
+- On WordPress 6.6 to 6.8 with a classic theme, an outline printed by a theme template gets its stylesheet in the footer. To keep it in the head, enqueue `tocguide-table-of-contents-style` on `wp_enqueue_scripts` at a priority above 20.
 
 ### Development
 - Jest tests cover the page and editor scripts.

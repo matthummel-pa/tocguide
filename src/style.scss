@@ -1,5 +1,4 @@
-.wp-block-tocguide-table-of-contents,
-.tocguide {
+.wp-block-tocguide-table-of-contents {
 	--tocguide-ink: currentcolor;
 	--tocguide-line: color-mix(in srgb, currentcolor 14%, transparent);
 	--tocguide-accent: #2f6f4e;
@@ -29,13 +28,11 @@
 }
 
 /* An accent chosen in Design settings is used as it is. */
-.wp-block-tocguide-table-of-contents[style*="--tocguide-accent:"],
-.tocguide[style*="--tocguide-accent:"] {
+.wp-block-tocguide-table-of-contents[style*="--tocguide-accent:"] {
 	--tocguide-accent-text: var(--tocguide-accent);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__header,
-.tocguide .tocguide__header {
+.wp-block-tocguide-table-of-contents .tocguide__header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -44,8 +41,7 @@
 	margin: 0 0 0.75rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__header-actions,
-.tocguide .tocguide__header-actions {
+.wp-block-tocguide-table-of-contents .tocguide__header-actions {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -53,8 +49,7 @@
 	flex-shrink: 0;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__title,
-.tocguide .tocguide__title {
+.wp-block-tocguide-table-of-contents .tocguide__title {
 	margin: 0 0 0.65rem;
 	color: var(--tocguide-title-color, var(--tocguide-color, inherit));
 	font-family: inherit;
@@ -64,8 +59,7 @@
 	line-height: var(--tocguide-line-height, 1.3);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__header .tocguide__title,
-.tocguide .tocguide__header .tocguide__title {
+.wp-block-tocguide-table-of-contents .tocguide__header .tocguide__title {
 	flex: 1 1 6rem;
 	min-width: 0;
 	margin: 0;
@@ -75,11 +69,7 @@
 .wp-block-tocguide-table-of-contents .tocguide__toggle,
 .wp-block-tocguide-table-of-contents .tocguide__close,
 .wp-block-tocguide-table-of-contents .tocguide__focus,
-.wp-block-tocguide-table-of-contents .tocguide__restore,
-.tocguide .tocguide__toggle,
-.tocguide .tocguide__close,
-.tocguide .tocguide__focus,
-.tocguide .tocguide__restore {
+.wp-block-tocguide-table-of-contents .tocguide__restore {
 	appearance: none;
 	border: 1px solid color-mix(in srgb, var(--tocguide-icon-color, var(--tocguide-accent)) 32%, transparent);
 	background: color-mix(in srgb, var(--tocguide-icon-color, var(--tocguide-accent)) 8%, #fff);
@@ -98,9 +88,7 @@
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__toggle,
-.wp-block-tocguide-table-of-contents .tocguide__close,
-.tocguide .tocguide__toggle,
-.tocguide .tocguide__close {
+.wp-block-tocguide-table-of-contents .tocguide__close {
 	box-sizing: border-box;
 	width: 2rem;
 	height: 2rem;
@@ -115,17 +103,14 @@
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__focus,
-.wp-block-tocguide-table-of-contents .tocguide__restore,
-.tocguide .tocguide__focus,
-.tocguide .tocguide__restore {
+.wp-block-tocguide-table-of-contents .tocguide__restore {
 	gap: 0.35rem;
 	height: 2rem;
 	padding: 0 0.7rem;
 	font-size: 0.75rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__restore[hidden],
-.tocguide .tocguide__restore[hidden] {
+.wp-block-tocguide-table-of-contents .tocguide__restore[hidden] {
 	display: none;
 }
 
@@ -133,19 +118,13 @@
 .wp-block-tocguide-table-of-contents .tocguide__close:hover,
 .wp-block-tocguide-table-of-contents .tocguide__focus:hover,
 .wp-block-tocguide-table-of-contents .tocguide__restore:hover,
-.wp-block-tocguide-table-of-contents .tocguide__focus[aria-pressed="true"],
-.tocguide .tocguide__toggle:hover,
-.tocguide .tocguide__close:hover,
-.tocguide .tocguide__focus:hover,
-.tocguide .tocguide__restore:hover,
-.tocguide .tocguide__focus[aria-pressed="true"] {
+.wp-block-tocguide-table-of-contents .tocguide__focus[aria-pressed="true"] {
 	background: var(--tocguide-icon-color, var(--tocguide-accent));
 	border-color: transparent;
 	color: #fff;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__toggle-icon,
-.tocguide .tocguide__toggle-icon {
+.wp-block-tocguide-table-of-contents .tocguide__toggle-icon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -156,60 +135,47 @@
 	transition: transform 0.2s ease;
 }
 
-.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__body,
-.tocguide.is-collapsed .tocguide__body {
+.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__body {
 	display: none;
 }
 
-.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__toggle-icon,
-.tocguide.is-collapsed .tocguide__toggle-icon {
+.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__toggle-icon {
 	transform: rotate(180deg);
 }
 
-.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__header,
-.tocguide.is-collapsed .tocguide__header {
+.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__header {
 	margin-bottom: 0;
 }
 
-.wp-block-tocguide-table-of-contents.is-dismissed,
-.tocguide.is-dismissed {
+.wp-block-tocguide-table-of-contents.is-dismissed {
 	padding: 0;
 	border: 0;
 	background: transparent;
 	box-shadow: none;
 }
 
-.wp-block-tocguide-table-of-contents.is-dismissed > :not(.tocguide__restore),
-.tocguide.is-dismissed > :not(.tocguide__restore) {
+.wp-block-tocguide-table-of-contents.is-dismissed > :not(.tocguide__restore) {
 	display: none;
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__list,
 .wp-block-tocguide-table-of-contents ol,
-.wp-block-tocguide-table-of-contents ul,
-.tocguide .tocguide__list,
-.tocguide ol,
-.tocguide ul {
+.wp-block-tocguide-table-of-contents ul {
 	margin: 0;
 	padding-inline-start: 1rem;
 }
 
-.wp-block-tocguide-table-of-contents.is-theme-isolated .tocguide__list,
-.tocguide.is-theme-isolated .tocguide__list {
+.wp-block-tocguide-table-of-contents.is-theme-isolated .tocguide__list {
 	padding-inline-start: 0;
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__item,
-.wp-block-tocguide-table-of-contents li,
-.tocguide .tocguide__item,
-.tocguide li {
+.wp-block-tocguide-table-of-contents li {
 	margin: var(--tocguide-item-gap, 0.4rem) 0;
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__link,
-.wp-block-tocguide-table-of-contents a,
-.tocguide .tocguide__link,
-.tocguide a {
+.wp-block-tocguide-table-of-contents a {
 	text-decoration: none;
 	color: var(--tocguide-link-color, inherit);
 	font-family: inherit;
@@ -226,30 +192,23 @@
 .wp-block-tocguide-table-of-contents .tocguide__link:hover,
 .wp-block-tocguide-table-of-contents .tocguide__link:focus-visible,
 .wp-block-tocguide-table-of-contents a:hover,
-.wp-block-tocguide-table-of-contents a:focus-visible,
-.tocguide .tocguide__link:hover,
-.tocguide .tocguide__link:focus-visible,
-.tocguide a:hover,
-.tocguide a:focus-visible {
+.wp-block-tocguide-table-of-contents a:focus-visible {
 	color: var(--tocguide-link-hover, var(--tocguide-link-color, inherit));
 	text-decoration: underline;
 }
 
 
-.wp-block-tocguide-table-of-contents .tocguide__link.is-active,
-.tocguide .tocguide__link.is-active {
+.wp-block-tocguide-table-of-contents .tocguide__link.is-active {
 	font-weight: 700;
 	color: var(--tocguide-accent-text);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__sub,
-.tocguide .tocguide__sub {
+.wp-block-tocguide-table-of-contents .tocguide__sub {
 	margin-block-start: 0.35rem;
 	padding-inline-start: 1rem;
 }
 
-.wp-block-tocguide-table-of-contents.is-sticky,
-.tocguide.is-sticky {
+.wp-block-tocguide-table-of-contents.is-sticky {
 	position: sticky;
 	top: var(--tocguide-offset, 96px);
 	z-index: 5;
@@ -259,8 +218,7 @@
 }
 
 /* view.js adds this when the post scrolls under the sticky outline. */
-.wp-block-tocguide-table-of-contents.is-overlay,
-.tocguide.is-overlay {
+.wp-block-tocguide-table-of-contents.is-overlay {
 	max-height: 40vh;
 }
 
@@ -277,15 +235,13 @@
 /* On phones, and at high zoom, a sticky outline would cover the post. */
 @media (max-width: 781px), (max-height: 480px) {
 
-	.wp-block-tocguide-table-of-contents.is-sticky,
-	.tocguide.is-sticky {
+	.wp-block-tocguide-table-of-contents.is-sticky {
 		position: static;
 		max-height: none;
 	}
 }
 
 .wp-block-tocguide-table-of-contents.is-style-minimal,
-.tocguide.is-style-minimal,
 .tocguide.tocguide--minimal {
 	background: var(--tocguide-bg, transparent);
 	border: 0;
@@ -295,7 +251,6 @@
 }
 
 .wp-block-tocguide-table-of-contents.is-style-boxed,
-.tocguide.is-style-boxed,
 .tocguide.tocguide--boxed {
 	background: var(--tocguide-bg, #f4f7f5);
 	border: var(--tocguide-border-width, 1px) solid var(--tocguide-border-color, #c5d4c8);
@@ -305,7 +260,6 @@
 }
 
 .wp-block-tocguide-table-of-contents.is-style-underline,
-.tocguide.is-style-underline,
 .tocguide.tocguide--underline {
 	background: var(--tocguide-bg, transparent);
 	border: 0;
@@ -316,13 +270,11 @@
 }
 
 .wp-block-tocguide-table-of-contents.is-style-underline .tocguide__title,
-.tocguide.is-style-underline .tocguide__title,
 .tocguide.tocguide--underline .tocguide__title {
 	padding-block-start: 0.75rem;
 }
 
 .wp-block-tocguide-table-of-contents.is-style-card,
-.tocguide.is-style-card,
 .tocguide.tocguide--card {
 	background: var(--tocguide-bg, #fff);
 	border: 0;
@@ -338,27 +290,22 @@
 	color: var(--tocguide-color, #1f2937);
 }
 
-.wp-block-tocguide-table-of-contents.has-shadow-soft,
-.tocguide.has-shadow-soft {
+.wp-block-tocguide-table-of-contents.has-shadow-soft {
 	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
 }
 
-.wp-block-tocguide-table-of-contents.has-shadow-medium,
-.tocguide.has-shadow-medium {
+.wp-block-tocguide-table-of-contents.has-shadow-medium {
 	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
 }
 
 .wp-block-tocguide-table-of-contents.is-style-minimal.has-shadow-soft,
 .wp-block-tocguide-table-of-contents.is-style-minimal.has-shadow-medium,
-.tocguide.is-style-minimal.has-shadow-soft,
-.tocguide.is-style-minimal.has-shadow-medium,
 .tocguide.tocguide--minimal.has-shadow-soft,
 .tocguide.tocguide--minimal.has-shadow-medium {
 	box-shadow: none;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__visually-hidden,
-.tocguide .tocguide__visually-hidden {
+.wp-block-tocguide-table-of-contents .tocguide__visually-hidden {
 	border: 0;
 	clip: rect(1px, 1px, 1px, 1px);
 	clip-path: inset(50%);
@@ -371,29 +318,24 @@
 	word-wrap: normal !important;
 }
 
-.wp-block-tocguide-table-of-contents.is-compact,
-.tocguide.is-compact {
+.wp-block-tocguide-table-of-contents.is-compact {
 	padding: var(--tocguide-padding, 0.35rem 0.65rem);
 	font-size: var(--tocguide-font-size, 0.8em);
 }
 
-.wp-block-tocguide-table-of-contents.is-compact .tocguide__item,
-.tocguide.is-compact .tocguide__item {
+.wp-block-tocguide-table-of-contents.is-compact .tocguide__item {
 	margin: var(--tocguide-item-gap, 0) 0;
 }
 
-.wp-block-tocguide-table-of-contents.is-compact .tocguide__link,
-.tocguide.is-compact .tocguide__link {
+.wp-block-tocguide-table-of-contents.is-compact .tocguide__link {
 	padding-block: 0.22rem;
 }
 
-.wp-block-tocguide-table-of-contents.is-compact .tocguide__title,
-.tocguide.is-compact .tocguide__title {
+.wp-block-tocguide-table-of-contents.is-compact .tocguide__title {
 	margin-bottom: 0.2rem;
 }
 
 .wp-block-tocguide-table-of-contents.is-style-minimal.is-compact,
-.tocguide.is-style-minimal.is-compact,
 .tocguide.tocguide--minimal.is-compact {
 	padding: var(--tocguide-padding, 0);
 }
@@ -401,37 +343,29 @@
 .wp-block-tocguide-table-of-contents.is-no-markers .tocguide__list,
 .wp-block-tocguide-table-of-contents.is-no-markers .tocguide__sub,
 .wp-block-tocguide-table-of-contents.is-no-markers ol,
-.wp-block-tocguide-table-of-contents.is-no-markers ul,
-.tocguide.is-no-markers .tocguide__list,
-.tocguide.is-no-markers .tocguide__sub,
-.tocguide.is-no-markers ol,
-.tocguide.is-no-markers ul {
+.wp-block-tocguide-table-of-contents.is-no-markers ul {
 	list-style: none;
 	padding-inline-start: 0;
 }
 
-.wp-block-tocguide-table-of-contents.is-nested-counters .tocguide__sub,
-.tocguide.is-nested-counters .tocguide__sub {
+.wp-block-tocguide-table-of-contents.is-nested-counters .tocguide__sub {
 	padding-inline-start: 1.1rem;
 }
 
-.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list,
-.tocguide.has-columns-2 > .tocguide__body > .tocguide__list {
+.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	column-gap: 1.5rem;
 }
 
-.wp-block-tocguide-table-of-contents.has-underlined-links .tocguide__link,
-.tocguide.has-underlined-links .tocguide__link {
+.wp-block-tocguide-table-of-contents.has-underlined-links .tocguide__link {
 	text-decoration: underline;
 }
 
 /* ── Focus ring accessibility settings ───────────────────────────────────── */
 
 /* Bold focus ring. */
-.wp-block-tocguide-table-of-contents[data-tocguide-focus="bold"] .tocguide__link:focus-visible,
-.tocguide[data-tocguide-focus="bold"] .tocguide__link:focus-visible {
+.wp-block-tocguide-table-of-contents[data-tocguide-focus="bold"] .tocguide__link:focus-visible {
 	outline: 3px solid currentcolor;
 	outline-offset: 2px;
 	border-radius: 2px;
@@ -439,8 +373,7 @@
 }
 
 /* High-contrast focus ring. */
-.wp-block-tocguide-table-of-contents[data-tocguide-focus="high-contrast"] .tocguide__link:focus-visible,
-.tocguide[data-tocguide-focus="high-contrast"] .tocguide__link:focus-visible {
+.wp-block-tocguide-table-of-contents[data-tocguide-focus="high-contrast"] .tocguide__link:focus-visible {
 	outline: 3px solid #000;
 	outline-offset: 2px;
 	background: #ff0;
@@ -449,8 +382,7 @@
 	text-decoration: none;
 }
 
-.wp-block-tocguide-table-of-contents.has-max-height .tocguide__body,
-.tocguide.has-max-height .tocguide__body {
+.wp-block-tocguide-table-of-contents.has-max-height .tocguide__body {
 	max-height: var(--tocguide-max-height, 320px);
 	overflow: auto;
 	padding-inline-end: 0.35rem;
@@ -458,10 +390,7 @@
 
 .wp-block-tocguide-table-of-contents h2.tocguide__title,
 .wp-block-tocguide-table-of-contents h3.tocguide__title,
-.wp-block-tocguide-table-of-contents h4.tocguide__title,
-.tocguide h2.tocguide__title,
-.tocguide h3.tocguide__title,
-.tocguide h4.tocguide__title {
+.wp-block-tocguide-table-of-contents h4.tocguide__title {
 	font-size: var(--tocguide-title-size, 1.05em);
 	overflow-wrap: break-word;
 }
@@ -470,13 +399,11 @@
    font size, or item gap still wins over these fallbacks. */
 @media (max-width: 781px) {
 
-	.wp-block-tocguide-table-of-contents,
-	.tocguide {
+	.wp-block-tocguide-table-of-contents {
 		margin-block: 1rem;
 	}
 
-	.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list,
-	.tocguide.has-columns-2 > .tocguide__body > .tocguide__list {
+	.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list {
 		grid-template-columns: 1fr;
 	}
 
@@ -486,14 +413,11 @@
 	}
 
 	.wp-block-tocguide-table-of-contents .tocguide__item,
-	.wp-block-tocguide-table-of-contents li,
-	.tocguide .tocguide__item,
-	.tocguide li {
+	.wp-block-tocguide-table-of-contents li {
 		margin: var(--tocguide-item-gap, 0.28rem) 0;
 	}
 
-	.wp-block-tocguide-table-of-contents.has-guide-mode .tocguide__item,
-	.tocguide.has-guide-mode .tocguide__item {
+	.wp-block-tocguide-table-of-contents.has-guide-mode .tocguide__item {
 		padding-bottom: 0.15rem;
 		margin-bottom: var(--tocguide-item-gap, 0.28rem);
 	}
@@ -502,39 +426,34 @@
 /* A narrow outline, including a sidebar on a wide page, uses one column. */
 @container tocguide (max-width: 36rem) {
 
-	.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list,
-	.tocguide.has-columns-2 > .tocguide__body > .tocguide__list {
+	.wp-block-tocguide-table-of-contents.has-columns-2 > .tocguide__body > .tocguide__list {
 		grid-template-columns: 1fr;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.wp-block-tocguide-table-of-contents .tocguide__toggle-icon,
-	.tocguide .tocguide__toggle-icon {
+	.wp-block-tocguide-table-of-contents .tocguide__toggle-icon {
 		transition: none;
 	}
 }
 
 // ── Reading Guide mode ───────────────────────────────────────────────────────
 
-.wp-block-tocguide-table-of-contents.has-guide-mode .tocguide__item,
-.tocguide.has-guide-mode .tocguide__item {
+.wp-block-tocguide-table-of-contents.has-guide-mode .tocguide__item {
 	padding-bottom: 0.2rem;
 	margin-bottom: var(--tocguide-item-gap, 0.4rem);
 }
 
 // Marker, heading, then icon buttons pinned to the right of the row.
-.wp-block-tocguide-table-of-contents .tocguide__item-row,
-.tocguide .tocguide__item-row {
+.wp-block-tocguide-table-of-contents .tocguide__item-row {
 	display: flex;
 	align-items: center;
 	flex-wrap: nowrap;
 	gap: 0.4rem 0.5rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__item-tools,
-.tocguide .tocguide__item-tools {
+.wp-block-tocguide-table-of-contents .tocguide__item-tools {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
@@ -542,8 +461,7 @@
 	margin-inline-start: auto;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__marker,
-.tocguide .tocguide__marker {
+.wp-block-tocguide-table-of-contents .tocguide__marker {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -562,8 +480,7 @@
 	letter-spacing: 0;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__marker--bullet,
-.tocguide .tocguide__marker--bullet {
+.wp-block-tocguide-table-of-contents .tocguide__marker--bullet {
 	width: 0.45rem;
 	min-width: 0.45rem;
 	height: 0.45rem;
@@ -571,15 +488,13 @@
 	background: var(--tocguide-marker-bg, var(--tocguide-accent));
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__svg,
-.tocguide .tocguide__svg {
+.wp-block-tocguide-table-of-contents .tocguide__svg {
 	display: block;
 	width: 14px;
 	height: 14px;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__icon-btn,
-.tocguide .tocguide__icon-btn {
+.wp-block-tocguide-table-of-contents .tocguide__icon-btn {
 	appearance: none;
 	display: inline-flex;
 	align-items: center;
@@ -598,9 +513,7 @@
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__icon-btn:hover,
-.tocguide .tocguide__icon-btn:hover,
-.wp-block-tocguide-table-of-contents .tocguide__icon-btn.has-content,
-.tocguide .tocguide__icon-btn.has-content {
+.wp-block-tocguide-table-of-contents .tocguide__icon-btn.has-content {
 	background: var(--tocguide-icon-color, var(--tocguide-accent));
 	border-color: transparent;
 	color: #fff;
@@ -610,8 +523,7 @@
 // Drop theme list counters and link decorations inside the outline.
 // Themes often paint "0." with li::before or ::marker. Those selectors can
 // outrank a single class, so the resets below repeat the block classes.
-.wp-block-tocguide-table-of-contents.is-theme-isolated,
-.tocguide.is-theme-isolated {
+.wp-block-tocguide-table-of-contents.is-theme-isolated {
 
 	ol,
 	ul {
@@ -687,13 +599,11 @@
 	}
 }
 
-.wp-block-tocguide-table-of-contents.is-marker-square .tocguide__marker,
-.tocguide.is-marker-square .tocguide__marker {
+.wp-block-tocguide-table-of-contents.is-marker-square .tocguide__marker {
 	border-radius: 5px;
 }
 
-.wp-block-tocguide-table-of-contents.is-marker-plain .tocguide__marker:not(.tocguide__marker--bullet),
-.tocguide.is-marker-plain .tocguide__marker:not(.tocguide__marker--bullet) {
+.wp-block-tocguide-table-of-contents.is-marker-plain .tocguide__marker:not(.tocguide__marker--bullet) {
 	min-width: 0;
 	height: auto;
 	padding: 0;
@@ -704,8 +614,7 @@
 }
 
 // ─ Read-time badge
-.wp-block-tocguide-table-of-contents .tocguide__time,
-.tocguide .tocguide__time {
+.wp-block-tocguide-table-of-contents .tocguide__time {
 	font-size: 0.72em;
 	white-space: nowrap;
 	flex-shrink: 0;
@@ -714,8 +623,7 @@
 }
 
 // ─ Section length density bar
-.wp-block-tocguide-table-of-contents .tocguide__density-bar,
-.tocguide .tocguide__density-bar {
+.wp-block-tocguide-table-of-contents .tocguide__density-bar {
 	display: block;
 	height: 2px;
 	width: calc(var(--tocguide-density, 0) * 100%);
@@ -727,20 +635,17 @@
 	transition: opacity 0.2s, width 0.4s ease;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__item:hover .tocguide__density-bar,
-.tocguide .tocguide__item:hover .tocguide__density-bar {
+.wp-block-tocguide-table-of-contents .tocguide__item:hover .tocguide__density-bar {
 	opacity: 0.75;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__item.is-read .tocguide__density-bar,
-.tocguide .tocguide__item.is-read .tocguide__density-bar {
+.wp-block-tocguide-table-of-contents .tocguide__item.is-read .tocguide__density-bar {
 	background: var(--tocguide-accent-text);
 	opacity: 1;
 }
 
 // ─ Content preview (first sentence of section)
-.wp-block-tocguide-table-of-contents .tocguide__preview,
-.tocguide .tocguide__preview {
+.wp-block-tocguide-table-of-contents .tocguide__preview {
 	display: block;
 	font-size: 0.78em;
 	line-height: 1.45;
@@ -750,22 +655,18 @@
 }
 
 // ─ Reading progress: fade sections the reader has scrolled past
-.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link,
-.tocguide .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
+.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
 	opacity: 0.8;
 	transition: opacity 0.3s;
 }
 
 // ─ Author note
 .wp-block-tocguide-table-of-contents .tocguide__note[hidden],
-.wp-block-tocguide-table-of-contents .tocguide__rnote-pad[hidden],
-.tocguide .tocguide__note[hidden],
-.tocguide .tocguide__rnote-pad[hidden] {
+.wp-block-tocguide-table-of-contents .tocguide__rnote-pad[hidden] {
 	display: none;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__note,
-.tocguide .tocguide__note {
+.wp-block-tocguide-table-of-contents .tocguide__note {
 	display: block;
 	font-size: 0.8em;
 	line-height: 1.55;
@@ -780,8 +681,7 @@
 }
 
 // ─ Actions row (reactions + cite button)
-.wp-block-tocguide-table-of-contents .tocguide__actions,
-.tocguide .tocguide__actions {
+.wp-block-tocguide-table-of-contents .tocguide__actions {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
@@ -790,14 +690,12 @@
 }
 
 // ─ Emoji reactions
-.wp-block-tocguide-table-of-contents .tocguide__reactions,
-.tocguide .tocguide__reactions {
+.wp-block-tocguide-table-of-contents .tocguide__reactions {
 	display: flex;
 	gap: 0.1rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__reaction,
-.tocguide .tocguide__reaction {
+.wp-block-tocguide-table-of-contents .tocguide__reaction {
 	appearance: none;
 	background: color-mix(in srgb, var(--tocguide-accent) 5%, transparent);
 	border: 1px solid var(--tocguide-line, #e2e8f0);
@@ -813,29 +711,25 @@
 	user-select: none;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__reaction:hover,
-.tocguide .tocguide__reaction:hover {
+.wp-block-tocguide-table-of-contents .tocguide__reaction:hover {
 	background: var(--tocguide-line);
 	opacity: 0.9;
 	transform: scale(1.18);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__reaction[aria-pressed="true"],
-.tocguide .tocguide__reaction[aria-pressed="true"] {
+.wp-block-tocguide-table-of-contents .tocguide__reaction[aria-pressed="true"] {
 	background: color-mix(in srgb, currentcolor 8%, transparent);
 	border-color: var(--tocguide-accent-text);
 	box-shadow: inset 0 0 0 1px var(--tocguide-accent-text);
 	opacity: 1;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__reaction.is-popped,
-.tocguide .tocguide__reaction.is-popped {
+.wp-block-tocguide-table-of-contents .tocguide__reaction.is-popped {
 	transform: scale(1.35);
 }
 
 // ─ Citation button
-.wp-block-tocguide-table-of-contents .tocguide__cite-btn.is-copied,
-.tocguide .tocguide__cite-btn.is-copied {
+.wp-block-tocguide-table-of-contents .tocguide__cite-btn.is-copied {
 	opacity: 1;
 	background: color-mix(in srgb, var(--tocguide-accent) 10%, #fff);
 	border-color: color-mix(in srgb, var(--tocguide-accent) 40%, transparent);
@@ -845,16 +739,12 @@
 @media (prefers-reduced-motion: reduce) {
 
 	.wp-block-tocguide-table-of-contents .tocguide__reaction,
-	.tocguide .tocguide__reaction,
 	.wp-block-tocguide-table-of-contents .tocguide__density-bar,
-	.tocguide .tocguide__density-bar,
-	.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link,
-	.tocguide .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
+	.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
 		transition: none;
 	}
 
-	.wp-block-tocguide-table-of-contents .tocguide__reaction.is-popped,
-	.tocguide .tocguide__reaction.is-popped {
+	.wp-block-tocguide-table-of-contents .tocguide__reaction.is-popped {
 		transform: none;
 	}
 }
@@ -862,8 +752,7 @@
 // ── Hover preview tooltip bubble (floating, JS-positioned) ──────────────────
 // ── Study tools bar (total time + resume button) ─────────────────────────────
 
-.wp-block-tocguide-table-of-contents .tocguide__study-bar,
-.tocguide .tocguide__study-bar {
+.wp-block-tocguide-table-of-contents .tocguide__study-bar {
 	display: flex;
 	align-items: center;
 	gap: 0.6rem;
@@ -871,14 +760,12 @@
 	margin-bottom: 0.5rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__total-time,
-.tocguide .tocguide__total-time {
+.wp-block-tocguide-table-of-contents .tocguide__total-time {
 	font-size: 0.75em;
 	letter-spacing: 0.02em;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__resume-btn,
-.tocguide .tocguide__resume-btn {
+.wp-block-tocguide-table-of-contents .tocguide__resume-btn {
 	appearance: none;
 	display: inline-flex;
 	align-items: center;
@@ -898,22 +785,19 @@
 	transition: background 0.15s, border-color 0.15s;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__resume-btn:hover,
-.tocguide .tocguide__resume-btn:hover {
+.wp-block-tocguide-table-of-contents .tocguide__resume-btn:hover {
 	background: var(--tocguide-icon-color, var(--tocguide-accent));
 	border-color: transparent;
 	color: #fff;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__resume-btn[hidden],
-.tocguide .tocguide__resume-btn[hidden] {
+.wp-block-tocguide-table-of-contents .tocguide__resume-btn[hidden] {
 	display: none;
 }
 
 // ── Reading progress bar ─────────────────────────────────────────────────────
 
-.wp-block-tocguide-table-of-contents .tocguide__reading-wrap,
-.tocguide .tocguide__reading-wrap {
+.wp-block-tocguide-table-of-contents .tocguide__reading-wrap {
 	background: color-mix(in srgb, currentcolor 10%, transparent);
 	border-radius: 999px;
 	height: 4px;
@@ -921,8 +805,7 @@
 	overflow: hidden;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__reading-bar,
-.tocguide .tocguide__reading-bar {
+.wp-block-tocguide-table-of-contents .tocguide__reading-bar {
 	background: var(--tocguide-accent-text);
 	border-radius: 999px;
 	height: 100%;
@@ -932,31 +815,26 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-	.wp-block-tocguide-table-of-contents .tocguide__reading-bar,
-	.tocguide .tocguide__reading-bar {
+	.wp-block-tocguide-table-of-contents .tocguide__reading-bar {
 		transition: none;
 	}
 }
 
 // ── Reader note pads (per-section personal notes) ─────────────────────────
 
-.wp-block-tocguide-table-of-contents .tocguide__rnote-wrap,
-.tocguide .tocguide__rnote-wrap {
+.wp-block-tocguide-table-of-contents .tocguide__rnote-wrap {
 	margin-block-start: 0.3rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__rnote-toggle,
-.tocguide .tocguide__rnote-toggle {
+.wp-block-tocguide-table-of-contents .tocguide__rnote-toggle {
 	font-family: inherit;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__rnote-pad,
-.tocguide .tocguide__rnote-pad {
+.wp-block-tocguide-table-of-contents .tocguide__rnote-pad {
 	margin-block-start: 0.35rem;
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__rnote-ta,
-.tocguide .tocguide__rnote-ta {
+.wp-block-tocguide-table-of-contents .tocguide__rnote-ta {
 	background: color-mix(in srgb, currentcolor 4%, transparent);
 	border: 1px solid color-mix(in srgb, currentcolor 60%, transparent);
 	border-radius: 6px;
@@ -1047,8 +925,7 @@
 
 // ── Export / print toolbar ───────────────────────────────────────────────────
 
-.wp-block-tocguide-table-of-contents .tocguide__export-bar,
-.tocguide .tocguide__export-bar {
+.wp-block-tocguide-table-of-contents .tocguide__export-bar {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.35rem;
@@ -1057,8 +934,7 @@
 	border-top: 1px solid var(--tocguide-line, #e2e8f0);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__export-btn,
-.tocguide .tocguide__export-btn {
+.wp-block-tocguide-table-of-contents .tocguide__export-btn {
 	appearance: none;
 	display: inline-flex;
 	align-items: center;
@@ -1078,15 +954,12 @@
 }
 
 .wp-block-tocguide-table-of-contents .tocguide__export-btn:hover,
-.wp-block-tocguide-table-of-contents .tocguide__export-btn:focus-visible,
-.tocguide .tocguide__export-btn:hover,
-.tocguide .tocguide__export-btn:focus-visible {
+.wp-block-tocguide-table-of-contents .tocguide__export-btn:focus-visible {
 	opacity: 1;
 	background: color-mix(in srgb, var(--tocguide-accent) 16%, #fff);
 }
 
-.wp-block-tocguide-table-of-contents .tocguide__export-btn.is-copied,
-.tocguide .tocguide__export-btn.is-copied {
+.wp-block-tocguide-table-of-contents .tocguide__export-btn.is-copied {
 	opacity: 1;
 	background: color-mix(in srgb, var(--tocguide-accent) 10%, #fff);
 	border-color: color-mix(in srgb, var(--tocguide-accent) 35%, transparent);
@@ -1095,17 +968,13 @@
 
 .wp-block-tocguide-table-of-contents.is-collapsed .tocguide__study-bar,
 .wp-block-tocguide-table-of-contents.is-collapsed .tocguide__reading-wrap,
-.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__export-bar,
-.tocguide.is-collapsed .tocguide__study-bar,
-.tocguide.is-collapsed .tocguide__reading-wrap,
-.tocguide.is-collapsed .tocguide__export-bar {
+.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__export-bar {
 	display: none;
 }
 
 // ── Focus-visible polish ─────────────────────────────────────────────────────
 
-.wp-block-tocguide-table-of-contents a:focus-visible,
-.tocguide a:focus-visible {
+.wp-block-tocguide-table-of-contents a:focus-visible {
 	outline: 2px solid currentcolor;
 	outline-offset: 2px;
 	border-radius: 2px;
@@ -1113,22 +982,18 @@
 
 /* A white ring inside a black one shows on light and dark themes. */
 .wp-block-tocguide-table-of-contents button:focus-visible,
-.wp-block-tocguide-table-of-contents textarea:focus-visible,
-.tocguide button:focus-visible,
-.tocguide textarea:focus-visible {
+.wp-block-tocguide-table-of-contents textarea:focus-visible {
 	outline: 2px solid #000;
 	outline-offset: 2px;
 	box-shadow: 0 0 0 2px #fff;
 }
 
-.wp-block-tocguide-table-of-contents[data-tocguide-focus="bold"] button:focus-visible,
-.tocguide[data-tocguide-focus="bold"] button:focus-visible {
+.wp-block-tocguide-table-of-contents[data-tocguide-focus="bold"] button:focus-visible {
 	outline: 3px solid #000;
 	outline-offset: 2px;
 }
 
-.wp-block-tocguide-table-of-contents[data-tocguide-focus="high-contrast"] button:focus-visible,
-.tocguide[data-tocguide-focus="high-contrast"] button:focus-visible {
+.wp-block-tocguide-table-of-contents[data-tocguide-focus="high-contrast"] button:focus-visible {
 	outline: 3px solid #000;
 	outline-offset: 2px;
 	background: #ff0;
@@ -1139,9 +1004,7 @@
 @media (forced-colors: active) {
 
 	.wp-block-tocguide-table-of-contents .tocguide__reading-bar,
-	.wp-block-tocguide-table-of-contents .tocguide__marker--bullet,
-	.tocguide .tocguide__reading-bar,
-	.tocguide .tocguide__marker--bullet {
+	.wp-block-tocguide-table-of-contents .tocguide__marker--bullet {
 		forced-color-adjust: none;
 		background: CanvasText;
 	}
@@ -1152,8 +1015,7 @@
 @media print {
 
 	// Keep the TOC visible and static.
-	.wp-block-tocguide-table-of-contents,
-	.tocguide {
+	.wp-block-tocguide-table-of-contents {
 		border: 1px solid #ccc;
 		background: none;
 		page-break-inside: avoid;
@@ -1161,16 +1023,13 @@
 	}
 
 	// Expand a collapsed TOC for print.
-	.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__body,
-	.tocguide.is-collapsed .tocguide__body {
+	.wp-block-tocguide-table-of-contents.is-collapsed .tocguide__body {
 		display: block;
 	}
 
 	// A closed outline still prints.
 	.wp-block-tocguide-table-of-contents.is-dismissed .tocguide__header,
-	.wp-block-tocguide-table-of-contents.is-dismissed .tocguide__body,
-	.tocguide.is-dismissed .tocguide__header,
-	.tocguide.is-dismissed .tocguide__body {
+	.wp-block-tocguide-table-of-contents.is-dismissed .tocguide__body {
 		display: block;
 	}
 
@@ -1186,58 +1045,39 @@
 	.wp-block-tocguide-table-of-contents .tocguide__resume-btn,
 	.wp-block-tocguide-table-of-contents .tocguide__reading-wrap,
 	.wp-block-tocguide-table-of-contents .tocguide__rnote-toggle,
-	.wp-block-tocguide-table-of-contents .tocguide__rnote-pad,
-	.tocguide .tocguide__toggle,
-	.tocguide .tocguide__close,
-	.tocguide .tocguide__focus,
-	.tocguide .tocguide__restore,
-	.tocguide .tocguide__reaction,
-	.tocguide .tocguide__cite-btn,
-	.tocguide .tocguide__note-toggle,
-	.tocguide .tocguide__export-bar,
-	.tocguide .tocguide__tip-bubble,
-	.tocguide .tocguide__resume-btn,
-	.tocguide .tocguide__reading-wrap,
-	.tocguide .tocguide__rnote-toggle,
-	.tocguide .tocguide__rnote-pad {
+	.wp-block-tocguide-table-of-contents .tocguide__rnote-pad {
 		display: none !important;
 	}
 
 	// Show author notes expanded.
-	.wp-block-tocguide-table-of-contents .tocguide__note,
-	.tocguide .tocguide__note {
+	.wp-block-tocguide-table-of-contents .tocguide__note {
 		display: block !important;
 	}
 
 	// Remove animated effects.
-	.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link,
-	.tocguide .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
+	.wp-block-tocguide-table-of-contents .tocguide__item.is-read > .tocguide__item-row > .tocguide__link {
 		opacity: 1;
 	}
 
-	.wp-block-tocguide-table-of-contents .tocguide__density-bar,
-	.tocguide .tocguide__density-bar {
+	.wp-block-tocguide-table-of-contents .tocguide__density-bar {
 		display: none;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-	.wp-block-tocguide-table-of-contents .tocguide__export-btn,
-	.tocguide .tocguide__export-btn {
+	.wp-block-tocguide-table-of-contents .tocguide__export-btn {
 		transition: none;
 	}
 }
 
 // Hide the badge when the visitor turned markers off. This follows every
 // rule that shows the badge, and it does not depend on theme isolation.
-.wp-block-tocguide-table-of-contents.tocguide.is-no-markers .tocguide__marker,
-.tocguide.tocguide.is-no-markers .tocguide__marker {
+.wp-block-tocguide-table-of-contents.tocguide.is-no-markers .tocguide__marker {
 	display: none;
 }
 
-.wp-block-tocguide-table-of-contents.tocguide.is-compact .tocguide__marker:not(.tocguide__marker--bullet),
-.tocguide.tocguide.is-compact .tocguide__marker:not(.tocguide__marker--bullet) {
+.wp-block-tocguide-table-of-contents.tocguide.is-compact .tocguide__marker:not(.tocguide__marker--bullet) {
 	min-width: 1.05rem;
 	height: 1.05rem;
 	font-size: 0.65em;
@@ -1247,16 +1087,12 @@
 // outline marker. These selectors follow the isolation resets and match them
 // in specificity so a later theme stylesheet does not put the check back.
 .wp-block-tocguide-table-of-contents.tocguide ol,
-.wp-block-tocguide-table-of-contents.tocguide ul,
-.tocguide.tocguide ol,
-.tocguide.tocguide ul {
+.wp-block-tocguide-table-of-contents.tocguide ul {
 	list-style: none !important; /* stylelint-disable-line declaration-no-important */
 }
 
 .wp-block-tocguide-table-of-contents.tocguide .tocguide__item::marker,
-.wp-block-tocguide-table-of-contents.tocguide li::marker,
-.tocguide.tocguide .tocguide__item::marker,
-.tocguide.tocguide li::marker {
+.wp-block-tocguide-table-of-contents.tocguide li::marker {
 	content: none !important; /* stylelint-disable-line declaration-no-important */
 }
 
@@ -1265,13 +1101,7 @@
 .wp-block-tocguide-table-of-contents.tocguide .tocguide__link::before,
 .wp-block-tocguide-table-of-contents.tocguide .tocguide__link::after,
 .wp-block-tocguide-table-of-contents.tocguide li::before,
-.wp-block-tocguide-table-of-contents.tocguide li::after,
-.tocguide.tocguide .tocguide__item::before,
-.tocguide.tocguide .tocguide__item::after,
-.tocguide.tocguide .tocguide__link::before,
-.tocguide.tocguide .tocguide__link::after,
-.tocguide.tocguide li::before,
-.tocguide.tocguide li::after {
+.wp-block-tocguide-table-of-contents.tocguide li::after {
 	content: none !important; /* stylelint-disable-line declaration-no-important */
 	background: none !important; /* stylelint-disable-line declaration-no-important */
 	background-image: none !important; /* stylelint-disable-line declaration-no-important */
@@ -1310,8 +1140,7 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 		margin-inline: 0 !important; /* stylelint-disable-line declaration-no-important */
 	}
 
-	.wp-block-tocguide-table-of-contents.is-docked,
-	.tocguide.is-docked {
+	.wp-block-tocguide-table-of-contents.is-docked {
 		position: sticky;
 		z-index: 2;
 		grid-column: 1;
@@ -1546,8 +1375,7 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 		}
 	}
 
-	html[dir="rtl"] .wp-block-tocguide-table-of-contents.is-docked,
-	html[dir="rtl"] .tocguide.is-docked {
+	html[dir="rtl"] .wp-block-tocguide-table-of-contents.is-docked {
 		box-shadow: -4px 0 24px rgba(0, 0, 0, 0.22);
 	}
 }
@@ -1558,8 +1386,7 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 		display: block;
 	}
 
-	.wp-block-tocguide-table-of-contents.is-docked,
-	.tocguide.is-docked {
+	.wp-block-tocguide-table-of-contents.is-docked {
 		position: static;
 		inset-inline-start: auto;
 		top: auto;
@@ -1647,8 +1474,7 @@ html.tocguide-is-focusing .tocguide-focus-paper a {
 	text-decoration: underline;
 }
 
-html.tocguide-is-focusing .wp-block-tocguide-table-of-contents,
-html.tocguide-is-focusing .tocguide {
+html.tocguide-is-focusing .wp-block-tocguide-table-of-contents {
 	position: fixed !important; /* stylelint-disable-line declaration-no-important */
 	z-index: 100001 !important; /* stylelint-disable-line declaration-no-important */
 	inset-block: auto 1rem !important; /* stylelint-disable-line declaration-no-important */
@@ -1666,12 +1492,7 @@ html.tocguide-is-focusing .tocguide {
 	visibility: hidden;
 }
 
-html.tocguide-is-focusing .tocguide > :not(.tocguide__header),
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents > :not(.tocguide__header),
-html.tocguide-is-focusing .tocguide .tocguide__title,
-html.tocguide-is-focusing .tocguide .tocguide__toggle,
-html.tocguide-is-focusing .tocguide .tocguide__close,
-html.tocguide-is-focusing .tocguide .tocguide__resume-btn,
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__title,
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__toggle,
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__close,
@@ -1679,12 +1500,10 @@ html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__resume
 	display: none !important; /* stylelint-disable-line declaration-no-important */
 }
 
-html.tocguide-is-focusing .tocguide .tocguide__header,
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__header {
 	margin: 0 !important; /* stylelint-disable-line declaration-no-important */
 }
 
-html.tocguide-is-focusing .tocguide .tocguide__focus,
 html.tocguide-is-focusing .wp-block-tocguide-table-of-contents .tocguide__focus,
 html.tocguide-is-focusing .tocguide-focus-paper .tocguide__focus {
 	visibility: hidden !important; /* stylelint-disable-line declaration-no-important */

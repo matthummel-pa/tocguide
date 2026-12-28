@@ -608,6 +608,18 @@ class TOCguide_Settings {
 	}
 
 	/**
+	 * Load the settings with WordPress's other options.
+	 *
+	 * Versions up to 1.6.15 stored them without autoload, which cost every page
+	 * view a database query of its own. This moves them over once.
+	 */
+	public static function autoload() {
+		if ( ! isset( wp_load_alloptions()[ self::OPTION ] ) && false !== get_option( self::OPTION, false ) ) {
+			wp_set_option_autoload( self::OPTION, true );
+		}
+	}
+
+	/**
 	 * Register the setting with WordPress.
 	 */
 	public static function register() {
