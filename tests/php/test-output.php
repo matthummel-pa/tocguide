@@ -154,4 +154,18 @@ class Test_TOCguide_Output extends TOCguide_TestCase {
 		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $this->view( $post ), $found );
 		$this->assertSame( array( '1', '1' ), $found[1] );
 	}
+
+	/**
+	 * Text under a subheading the outline hides counts toward the heading above.
+	 */
+	public function test_section_time_includes_hidden_subheadings() {
+		$content = '<h2>One</h2>Intro.<h3>Detail</h3>' . str_repeat( 'word ', 450 ) . '<h2>Two</h2>Short.';
+		$times   = function ( $h3 ) use ( $content ) {
+			$html = $this->view( $this->make_post( '[tocguide sectiontime="1" h3="' . $h3 . '"]' . "\n\n" . $content ) );
+			preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+			return $found[1];
+		};
+		$this->assertSame( array( '3', '1' ), $times( '0' ) );
+		$this->assertSame( array( '1', '3', '1' ), $times( '1' ) );
+	}
 }
