@@ -32,6 +32,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Outlines in widgets and theme templates load their own stylesheet and script.
 - Scroll highlighting measures once per frame and changes the page only when the section changes. Focus stops rewriting the page while the reader scrolls.
 - The front-end script no longer needs `wp-dom-ready`.
+- The stylesheet is 21% smaller (52 KB to 41 KB before compression). Selectors listed under both `.tocguide` and `.wp-block-tocguide-table-of-contents` now appear once, with no visual change.
 
 ### Development
 - Jest tests cover the page and editor scripts.
