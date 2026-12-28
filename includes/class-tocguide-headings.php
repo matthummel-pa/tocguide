@@ -583,13 +583,52 @@ class TOCguide_Headings {
 			$text                    = isset( $section_texts[ $i ] ) ? trim( $section_texts[ $i ] ) : '';
 			$words                   = self::count_words( $text );
 			$heading['word_count']   = $words;
-			$heading['read_minutes'] = max( 1, (int) ceil( max( 1, $words ) / 200 ) );
+			$heading['read_minutes'] = self::read_minutes( $words );
 			$heading['preview']      = '' !== $text ? wp_trim_words( $text, 20, '' ) : '';
 		}
 		unset( $heading );
 
 		$cache[ $post_id ] = $headings;
 		return $headings;
+	}
+
+	/**
+	 * Minutes to read a number of words, at 200 a minute.
+	 *
+	 * @param int $words Word count.
+	 * @return int At least 1.
+	 */
+	private static function read_minutes( $words ) {
+		return max( 1, (int) ceil( $words / 200 ) );
+	}
+
+	/**
+	 * Words under each heading in the outline.
+	 *
+	 * A subheading the outline leaves out counts toward the heading above it.
+	 *
+	 * @param array $sections Every heading, from get_sections().
+	 * @param array $items    Headings the outline shows.
+	 * @return array<string, int> Word counts keyed by slug.
+	 */
+	private static function shown_section_words( $sections, $items ) {
+		$shown = array_flip( wp_list_pluck( $items, 'slug' ) );
+		$words = array();
+		$slug  = '';
+		$level = 0;
+		foreach ( $sections as $section ) {
+			if ( isset( $shown[ $section['slug'] ] ) ) {
+				$slug           = $section['slug'];
+				$level          = (int) $section['level'];
+				$words[ $slug ] = (int) $section['word_count'];
+			} elseif ( '' !== $slug && (int) $section['level'] > $level ) {
+				$words[ $slug ] += (int) $section['word_count'];
+			} else {
+				// A hidden heading of the same or a higher level starts something else.
+				$slug = '';
+			}
+		}
+		return $words;
 	}
 
 	/**
@@ -1116,9 +1155,10 @@ class TOCguide_Headings {
 
 		// Reading time beside each section, with or without the full guide.
 		if ( ! empty( $attributes['sectionTime'] ) ) {
+			$section_words = self::shown_section_words( $sections, $items );
 			foreach ( $items as &$item ) {
-				if ( isset( $section_map[ $item['slug'] ] ) ) {
-					$item['read_minutes'] = $section_map[ $item['slug'] ]['read_minutes'];
+				if ( isset( $section_words[ $item['slug'] ] ) ) {
+					$item['read_minutes'] = self::read_minutes( $section_words[ $item['slug'] ] );
 				}
 			}
 			unset( $item );
