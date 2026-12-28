@@ -1,15 +1,14 @@
 /**
  * Front-end behavior for the Table of Contents block.
  *
- * Loaded via block.json `viewScript`. wp-scripts extracts `@wordpress/*`
- * imports as script dependencies (no jQuery, no IIFE wrapper).
+ * Loaded via block.json `viewScript`, which WordPress defers. Avoid `@wordpress/*`
+ * imports: each one becomes a render-blocking script on the visitor's page.
  *
  * Reading Guide features (progress tracking, reactions, author notes,
  * per-section citations) activate only when the nav carries `has-guide-mode`.
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/#view-script
  */
-import domReady from '@wordpress/dom-ready';
 import { __ } from '@wordpress/i18n';
 
 import { headingFor } from './anchors';
@@ -281,16 +280,27 @@ const contentRootOf = ( headings ) => {
 	return headings[ 0 ] ? headings[ 0 ].parentElement : null;
 };
 
-const clearFocusMarks = () => {
-	document
-		.querySelectorAll( '.tocguide-focus-hide, .tocguide-focus-paper' )
-		.forEach( ( el ) => {
-			el.classList.remove(
-				'tocguide-focus-hide',
-				'tocguide-focus-paper'
-			);
-		} );
+// Set a class on exactly these elements. Elements that are already right are
+// left alone, so repainting an unchanged page costs no style work.
+const markOnly = ( className, elements ) => {
+	document.querySelectorAll( '.' + className ).forEach( ( el ) => {
+		if ( ! elements.has( el ) ) {
+			el.classList.remove( className );
+		}
+	} );
+	elements.forEach( ( el ) => {
+		if ( ! el.classList.contains( className ) ) {
+			el.classList.add( className );
+		}
+	} );
 };
+
+const markFocus = ( paper, hidden ) => {
+	markOnly( 'tocguide-focus-paper', new Set( paper ? [ paper ] : [] ) );
+	markOnly( 'tocguide-focus-hide', hidden );
+};
+
+const clearFocusMarks = () => markFocus( null, new Set() );
 
 const isFocusSkippable = ( node ) => {
 	if ( ! node || node.nodeType !== 1 ) {
@@ -337,18 +347,15 @@ const paperRoot = ( nav ) => {
 };
 
 const paintFocus = () => {
-	clearFocusMarks();
-	if (
-		! focusNav ||
-		! document.documentElement.classList.contains( 'tocguide-is-focusing' )
-	) {
-		return null;
-	}
-	const paper = paperRoot( focusNav );
+	const focusing =
+		focusNav &&
+		document.documentElement.classList.contains( 'tocguide-is-focusing' );
+	const paper = focusing ? paperRoot( focusNav ) : null;
 	if ( ! paper ) {
+		clearFocusMarks();
 		return null;
 	}
-	paper.classList.add( 'tocguide-focus-paper' );
+	const hidden = new Set();
 	let node = paper;
 	while ( node && node !== document.body && node.parentElement ) {
 		Array.from( node.parentElement.children ).forEach( ( sibling ) => {
@@ -357,11 +364,12 @@ const paintFocus = () => {
 				! isFocusSkippable( sibling ) &&
 				! isFocusControlTree( sibling )
 			) {
-				sibling.classList.add( 'tocguide-focus-hide' );
+				hidden.add( sibling );
 			}
 		} );
 		node = node.parentElement;
 	}
+	markFocus( paper, hidden );
 	return paper;
 };
 
@@ -383,6 +391,13 @@ const listenForFocusScroll = () => {
 	window.addEventListener( 'scroll', scheduleFocusPaint, { passive: true } );
 	window.addEventListener( 'resize', scheduleFocusPaint );
 	document.addEventListener( 'keydown', onFocusKey );
+};
+
+const stopFocusListeners = () => {
+	focusListening = false;
+	window.removeEventListener( 'scroll', scheduleFocusPaint );
+	window.removeEventListener( 'resize', scheduleFocusPaint );
+	document.removeEventListener( 'keydown', onFocusKey );
 };
 
 const focusRestoreText = ( button ) =>
@@ -561,6 +576,7 @@ const initFocus = ( nav ) => {
 		document.documentElement.classList.remove( 'tocguide-is-focusing' );
 		syncFocusChrome( false );
 		clearFocusMarks();
+		stopFocusListeners();
 		if ( focusNav === nav ) {
 			focusNav = null;
 		}
@@ -636,7 +652,12 @@ const initScrollSpy = ( nav ) => {
 		return;
 	}
 
+	let shown = null;
 	const setCurrent = ( active ) => {
+		if ( active === shown ) {
+			return;
+		}
+		shown = active;
 		links.forEach( ( link ) => {
 			link.classList.toggle( 'is-active', link === active );
 			if ( link === active ) {
@@ -647,7 +668,9 @@ const initScrollSpy = ( nav ) => {
 		} );
 	};
 
+	let frame = 0;
 	const pick = () => {
+		frame = 0;
 		const line = offsetOf( nav ) + 8;
 		let current = map[ 0 ];
 		map.forEach( ( entry ) => {
@@ -658,9 +681,16 @@ const initScrollSpy = ( nav ) => {
 		setCurrent( current.link );
 	};
 
+	// Measure at most once per frame, however many scroll events fire.
+	const schedulePick = () => {
+		if ( ! frame ) {
+			frame = window.requestAnimationFrame( pick );
+		}
+	};
+
 	pick();
-	window.addEventListener( 'scroll', pick, { passive: true } );
-	window.addEventListener( 'resize', pick );
+	window.addEventListener( 'scroll', schedulePick, { passive: true } );
+	window.addEventListener( 'resize', schedulePick );
 };
 
 // ── Reading progress: mark sections as read when scrolled past ────────────────
@@ -1500,8 +1530,15 @@ const initNav = ( nav ) => {
 	applyDock();
 };
 
-domReady( () => {
+const start = () =>
 	document
 		.querySelectorAll( '.wp-block-tocguide-table-of-contents, .tocguide' )
 		.forEach( initNav );
-} );
+
+// WordPress defers this script, so the page is normally parsed by now.
+// `@wordpress/dom-ready` would add a render-blocking request for one check.
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', start );
+} else {
+	start();
+}

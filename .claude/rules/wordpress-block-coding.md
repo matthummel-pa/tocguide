@@ -20,7 +20,7 @@ TOCguide is a **Plugin Directory** plugin (admin UI + shortcode + auto-insert), 
 - Dynamic block: `"render": "file:./render.php"` + `src/save.js` returns `null`. Never store a serialized outline in post content.
 - `src/render.php` is output only — never declare functions there (it is included on every render).
 - Editor: `useBlockProps()` on the wrapper. Front end: `get_block_wrapper_attributes()` so `supports` (color, spacing, typography, border, align, anchor, className) actually print.
-- Front-end JS: `viewScript` as an ES module. Import `@wordpress/dom-ready`. No jQuery, no hand-rolled IIFE.
+- Front-end JS: `viewScript` as an ES module. No jQuery, no hand-rolled IIFE. Do not import `@wordpress/*` packages here, not even `dom-ready` or `i18n`: WordPress loads each one as a render-blocking script. Print translated text from PHP instead.
 - `@wordpress/icons` is a **bundled** package (not a WordPress script handle). Keep it in `dependencies` if the editor imports it.
 - Styles: `src/style.scss` (front + editor) and `src/editor.scss` (editor only), imported from `src/index.js`. Scope selectors under `.wp-block-tocguide-table-of-contents`.
 

@@ -14,12 +14,22 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOCguide_Headings {
 
+	const SCRIPT_HANDLE = 'tocguide-table-of-contents-view-script';
+	const STYLE_HANDLE  = 'tocguide-table-of-contents-style';
+
 	/**
 	 * JSON-LD for each outline on this page, keyed by post ID.
 	 *
 	 * @var array<int, string>
 	 */
 	private static $schema = array();
+
+	/**
+	 * Whether an outline has been printed on this page.
+	 *
+	 * @var bool
+	 */
+	private static $printed = false;
 
 	/**
 	 * Create a URL-safe, unique anchor slug from heading text.
@@ -892,6 +902,45 @@ class TOCguide_Headings {
 	}
 
 	/**
+	 * Load the outline's stylesheet and script on this page.
+	 */
+	public static function enqueue_assets() {
+		if ( wp_script_is( self::SCRIPT_HANDLE, 'registered' ) ) {
+			wp_enqueue_script( self::SCRIPT_HANDLE );
+		}
+		if ( wp_style_is( self::STYLE_HANDLE, 'registered' ) ) {
+			wp_enqueue_style( self::STYLE_HANDLE );
+		}
+	}
+
+	/**
+	 * Whether an outline has been printed on this page so far.
+	 *
+	 * @return bool
+	 */
+	public static function has_printed() {
+		return self::$printed;
+	}
+
+	/**
+	 * Headings an outline with these attributes would list.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @param int   $post_id    Post ID.
+	 * @return array Normalized headings. Empty when there are too few to show an outline.
+	 */
+	public static function outline_items( $attributes, $post_id ) {
+		$items = self::filter_and_normalize( self::get_all( $post_id ), self::levels_from_attributes( $attributes ) );
+
+		$min = (int) TOCguide_Settings::get_value( 'min_headings', 2 );
+		if ( isset( $attributes['minHeadings'] ) && (int) $attributes['minHeadings'] >= 1 ) {
+			$min = (int) $attributes['minHeadings'];
+		}
+
+		return count( $items ) < $min ? array() : $items;
+	}
+
+	/**
 	 * Build the full <nav> markup for a TOC.
 	 *
 	 * @param array $attributes Block attributes.
@@ -905,9 +954,14 @@ class TOCguide_Headings {
 			return '';
 		}
 
-		$levels = self::levels_from_attributes( $attributes );
-		$all    = self::get_all( $post_id );
-		$items  = self::filter_and_normalize( $all, $levels );
+		$items = self::outline_items( $attributes, $post_id );
+		if ( empty( $items ) ) {
+			return '';
+		}
+
+		// Covers outlines in widgets and templates, which are not in the post content.
+		self::enqueue_assets();
+		self::$printed = true;
 
 		// ── Section data (shared by guide mode and hover previews) ───────────
 		$sections      = array();
@@ -970,14 +1024,6 @@ class TOCguide_Headings {
 		// Reader notes work independently of guide mode.
 		if ( ! empty( $attributes['showReaderNotes'] ) ) {
 			$guide['show_reader_notes'] = true;
-		}
-
-		$min = (int) TOCguide_Settings::get_value( 'min_headings', 2 );
-		if ( isset( $attributes['minHeadings'] ) && (int) $attributes['minHeadings'] >= 1 ) {
-			$min = (int) $attributes['minHeadings'];
-		}
-		if ( count( $items ) < $min ) {
-			return '';
 		}
 
 		$settings   = TOCguide_Settings::get();
@@ -1696,9 +1742,16 @@ class TOCguide_Headings {
 			return true;
 		}
 		$post = get_post();
-		if ( ! $post ) {
-			return false;
-		}
+		return $post && self::post_has_outline( $post );
+	}
+
+	/**
+	 * Whether the author placed the block or shortcode in this post.
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return bool
+	 */
+	public static function post_has_outline( $post ) {
 		if ( has_block( 'tocguide/table-of-contents', $post ) ) {
 			return true;
 		}

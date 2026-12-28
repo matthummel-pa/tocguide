@@ -25,6 +25,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 
+### Performance
+- The stylesheet and script load only on pages that show an outline. Before, auto-insert loaded them on every single post, page, and custom post type, including posts with too few headings.
+- On WordPress 6.6 to 6.8 with a classic theme, the stylesheet no longer loads on pages without an outline.
+- Settings load with WordPress's other options, which saves a database query on each page view.
+- Outlines in widgets and theme templates load their own stylesheet and script.
+- Scroll highlighting measures once per frame and changes the page only when the section changes. Focus stops rewriting the page while the reader scrolls.
+- The front-end script no longer needs `wp-dom-ready`.
+
 ### Development
 - Jest tests cover the page and editor scripts.
 - PHPUnit tests run on PHP 7.4, 8.3, and 8.4 against WordPress 6.6 and 7.2. PHPCS now checks PHP 7.4 compatibility.
