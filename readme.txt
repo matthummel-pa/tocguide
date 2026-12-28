@@ -1,4 +1,4 @@
-=== TOCguide – Table of Contents Block & Reading Guide ===
+=== TOCguide – Automatic Table of Contents Block with Sticky TOC ===
 Contributors: matthummel
 Donate link: https://matthummel.com
 Tags: table of contents, toc, gutenberg block, navigation, reading time
@@ -9,76 +9,88 @@ Stable tag: 1.6.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add a table of contents block that builds itself from your headings. Auto-insert, sticky, collapsible, with optional read times and section previews.
+Add an automatic table of contents to posts and pages. Use the TOC block, shortcode, or auto-insert. Sticky, collapsible, with optional read times.
 
 == Description ==
 
-TOCguide adds a table of contents to your WordPress posts and pages. It reads your headings, builds a linked outline, and updates when you edit the post. Add the block by hand, use the `[tocguide]` shortcode, or turn on auto-insert and let every post get one.
+**TOCguide adds a table of contents to your WordPress posts and pages, built from the headings you already wrote.** Edit a heading and the list updates with it.
 
-Turn on **Reading Guide** and the same outline also shows what each section covers and how long it takes to read.
+Add it the way that suits you:
 
-Everything is free. There is no account, no tracking, and no call to an outside service.
+* **Block:** drop the Table of Contents block into any post
+* **Auto-insert:** add one to every post, page, or custom post type
+* **Shortcode:** use `[tocguide]` in the classic editor or Elementor
 
-= Add a table of contents automatically =
+Every feature here is free, with no account and no tracking.
 
-* Place it at the top of the content, after the first heading, or in a fixed left column on wide screens
+= Why choose TOCguide =
+
+* **It works right away.** Activate it, add the block, and you have a linked outline.
+* **It stays with the reader.** Make it sticky, or keep it in a left column on wide screens.
+* **It shows more than links.** Add a read time and a short preview for each section.
+* **It fits your design.** Pick one of five styles, then set your own colors, type, and spacing.
+* **It keeps the front end simple.** The list is built on your server, and the script doesn't need jQuery.
+
+= Automatic table of contents =
+
+* Insert it at the top of the content, after the first heading, or fixed on the left
 * Choose which post types get one
 * Set a minimum number of headings so short posts stay clean
-* Posts that already have the block or shortcode are left alone
+* Posts that already have the block or shortcode won't get a second one
 
-= Control what it lists =
+= Sticky TOC and smooth scrolling =
 
-* Pick any heading levels from H1 to H6
-* Use bullets, numbers, or nested 1.1.1 numbering
-* Skip one heading with the CSS class `no-toc`
-* Keep your own HTML anchors. TOCguide uses them when they exist and adds them when they don't
+* Highlight the section on screen as the reader scrolls
+* Set a scroll offset so a sticky header does not cover the heading
+* Let readers collapse or close the list
+* Offer a focus mode that hides everything but the post
 
-= Help readers find their place =
+= Choose your headings and numbering =
 
-* Smooth scroll, with an offset for sticky headers
-* Highlight for the section on screen
-* Sticky and collapsible options
-* Focus mode, which hides everything but the post until the reader leaves it
+* Include any level from H1 to H6
+* Use bullets, plain numbers, or nested 1.1.1 numbering
+* Leave out a single heading with the CSS class `no-toc`
+* Keep your own HTML anchors. TOCguide adds one only where it's missing
 
-= Match your theme =
+= Styles and layout =
 
-* Five block styles: Default, Minimal, Boxed, Underline, and Card
-* Color, spacing, border, and type controls in the block sidebar
+* Default, Minimal, Boxed, Underline, and Card styles
+* Color, border, spacing, and type controls in the block editor
 * Site-wide design settings with a live preview
 * Two columns, compact spacing, and a maximum height with scroll
 
-= Reading Guide (optional) =
+= Reading Guide: read times, previews, and more =
 
-Reading Guide is off until you turn it on for a block or for the whole site. You can switch each part on or off:
+Reading Guide is off until you want it. Turn on only the parts you need:
 
-* **Section previews:** the first words of each section, under its link
-* **Read time:** an estimate for each section and for the full post
-* **Length bars:** a quick look at which sections are short and which are long
-* **Progress:** sections fade in the outline as the reader passes them
-* **Your notes:** a short teaser you write for any section
-* **Citations:** copy a section citation in APA, MLA, Chicago, or Harvard format
-* **Reactions, private notes, and a resume button:** saved in the reader's own browser
-* **Export:** copy, download, or print the outline
+* **Read time** for each section and the whole post
+* **Section previews** with the first words of each section
+* **Length bars** that show which sections are short or long
+* **Reading progress** that fades sections as readers pass them
+* **Author notes** to introduce a section in your own words
+* **Citations** in APA, MLA, Chicago, or Harvard format
+* **Reader tools** such as private notes, reactions, and a resume button
+* **Export** to copy, download, or print the outline
 
-It suits long guides, documentation, course notes, and research posts.
+It's a good fit for long guides, documentation, course notes, and research posts.
 
-= Built to be accessible =
+= Accessibility =
 
-The outline is a labeled `<nav>` landmark made of real links and lists. Controls work from the keyboard, you can choose a stronger focus ring, and motion is reduced for visitors who ask for that.
+The table of contents is a labeled navigation landmark made of real links and lists. Its controls work from the keyboard, you can choose a stronger focus ring, and motion is reduced for visitors who ask for that.
 
-= Shortcode =
+= Shortcode examples =
 
 `[tocguide]`
 
 `[tocguide title="On this page" style="boxed" collapsible="1"]`
 
-`[tocguide guide="1" previews="1" readtime="1"]`
+`[tocguide sticky="1" guide="1" readtime="1"]`
 
-The [documentation](https://matthummel-pa.github.io/tocguide/documentation.html) lists every shortcode option.
+See the [documentation](https://matthummel-pa.github.io/tocguide/documentation.html) for every option.
 
 = Privacy =
 
-TOCguide collects no personal data and contacts no outside service. Reactions, notes, and reading position use `localStorage` and stay on the visitor's device. It adds no credit link to your site.
+TOCguide collects no personal data and contacts no outside service. Reactions, notes, and reading position stay in the visitor's own browser. It adds no credit link to your site.
 
 = Source code =
 
@@ -93,17 +105,29 @@ The readable JavaScript and SCSS are in `src/`, and the compiled files are in `b
 
 == Frequently Asked Questions ==
 
-= How do I add a table of contents to every post? =
+= How do I add a table of contents to a WordPress post? =
 
-Go to **Settings → TOCguide**, open the auto-insert section, choose a position, and tick the post types you want.
+Edit the post, click the **+** button, and search for "Table of Contents" or "TOC". Choose the block with the TOCguide icon. It lists your headings right away.
 
-= Can I hide it on short posts? =
+= How do I add one to every post automatically? =
 
-Yes. Set **Minimum headings** in **Settings → TOCguide**. Posts with fewer headings won't show an outline.
+Go to **Settings → TOCguide → Auto-insert**, choose a position, and tick the post types you want.
 
-= How do I leave out one heading? =
+= How do I make the table of contents sticky? =
+
+Select the block, open **Behavior** in the sidebar, and turn on **Sticky while scrolling**. For auto-inserted lists, use the same option under **Settings → TOCguide → Auto-insert**. To keep the list beside the post on wide screens, choose **Fixed left**.
+
+= Can I hide the table of contents on short posts? =
+
+Yes. Set **Minimum headings** in **Settings → TOCguide**. Posts with fewer headings won't show one.
+
+= How do I exclude a heading? =
 
 Select the Heading block, open **Advanced**, and add `no-toc` under **Additional CSS class(es)**.
+
+= Does it work with the WordPress Table of Contents block? =
+
+Yes. That block currently comes with the Gutenberg plugin. You can use both in one post, and they link to the same headings. If you use auto-insert, TOCguide skips posts that already have the WordPress block.
 
 = Does it work with the classic editor? =
 
@@ -120,6 +144,10 @@ It can list headings that are saved as normal HTML in the post content. Some bui
 = Why does a link stop behind my sticky header? =
 
 Raise the scroll offset in **Settings → TOCguide** until the heading clears your header.
+
+= Will a table of contents help my SEO? =
+
+It gives long posts clear links to each section, which helps readers find what they came for. No plugin can promise better rankings or jump links in search results.
 
 = Does it add schema markup? =
 
@@ -139,11 +167,11 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 == Screenshots ==
 
-1. A table of contents at the top of a post.
-2. Reading Guide with section previews, read times, and length bars.
-3. The block in the editor, with its settings in the sidebar.
-4. Auto-insert settings: position, post types, and title.
-5. Design settings with the live preview.
+1. An automatic table of contents in a WordPress post.
+2. Reading Guide adds read times, previews, and length bars to each section.
+3. The Table of Contents block in the editor, with heading levels in the sidebar.
+4. Auto-insert settings: choose the position and post types.
+5. Design settings with a live preview.
 
 == Changelog ==
 
