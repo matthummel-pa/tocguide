@@ -5,9 +5,18 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Found, not fixed yet
+
+- In a post split by page breaks, TOCguide links to a heading on another page do nothing.
+- Schema names contain HTML entities, such as `Q&amp;A` instead of `Q&A`.
+- On multisite, uninstall cleans up only the current site.
+- Plugin Check warns about the LiteSpeed purge hook. The call is intentional and needs a code comment.
+
+## [1.7.0] - 2026-12-28
+
 ### Errors found and fixed
 
-Every error found in the plugin or its docs since 1.6.15, and what was done about it. Add a row with each new fix. Rows count as released once their pull request is merged and a version ships.
+Every error found in the plugin or its docs since 1.6.15, and what was done about it.
 
 **Security**
 
@@ -76,13 +85,6 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 | The docs said the outline inherits theme styles. It leaves them out by default. | Corrected. | [#48] |
 | Themes and plugins were labelled "Tested" or "Confirmed" with no test record. | Labels removed. | [#48] |
 | There were no automated tests, and the PHP 7.4 compatibility check was not switched on. | Jest and PHPUnit tests run on every pull request, and the check is on. | [#43], [#45] |
-
-### Found, not fixed yet
-
-- In a post split by page breaks, TOCguide links to a heading on another page do nothing.
-- Schema names contain HTML entities, such as `Q&amp;A` instead of `Q&A`.
-- On multisite, uninstall cleans up only the current site.
-- Plugin Check warns about the LiteSpeed purge hook. The call is intentional and needs a code comment.
 
 ### Changed
 - Auto-insert skips posts that already contain the WordPress Table of Contents block, so readers do not see two outlines.

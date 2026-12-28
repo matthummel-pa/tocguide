@@ -3,9 +3,9 @@ Contributors: matthummel
 Donate link: https://matthummel.com
 Tags: table of contents, toc, gutenberg block, navigation, reading time
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.15
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,19 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 == Changelog ==
 
+= 1.7.0 =
+* Security: auto-inserted outlines no longer show the headings, previews, or schema of a password-protected post before the password is entered.
+* Requires WordPress 6.6 or newer. The block never loaded in the editor on older versions.
+* Tested with WordPress 7.2.
+* Links go to the right heading with synced patterns, repeated headings, custom anchors, and on blog and archive pages.
+* Block settings for theme styles, smooth scroll, minimum headings, and scroll offset are kept when you save.
+* Highlighting, progress, Resume, Focus, and author notes work with non-Latin headings.
+* Read time counts Chinese, Japanese, Thai, and Cyrillic text.
+* Works beside the WordPress Table of Contents block. Auto-insert skips posts that already have it.
+* Accessibility: better keyboard focus, dark theme contrast, larger targets, and clearer screen reader labels. Sticky outlines no longer cover headings, and they stay in place on phones.
+* Speed: styles and scripts load only on pages that show an outline.
+* New logo and a clearer settings screen.
+
 = 1.6.15 =
 * Fixed left stays in the post on blog and archive pages. It still sits in a left column of the main content when you open a single post or page on a wide screen.
 
@@ -186,3 +199,8 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 * Show page in focused reading is a floating control with an expand icon, a short restore hint, and an Esc keycap so it is obvious how to leave Focus.
 
 Older versions are in the [full changelog](https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md).
+
+== Upgrade Notice ==
+
+= 1.7.0 =
+Security fix: auto-inserted outlines could show headings from password-protected posts. Update soon. Requires WordPress 6.6 or newer.
