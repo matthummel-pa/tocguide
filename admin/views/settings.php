@@ -70,7 +70,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 					<div class="tocguide-compat-group">
 						<strong><?php esc_html_e( 'WordPress &amp; PHP', 'tocguide' ); ?></strong>
 						<ul>
-							<li><?php esc_html_e( 'WordPress 6.4 through 7.1', 'tocguide' ); ?></li>
+							<li><?php esc_html_e( 'WordPress 6.6 through 7.1', 'tocguide' ); ?></li>
 							<li><?php esc_html_e( 'PHP 7.4, 8.0, 8.1, 8.2, 8.3', 'tocguide' ); ?></li>
 							<li><?php esc_html_e( 'Block editor + Classic Editor (shortcode)', 'tocguide' ); ?></li>
 						</ul>

@@ -784,6 +784,11 @@ class TOCguide_Headings {
 	 * @return string
 	 */
 	public static function render_nav( $attributes, $post_id, $wrap = true ) {
+		// Headings and previews are post content, so the password applies to them too.
+		if ( post_password_required( $post_id ) ) {
+			return '';
+		}
+
 		$levels = self::levels_from_attributes( $attributes );
 		$all    = self::get_all( $post_id );
 		$items  = self::filter_and_normalize( $all, $levels );

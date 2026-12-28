@@ -2,7 +2,7 @@
 Contributors: matthummel
 Donate link: https://matthummel.com
 Tags: table of contents, toc, reading guide, block, study tools
-Requires at least: 6.4
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.6.15
@@ -62,7 +62,7 @@ TOCguide is designed to work with every major WordPress stack:
 * **Themes:** Works with any theme — inherits theme fonts and colors; no injected brand styles; tested on Twenty Twenty-Four, Twenty Twenty-Five, Astra, Kadence, GeneratePress, Blocksy.
 * **Multilingual:** WPML, Polylang, TranslatePress — fully translation-ready with the standard `tocguide` text domain.
 * **PHP:** 7.4, 8.0, 8.1, 8.2, 8.3.
-* **WordPress:** 6.4 – 7.1 (tested on all major releases in this range).
+* **WordPress:** 6.6 – 7.1 (tested on all major releases in this range).
 
 = Source and development =
 

@@ -3,6 +3,17 @@
 All notable changes to TOCguide are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- Password-protected posts no longer show their headings, section previews, or schema in an auto-inserted outline before the password is entered.
+
+### Changed
+- Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
+
+### Development
+- PHPUnit tests run on PHP 7.4, 8.3, and 8.4 against WordPress 6.6 and 7.2. PHPCS now checks PHP 7.4 compatibility.
+
 ## [1.6.15] - 2026-10-01
 
 ### Fixed
