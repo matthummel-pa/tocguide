@@ -1350,11 +1350,20 @@ html.tocguide-is-focusing .tocguide-focus-hide {
 			border-style: var(--tocguide-border-style, solid) !important; /* stylelint-disable-line declaration-no-important */
 		}
 
+		/*
+		 * On the built-in dark panel, lighten a chosen accent used as text.
+		 * A chosen background keeps the exact accent.
+		 */
+		&[style*="--tocguide-accent:"]:not([style*="--tocguide-bg:"], .is-style-minimal, .tocguide--minimal) {
+			--tocguide-accent-text: color-mix(in srgb, var(--tocguide-accent) 40%, var(--tocguide-dock-ink));
+		}
+
 		&.has-design-colors.is-style-minimal,
 		&.has-design-colors.tocguide--minimal {
 			border: 0 !important; /* stylelint-disable-line declaration-no-important */
 			box-shadow: none;
 			background: var(--tocguide-bg, transparent) !important; /* stylelint-disable-line declaration-no-important */
+			color: var(--tocguide-color, inherit) !important; /* stylelint-disable-line declaration-no-important */
 		}
 
 		&.is-dismissed {
