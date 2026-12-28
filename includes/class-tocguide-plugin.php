@@ -47,6 +47,7 @@ class TOCguide_Plugin {
 		// Late, so blocks, shortcodes, and page builders have all printed their headings.
 		add_filter( 'the_content', array( $this, 'inject_heading_ids' ), 999 );
 		add_action( 'wp_footer', array( 'TOCguide_Headings', 'print_schema' ), 20 );
+		TOCguide_Core_Toc::boot();
 
 		add_filter( 'the_content', array( $this, 'auto_insert' ), 12 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_front_assets' ), 20 );
@@ -156,7 +157,7 @@ class TOCguide_Plugin {
 			return $content;
 		}
 
-		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_all( $post_id ) );
+		return TOCguide_Headings::inject_ids_in_html( $content, TOCguide_Headings::get_page( $post_id, max( 1, (int) get_query_var( 'page' ) ) ) );
 	}
 
 	/**
@@ -354,7 +355,7 @@ class TOCguide_Plugin {
 	}
 
 	/**
-	 * Auto-insert a TOC when no block/shortcode is present.
+	 * Auto-insert a TOC when no block, shortcode, or core outline is present.
 	 *
 	 * @param string $content Post content.
 	 * @return string
@@ -383,6 +384,11 @@ class TOCguide_Plugin {
 			return $content;
 		}
 		if ( TOCguide_Headings::content_has_shortcode( $post->post_content ) ) {
+			return $content;
+		}
+
+		// The author already placed the WordPress outline, so do not add a second one.
+		if ( TOCguide_Core_Toc::in_post( $post ) ) {
 			return $content;
 		}
 

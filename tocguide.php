@@ -30,6 +30,7 @@ define( 'TOCGUIDE_BASENAME', plugin_basename( __FILE__ ) );
 
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-settings.php';
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-headings.php';
+require_once TOCGUIDE_DIR . 'includes/class-tocguide-core-toc.php';
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-plugin.php';
 
 /**
