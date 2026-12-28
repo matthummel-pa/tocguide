@@ -27,7 +27,7 @@ TOCguide is a **Plugin Directory** plugin (admin UI + shortcode + auto-insert), 
 ## Editor UI conventions
 
 - Block **Styles** live in `block.json` `"styles"` (Default / Minimal / Boxed / Underline / Card). Gutenberg adds `is-style-{name}` to `className`. Do **not** add a custom style `<SelectControl>` that duplicates the Styles panel.
-- Keep legacy `stylePreset` as a `role: "local"` attribute for old content and the shortcode. PHP must prefer `is-style-*` from `className`, then fall back to `stylePreset`.
+- Keep legacy `stylePreset` as an attribute for old content and the shortcode. Never use `role: "local"` for a setting: WordPress leaves local attributes out of the saved post. PHP must prefer `is-style-*` from `className`, then fall back to `stylePreset`.
 - Editable title: `RichText` on the canvas (`identifier="title"`, `allowedFormats: []`). Inspector is for settings, not the title string.
 - List type (ul/ol): `BlockControls` toolbar, not a sidebar toggle.
 - Sidebar: `InspectorControls` + `ToggleControl` / `RangeControl` with `__nextHasNoMarginBottom` (and `__next40pxDefaultSize` on range/text controls).

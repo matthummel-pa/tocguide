@@ -15,6 +15,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - A generated anchor never repeats a custom HTML anchor used elsewhere in the post.
 - Read time counts Chinese, Japanese, Thai, and Cyrillic text.
 - The optional ItemList schema prints once per post, in the footer, even with two outlines on the page.
+- Theme styles, smooth scroll, minimum headings, and scroll offset set on a single block are kept when the post is saved.
+- Highlighting, scroll offset, progress, Resume, and Focus work for headings in Japanese, Russian, and other non-Latin scripts.
+- A `%` in a custom HTML anchor no longer stops the outline's script.
+- Author notes appear for headings with non-Latin text, or with capitals or dots in the custom anchor.
 - Bricks data is no longer unserialized a second time.
 
 ### Changed
@@ -22,6 +26,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 
 ### Development
+- Jest tests cover the page and editor scripts.
 - PHPUnit tests run on PHP 7.4, 8.3, and 8.4 against WordPress 6.6 and 7.2. PHPCS now checks PHP 7.4 compatibility.
 
 ## [1.6.15] - 2026-10-01

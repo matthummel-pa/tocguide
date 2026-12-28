@@ -12,6 +12,8 @@
 import domReady from '@wordpress/dom-ready';
 import { __ } from '@wordpress/i18n';
 
+import { headingFor } from './anchors';
+
 const prefersReduced = () =>
 	window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
@@ -256,12 +258,7 @@ const FOCUS_EXIT_ID = 'tocguide-focus-exit';
 
 const trackedHeadings = ( nav ) =>
 	Array.from( nav.querySelectorAll( '.tocguide__link[href^="#"]' ) )
-		.map( ( link ) => {
-			const id = decodeURIComponent(
-				( link.getAttribute( 'href' ) || '' ).slice( 1 )
-			);
-			return id ? document.getElementById( id ) : null;
-		} )
+		.map( headingFor )
 		.filter( Boolean );
 
 const contentRootOf = ( headings ) => {
@@ -595,13 +592,7 @@ const initSmoothScroll = ( nav ) => {
 		if ( ! link || ! nav.contains( link ) ) {
 			return;
 		}
-		const id = decodeURIComponent(
-			( link.getAttribute( 'href' ) || '' ).slice( 1 )
-		);
-		if ( ! id ) {
-			return;
-		}
-		const target = document.getElementById( id );
+		const target = headingFor( link );
 		if ( ! target ) {
 			return;
 		}
@@ -614,7 +605,7 @@ const initSmoothScroll = ( nav ) => {
 			smoothEnabled( nav ) && ! prefersReduced() ? 'smooth' : 'auto';
 		window.scrollTo( { top: Math.max( 0, top ), behavior } );
 		if ( window.history.pushState ) {
-			window.history.pushState( null, '', `#${ id }` );
+			window.history.pushState( null, '', link.getAttribute( 'href' ) );
 		}
 		target.setAttribute( 'tabindex', '-1' );
 		target.focus( { preventScroll: true } );
@@ -636,10 +627,7 @@ const initScrollSpy = ( nav ) => {
 
 	const map = links
 		.map( ( link ) => {
-			const id = decodeURIComponent(
-				( link.getAttribute( 'href' ) || '' ).slice( 1 )
-			);
-			const heading = id ? document.getElementById( id ) : null;
+			const heading = headingFor( link );
 			return heading ? { link, heading } : null;
 		} )
 		.filter( Boolean );
@@ -689,10 +677,7 @@ const initProgressTracking = ( nav ) => {
 		nav.querySelectorAll( '.tocguide__link[href^="#"]' )
 	)
 		.map( ( link ) => {
-			const id = decodeURIComponent(
-				( link.getAttribute( 'href' ) || '' ).slice( 1 )
-			);
-			const heading = id ? document.getElementById( id ) : null;
+			const heading = headingFor( link );
 			const item = link.closest( '.tocguide__item' );
 			return heading && item ? { heading, item } : null;
 		} )
@@ -1017,14 +1002,7 @@ const initReadingProgress = ( nav ) => {
 		return;
 	}
 
-	const headings = links
-		.map( ( link ) => {
-			const id = decodeURIComponent(
-				( link.getAttribute( 'href' ) || '' ).slice( 1 )
-			);
-			return id ? document.getElementById( id ) : null;
-		} )
-		.filter( Boolean );
+	const headings = links.map( headingFor ).filter( Boolean );
 
 	if ( ! headings.length ) {
 		return;
@@ -1121,10 +1099,7 @@ const initBookmark = ( nav ) => {
 	);
 
 	links.forEach( ( link ) => {
-		const id = decodeURIComponent(
-			( link.getAttribute( 'href' ) || '' ).slice( 1 )
-		);
-		const heading = id ? document.getElementById( id ) : null;
+		const heading = headingFor( link );
 		if ( heading ) {
 			tracker.observe( heading );
 		}

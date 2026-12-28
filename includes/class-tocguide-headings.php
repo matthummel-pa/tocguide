@@ -937,7 +937,7 @@ class TOCguide_Headings {
 			$notes = array();
 			if ( ! empty( $attributes['sectionNotes'] ) && is_array( $attributes['sectionNotes'] ) ) {
 				foreach ( $attributes['sectionNotes'] as $k => $v ) {
-					$notes[ sanitize_key( $k ) ] = sanitize_text_field( (string) $v );
+					$notes[ (string) $k ] = sanitize_text_field( (string) $v );
 				}
 			}
 
