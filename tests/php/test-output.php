@@ -115,4 +115,16 @@ class Test_TOCguide_Output extends TOCguide_TestCase {
 		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
 		$this->assertSame( array( '3', '1' ), $found[1] );
 	}
+
+	/**
+	 * A skipped heading must not shift the times, and bold text inside a word is one word.
+	 */
+	public function test_classic_section_time_skips_and_counts_words() {
+		$content = '<h2 class="no-toc">Hidden</h2>' . str_repeat( 'word ', 450 )
+			. '<h2>First</h2>' . str_repeat( 'Word<strong>Press</strong> ', 200 )
+			. '<h2>Second</h2><ul>' . str_repeat( '<li>One</li>', 201 ) . '</ul>';
+		$html    = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . "\n\n" . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '1', '2' ), $found[1] );
+	}
 }

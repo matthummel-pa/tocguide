@@ -14,6 +14,17 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOCguide_Headings {
 
+	/**
+	 * Matches the attributes of an HTML heading that opts out of the outline.
+	 */
+	private const SKIP_CLASS = '/class=["\'][^"\']*(?:no-toc|tocguide-skip)[^"\']*["\']/i';
+
+	/**
+	 * Matches where a new block of text starts in HTML, as opposed to inline
+	 * formatting inside a word.
+	 */
+	private const BLOCK_TAG = '/<\/?(?:address|article|aside|blockquote|br|caption|dd|div|dl|dt|figcaption|figure|footer|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b/i';
+
 	const SCRIPT_HANDLE = 'tocguide-table-of-contents-view-script';
 	const STYLE_HANDLE  = 'tocguide-table-of-contents-style';
 
@@ -483,9 +494,13 @@ class TOCguide_Headings {
 	private static function flatten_html_to_sequence( $html, &$flat ) {
 		$parts = preg_split( '/(<h[1-6](?:\s[^>]*)?>.*?<\/h[1-6]>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 		foreach ( (array) $parts as $i => $part ) {
-			// The space keeps the last word of one tag apart from the first of the next.
-			$text = trim( wp_strip_all_tags( str_replace( '<', ' <', $part ) ) );
+			// The space keeps the last word of one paragraph or list item apart from the next.
+			$text = trim( wp_strip_all_tags( (string) preg_replace( self::BLOCK_TAG, ' $0', $part ) ) );
 			if ( '' === $text ) {
+				continue;
+			}
+			// get_all_from_html() leaves these out, and the two lists are matched by position.
+			if ( $i % 2 && preg_match( self::SKIP_CLASS, strstr( $part, '>', true ) ) ) {
 				continue;
 			}
 			$flat[] = array(
@@ -1572,7 +1587,7 @@ class TOCguide_Headings {
 			}
 
 			// Honour skip classes.
-			if ( preg_match( '/class=["\'][^"\']*(?:no-toc|tocguide-skip)[^"\']*["\']/i', $attrs ) ) {
+			if ( preg_match( self::SKIP_CLASS, $attrs ) ) {
 				continue;
 			}
 
