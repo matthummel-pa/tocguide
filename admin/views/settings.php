@@ -184,39 +184,12 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 	<?php else : ?>
 		<?php
 		$tocguide_opt = TOCguide_Settings::OPTION;
-		/**
-		 * Helper: render a colour-picker field (text + swatch + clear link).
-		 *
-		 * @param string $name    Form field name (without option prefix).
-		 * @param string $value   Current saved value.
-		 * @param string $label   Accessible label for the text input.
-		 */
-		$tocguide_color_field = function ( $name, $value, $label ) use ( $tocguide_opt ) {
-			$swatch_val = '' !== $value ? $value : '#ffffff';
-			$field_id   = 'tocguide-color-' . $name;
-			printf(
-				'<span class="tocguide-color-field">'
-				. '<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" placeholder="#rrggbb" maxlength="7" spellcheck="false" autocomplete="off" aria-label="%5$s">'
-				. '<input type="color" value="%6$s" aria-label="%7$s">'
-				. '<button type="button" class="tocguide-color-clear" aria-label="%9$s">%8$s</button>'
-				. '</span>',
-				esc_attr( $field_id ),
-				esc_attr( $tocguide_opt ),
-				esc_attr( $name ),
-				esc_attr( $value ),
-				esc_attr( $label ),
-				esc_attr( $swatch_val ),
-				esc_attr( sprintf( /* translators: %s: colour field name. */ __( 'Pick %s', 'tocguide' ), $label ) ),
-				esc_html__( 'Clear', 'tocguide' ),
-				esc_attr( sprintf( /* translators: %s: colour field name. */ __( 'Clear %s', 'tocguide' ), $label ) )
-			);
-		};
-	?>
+		?>
 		<?php
 		$tocguide_sections = array(
 			'reading'       => __( 'Reading', 'tocguide' ),
 			'auto'          => __( 'Auto-insert', 'tocguide' ),
-			'design'        => __( 'Design', 'tocguide' ),
+			'design'        => __( 'Style editor', 'tocguide' ),
 			'guide'         => __( 'Reading Guide', 'tocguide' ),
 			'study'         => __( 'Study tools', 'tocguide' ),
 			'seo'           => __( 'SEO & data', 'tocguide' ),
@@ -416,7 +389,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Style', 'tocguide' ); ?></th>
 						<td>
-							<p class="description"><?php esc_html_e( 'Default, Minimal, Boxed, Underline, and Card are on the Design tab. Compact, below, tightens padding and type on any of them.', 'tocguide' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Default, Minimal, Boxed, Underline, and Card are on the Style editor tab. Compact, below, tightens padding and type on any of them.', 'tocguide' ); ?></p>
 						</td>
 					</tr>
 					<tr>
@@ -497,241 +470,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 				</table>
 			</section>
 
-			<!-- ── Design & Appearance ───────────────────────────────────────── -->
-			<section class="tocguide-card" id="tocguide-section-design" role="tabpanel" aria-labelledby="tocguide-tab-design"<?php echo 'design' === $tocguide_section ? '' : ' hidden'; ?>>
-				<h2><?php esc_html_e( 'Design &amp; Appearance', 'tocguide' ); ?></h2>
-				<p class="description">
-					<?php esc_html_e( 'The preview updates as you edit. Colours, type, and spacing apply to every outline when you save, on desktop, tablet, and mobile, including the left-edge outline. The style below applies to auto-inserted outlines. A block placed by hand keeps the style chosen in the editor. Leave a size empty to keep the built-in value. A whole number is saved as pixels (15 becomes 15px). A small decimal is saved as rem (0.95 becomes 0.95rem).', 'tocguide' ); ?>
-				</p>
-				<table class="form-table" role="presentation">
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Style', 'tocguide' ); ?></th>
-						<td>
-							<fieldset class="tocguide-style-picker">
-								<legend class="screen-reader-text"><?php esc_html_e( 'Outline style', 'tocguide' ); ?></legend>
-								<?php
-								$tocguide_styles = array(
-									'default'   => __( 'Default', 'tocguide' ),
-									'minimal'   => __( 'Minimal', 'tocguide' ),
-									'boxed'     => __( 'Boxed', 'tocguide' ),
-									'underline' => __( 'Underline', 'tocguide' ),
-									'card'      => __( 'Card', 'tocguide' ),
-								);
-								foreach ( $tocguide_styles as $tocguide_slug => $tocguide_label ) :
-									?>
-									<label class="tocguide-style-picker__option">
-										<input type="radio" name="<?php echo esc_attr( $tocguide_opt ); ?>[auto_style]" value="<?php echo esc_attr( $tocguide_slug ); ?>" <?php checked( $settings['auto_style'], $tocguide_slug ); ?>>
-										<span><?php echo esc_html( $tocguide_label ); ?></span>
-									</label>
-								<?php endforeach; ?>
-							</fieldset>
-							<p class="description"><?php esc_html_e( 'Default keeps the bordered box. Minimal drops the border and shadow. Boxed adds an inner frame. Underline is a top rule. Card is a floating panel with a shadow.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Exclude theme styles', 'tocguide' ); ?></th>
-						<td>
-							<label>
-								<input type="checkbox" name="<?php echo esc_attr( $tocguide_opt ); ?>[exclude_theme_styles]" value="1" <?php checked( $settings['exclude_theme_styles'], 1 ); ?>>
-								<?php esc_html_e( 'Keep the outline independent of the theme. The list is drawn with TOCguide badges instead of the theme’s numbers, so a stray “0.” cannot appear in front of a heading. Turn off to let the theme style the list.', 'tocguide' ); ?>
-							</label>
-						</td>
-					</tr>
-					<tr>
-						<td colspan="2"><h3 class="tocguide-design-group"><?php esc_html_e( 'Type', 'tocguide' ); ?></h3></td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-font"><?php esc_html_e( 'Font', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-font" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_font_family]">
-								<option value="" <?php selected( $settings['design_font_family'], '' ); ?>><?php esc_html_e( 'System sans when theme styles are excluded, otherwise the theme font', 'tocguide' ); ?></option>
-								<option value="system" <?php selected( $settings['design_font_family'], 'system' ); ?>><?php esc_html_e( 'System UI', 'tocguide' ); ?></option>
-								<option value="geometric" <?php selected( $settings['design_font_family'], 'geometric' ); ?>><?php esc_html_e( 'Geometric sans', 'tocguide' ); ?></option>
-								<option value="neutral" <?php selected( $settings['design_font_family'], 'neutral' ); ?>><?php esc_html_e( 'Neutral sans (Arial)', 'tocguide' ); ?></option>
-								<option value="mono" <?php selected( $settings['design_font_family'], 'mono' ); ?>><?php esc_html_e( 'Monospace', 'tocguide' ); ?></option>
-							</select>
-							<p class="description"><?php esc_html_e( 'Sans-serif and monospace only, using fonts already on the device. No remote font files.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-transform"><?php esc_html_e( 'Link case', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-transform" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_text_transform]">
-								<option value="" <?php selected( $settings['design_text_transform'], '' ); ?>><?php esc_html_e( 'As written', 'tocguide' ); ?></option>
-								<option value="capitalize" <?php selected( $settings['design_text_transform'], 'capitalize' ); ?>><?php esc_html_e( 'Capitalize words', 'tocguide' ); ?></option>
-								<option value="uppercase" <?php selected( $settings['design_text_transform'], 'uppercase' ); ?>><?php esc_html_e( 'Uppercase', 'tocguide' ); ?></option>
-							</select>
-						</td>
-					</tr>
-					<tr>
-						<td colspan="2"><h3 class="tocguide-design-group"><?php esc_html_e( 'Colours', 'tocguide' ); ?></h3></td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_bg_color"><?php esc_html_e( 'Background colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_bg_color', $settings['design_bg_color'], __( 'Background colour (hex)', 'tocguide' ) ); ?>
-							<p class="description"><?php esc_html_e( 'e.g. #f8fafc — overrides the preset background.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_text_color"><?php esc_html_e( 'Text colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_text_color', $settings['design_text_color'], __( 'Text colour (hex)', 'tocguide' ) ); ?>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_link_color"><?php esc_html_e( 'Link colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_link_color', $settings['design_link_color'], __( 'Link colour (hex)', 'tocguide' ) ); ?>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_link_hover"><?php esc_html_e( 'Link hover colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_link_hover', $settings['design_link_hover'], __( 'Link hover colour (hex)', 'tocguide' ) ); ?>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_accent_color"><?php esc_html_e( 'Accent colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_accent_color', $settings['design_accent_color'], __( 'Accent colour (hex)', 'tocguide' ) ); ?>
-							<p class="description"><?php esc_html_e( 'Active link, progress bar, and the default number badge.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_title_color"><?php esc_html_e( 'Title colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_title_color', $settings['design_title_color'], __( 'Title colour (hex)', 'tocguide' ) ); ?>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-color-design_icon_color"><?php esc_html_e( 'Icon colour', 'tocguide' ); ?></label></th>
-						<td>
-							<?php $tocguide_color_field( 'design_icon_color', $settings['design_icon_color'], __( 'Icon colour (hex)', 'tocguide' ) ); ?>
-							<p class="description"><?php esc_html_e( 'Note, citation, collapse, and resume buttons.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<td colspan="2"><h3 class="tocguide-design-group"><?php esc_html_e( 'Markers and frame', 'tocguide' ); ?></h3></td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Number badge', 'tocguide' ); ?></th>
-						<td>
-							<?php $tocguide_color_field( 'design_marker_color', $settings['design_marker_color'], __( 'Badge background (hex)', 'tocguide' ) ); ?>
-							<?php $tocguide_color_field( 'design_marker_text', $settings['design_marker_text'], __( 'Badge text (hex)', 'tocguide' ) ); ?>
-							<p class="description"><?php esc_html_e( 'Shown when Exclude theme styles is on and the list is numbered.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-marker"><?php esc_html_e( 'Number style', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-marker" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_marker_style]">
-								<option value="" <?php selected( $settings['design_marker_style'], '' ); ?>><?php esc_html_e( 'Circle badge', 'tocguide' ); ?></option>
-								<option value="square" <?php selected( $settings['design_marker_style'], 'square' ); ?>><?php esc_html_e( 'Rounded square', 'tocguide' ); ?></option>
-								<option value="plain" <?php selected( $settings['design_marker_style'], 'plain' ); ?>><?php esc_html_e( 'Plain number', 'tocguide' ); ?></option>
-							</select>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-shadow"><?php esc_html_e( 'Shadow', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-shadow" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_shadow]">
-								<option value="" <?php selected( $settings['design_shadow'], '' ); ?>><?php esc_html_e( 'None', 'tocguide' ); ?></option>
-								<option value="soft" <?php selected( $settings['design_shadow'], 'soft' ); ?>><?php esc_html_e( 'Soft', 'tocguide' ); ?></option>
-								<option value="medium" <?php selected( $settings['design_shadow'], 'medium' ); ?>><?php esc_html_e( 'Medium', 'tocguide' ); ?></option>
-							</select>
-							<p class="description"><?php esc_html_e( 'The Minimal style stays flat.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-font-size"><?php esc_html_e( 'Font size', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-font-size" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_font_size]" value="<?php echo esc_attr( $settings['design_font_size'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 15px or 0.9rem', 'tocguide' ); ?>" class="regular-text" data-tocguide-length="size" inputmode="decimal">
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-font-weight"><?php esc_html_e( 'Link font weight', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-font-weight" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_font_weight]">
-								<option value="" <?php selected( $settings['design_font_weight'], '' ); ?>><?php esc_html_e( '— inherit from theme —', 'tocguide' ); ?></option>
-								<?php
-								foreach ( array( '300', '400', '500', '600', '700', '800' ) as $tocguide_fw ) :
-									?>
-									<option value="<?php echo esc_attr( $tocguide_fw ); ?>" <?php selected( $settings['design_font_weight'], $tocguide_fw ); ?>><?php echo esc_html( $tocguide_fw ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-title-size"><?php esc_html_e( 'Title size', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-title-size" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_title_size]" value="<?php echo esc_attr( $settings['design_title_size'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 1.15rem', 'tocguide' ); ?>" class="regular-text" data-tocguide-length="size" inputmode="decimal">
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-title-weight"><?php esc_html_e( 'Title weight', 'tocguide' ); ?></label></th>
-						<td>
-							<select id="tocguide-design-title-weight" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_title_weight]">
-								<option value="" <?php selected( $settings['design_title_weight'], '' ); ?>><?php esc_html_e( '— 700 —', 'tocguide' ); ?></option>
-								<?php
-								foreach ( array( '400', '500', '600', '700', '800' ) as $tocguide_tw ) :
-									?>
-									<option value="<?php echo esc_attr( $tocguide_tw ); ?>" <?php selected( $settings['design_title_weight'], $tocguide_tw ); ?>><?php echo esc_html( $tocguide_tw ); ?></option>
-								<?php endforeach; ?>
-							</select>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-line-height"><?php esc_html_e( 'Line height', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-line-height" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_line_height]" value="<?php echo esc_attr( $settings['design_line_height'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 1.6', 'tocguide' ); ?>" class="small-text" data-tocguide-length="number" inputmode="decimal">
-							<p class="description"><?php esc_html_e( 'Unitless number, e.g. 1.6.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-tracking"><?php esc_html_e( 'Letter spacing', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-tracking" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_letter_spacing]" value="<?php echo esc_attr( $settings['design_letter_spacing'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. -0.02em', 'tocguide' ); ?>" class="small-text" data-tocguide-length="signed" inputmode="decimal">
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-gap"><?php esc_html_e( 'Item spacing', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-gap" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_item_gap]" value="<?php echo esc_attr( $settings['design_item_gap'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 0.35rem', 'tocguide' ); ?>" class="small-text" data-tocguide-length="size" inputmode="decimal">
-							<p class="description"><?php esc_html_e( 'Space above and below each section row.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Border', 'tocguide' ); ?></th>
-						<td>
-							<fieldset class="tocguide-border-fields">
-								<legend class="screen-reader-text"><?php esc_html_e( 'Border', 'tocguide' ); ?></legend>
-								<div class="tocguide-border-fields__row">
-									<input id="tocguide-design-border-width" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_border_width]" value="<?php echo esc_attr( $settings['design_border_width'] ); ?>" placeholder="<?php esc_attr_e( 'width e.g. 1px', 'tocguide' ); ?>" class="small-text" data-tocguide-length="size" inputmode="decimal" aria-label="<?php esc_attr_e( 'Border width', 'tocguide' ); ?>">
-									<select name="<?php echo esc_attr( $tocguide_opt ); ?>[design_border_style]" aria-label="<?php esc_attr_e( 'Border style', 'tocguide' ); ?>">
-										<option value="" <?php selected( $settings['design_border_style'], '' ); ?>><?php esc_html_e( '— style —', 'tocguide' ); ?></option>
-										<?php foreach ( array( 'solid', 'dashed', 'dotted', 'double', 'none' ) as $tocguide_bs ) : ?>
-											<option value="<?php echo esc_attr( $tocguide_bs ); ?>" <?php selected( $settings['design_border_style'], $tocguide_bs ); ?>><?php echo esc_html( $tocguide_bs ); ?></option>
-										<?php endforeach; ?>
-									</select>
-									<?php $tocguide_color_field( 'design_border_color', $settings['design_border_color'], __( 'Border colour (hex)', 'tocguide' ) ); ?>
-								</div>
-								<div class="tocguide-border-fields__row">
-									<label for="tocguide-design-radius"><?php esc_html_e( 'Border radius:', 'tocguide' ); ?></label>
-									<input id="tocguide-design-radius" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_border_radius]" value="<?php echo esc_attr( $settings['design_border_radius'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 8px', 'tocguide' ); ?>" class="small-text" data-tocguide-length="size" inputmode="decimal">
-								</div>
-							</fieldset>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="tocguide-design-padding"><?php esc_html_e( 'Padding', 'tocguide' ); ?></label></th>
-						<td>
-							<input id="tocguide-design-padding" type="text" name="<?php echo esc_attr( $tocguide_opt ); ?>[design_padding]" value="<?php echo esc_attr( $settings['design_padding'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. 1.25rem', 'tocguide' ); ?>" class="regular-text" data-tocguide-length="box" inputmode="decimal">
-							<p class="description"><?php esc_html_e( 'One to four lengths, such as 1rem or 1.25rem 1.5rem. Leave blank for the preset default.', 'tocguide' ); ?></p>
-						</td>
-					</tr>
-				</table>
-			</section>
+			<?php require TOCGUIDE_DIR . 'admin/views/style-editor.php'; ?>
 
 			<!-- ── Reading Guide & Study Tools global defaults ────────────────── -->
 			<section class="tocguide-card" id="tocguide-section-guide" role="tabpanel" aria-labelledby="tocguide-tab-guide"<?php echo 'guide' === $tocguide_section ? '' : ' hidden'; ?>>
@@ -954,5 +693,6 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 				<?php submit_button( __( 'Save settings', 'tocguide' ) ); ?>
 			</div>
 		</form>
+		<form id="tocguide-editor-send" class="hidden" method="post" target="tocguide-editor-frame"></form>
 	<?php endif; ?>
 </div>

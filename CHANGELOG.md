@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Style editor** in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, markers, and features beside a live preview of a sample article or one of your own posts. Undo, compare with the saved look, check phone and tablet widths, and see text contrast before you save. Existing settings and the default look are unchanged.
+
 ### Errors found and fixed
 
 | Error found | Fix | Pull request |

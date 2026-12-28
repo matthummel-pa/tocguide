@@ -58,6 +58,9 @@ class TOCguide_Plugin {
 		if ( is_admin() ) {
 			require_once TOCGUIDE_DIR . 'includes/class-tocguide-admin.php';
 			TOCguide_Admin::instance()->boot();
+		} elseif ( isset( $_POST['tocguide_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- TOCguide_Preview::start() verifies it.
+			require_once TOCGUIDE_DIR . 'includes/class-tocguide-preview.php';
+			TOCguide_Preview::boot();
 		}
 	}
 
