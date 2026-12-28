@@ -3,6 +3,16 @@
 All notable changes to TOCguide are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- New TOCguide logo in the block inserter and on the settings screen, with colors to match.
+- The shortcode list under Settings → TOCguide → Docs & Support is a table you can scan.
+
+### Documentation
+- Redesigned the README, docs, and support pages. The docs site serves its own fonts.
+- Removed three PHP filters from the docs that the plugin never had: `tocguide_nav_classes`, `tocguide_render_nav`, and `tocguide_skip_post_types`. Corrected the default scroll offset, which is 96px.
+
 ## [1.6.15] - 2026-10-01
 
 ### Fixed

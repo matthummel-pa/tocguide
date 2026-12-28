@@ -1,9 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="TOCguide">
-  <rect width="256" height="256" rx="56" fill="#2f6f4e"/>
-  <circle cx="72" cy="78" r="14" fill="#ffffff"/>
-  <rect x="100" y="66" width="92" height="24" rx="12" fill="#ffffff"/>
-  <circle cx="94" cy="128" r="12" fill="#cdebda"/>
-  <rect x="122" y="116" width="70" height="24" rx="12" fill="#dff3e8"/>
-  <circle cx="94" cy="178" r="12" fill="#cdebda"/>
-  <rect x="122" y="166" width="70" height="24" rx="12" fill="#dff3e8"/>
+<defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#tile)"/><path d="M52 72H204M108 72V136a48 48 0 0 0 48 48h26" fill="none" stroke="#081527" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="184" r="34" fill="#1650b8"/><circle cx="190" cy="184" r="13" fill="#fff"/>
 </svg>

@@ -39,7 +39,8 @@ Block Directory (those cannot have wp-admin UI).
   `src/render.php` is output only — never declare functions there.
 - Admin UI loads only when `is_admin()`.
 - Front-end JS is `src/view.js` via `block.json` `viewScript`.
-- **Typography:** bold sans-serif only (Outfit / system UI). Never serif.
+- **Brand:** matthummel.com design system. Sans-serif only (Inter / IBM Plex on
+  the docs site, system UI in wp-admin). Never serif.
   See `.cursor/rules/brand-typography.mdc`. The front-end TOC block
   inherits the theme. Focus paper uses `"Segoe UI", system-ui, sans-serif`.
 

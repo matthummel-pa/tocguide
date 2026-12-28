@@ -8,13 +8,14 @@ TOCguide is independent software by Matt Hummel (slug `tocguide`). It is not aff
 
 | Channel | Use it for |
 | --- | --- |
-| [User guide](https://matthummel-pa.github.io/tocguide/) | How to install, settings, FAQ |
+| [Documentation](https://matthummel-pa.github.io/tocguide/documentation.html) | How to install and every setting |
+| [Common fixes](https://matthummel-pa.github.io/tocguide/support.html#fixes) | Quick answers for the usual problems |
 | [GitHub Issues](https://github.com/matthummel-pa/tocguide/issues) | Bugs and feature requests |
 | [Docs & Support](https://github.com/matthummel-pa/tocguide/blob/main/docs/USER_SOP.md) in wp-admin (**Settings → TOCguide → Docs & Support**) | In-dashboard copy of the same guidance |
 | [Email (security only)](mailto:matt@matthummel.com) | See [SECURITY.md](SECURITY.md) |
 | [Privacy](PRIVACY.md) | What the plugin stores (nothing off-site) |
 
-WordPress.org forum support will be enabled if/when the plugin is listed in the directory.
+Questions are also welcome in the [WordPress.org forum](https://wordpress.org/support/plugin/tocguide/).
 
 ## What a useful report includes
 

@@ -8,11 +8,23 @@
 	align-items: flex-end;
 	justify-content: space-between;
 	gap: 16px;
+	position: relative;
+	overflow: hidden;
 	margin: 8px 0 4px;
-	padding: 20px 22px;
-	background: linear-gradient(135deg, #1c3d2e 0%, #2f6f4e 58%, #3d8a63 100%);
+	padding: 24px 22px 20px;
+	background: #fff;
+	border: 1px solid #bcc8dc;
 	border-radius: 12px;
-	color: #f4faf6;
+	color: #1f2b40;
+}
+
+/* Thin brand bar, the same one that tops the docs and matthummel.com. */
+.tocguide-admin__hero::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 4px;
+	background: linear-gradient(90deg, #3b82f6, #22d3ee 52%, #a3e635);
 }
 
 .tocguide-admin__brand {
@@ -24,7 +36,7 @@
 .tocguide-admin__brand h1 {
 	margin: 0;
 	padding: 0;
-	color: #fff;
+	color: #0a1222;
 	font-size: 26px;
 	font-weight: 800;
 	line-height: 1.15;
@@ -33,7 +45,6 @@
 
 .tocguide-admin__brand p {
 	margin: 4px 0 0;
-	opacity: 0.9;
 	font-size: 13px;
 }
 
@@ -42,7 +53,7 @@
 	font-size: 12px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	opacity: 0.8;
+	color: #36435a;
 }
 
 .tocguide-admin__tabs {
@@ -59,10 +70,10 @@
 .tocguide-admin__section {
 	display: inline-block;
 	padding: 6px 12px;
-	border: 1px solid #d8e2db;
+	border: 1px solid #bcc8dc;
 	border-radius: 999px;
 	background: #fff;
-	color: #1c3d2e;
+	color: #1650b8;
 	font-size: 13px;
 	font-weight: 700;
 	line-height: 1.4;
@@ -71,18 +82,18 @@
 
 .tocguide-admin__section:hover,
 .tocguide-admin__section:focus {
-	border-color: #1c3d2e;
-	color: #1c3d2e;
+	border-color: #1650b8;
+	color: #1650b8;
 }
 
 .tocguide-admin__section.is-active {
-	background: #1c3d2e;
-	border-color: #1c3d2e;
+	background: #1650b8;
+	border-color: #1650b8;
 	color: #fff;
 }
 
 .tocguide-admin__section:focus-visible {
-	outline: 2px solid #1c3d2e;
+	outline: 2px solid #1650b8;
 	outline-offset: 2px;
 }
 
@@ -98,8 +109,8 @@
 	top: 46px;
 	margin: 0;
 	padding: 14px 16px 16px;
-	background: #e7eeea;
-	border: 1px solid #d8e2db;
+	background: #eaf0f8;
+	border: 1px solid #bcc8dc;
 	border-radius: 10px;
 }
 
@@ -110,7 +121,7 @@
 	margin-top: 8px;
 	padding: 0 0 8px;
 	background: #f0f0f1;
-	border-top: 1px solid #d8e2db;
+	border-top: 1px solid #bcc8dc;
 }
 
 .tocguide-admin__save .submit {
@@ -120,7 +131,7 @@
 
 .tocguide-preview__label {
 	margin: 0 0 4px;
-	color: #1c3d2e;
+	color: #0f2a52;
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -143,10 +154,10 @@
 
 .tocguide-card {
 	background: #fff;
-	border: 1px solid #d8e2db;
+	border: 1px solid #bcc8dc;
 	border-radius: 10px;
 	padding: 8px 20px 18px;
-	box-shadow: 0 1px 2px rgba(28, 61, 46, 0.04);
+	box-shadow: 0 1px 2px rgba(10, 18, 34, 0.05);
 }
 
 .tocguide-card--wide {
@@ -181,9 +192,33 @@
 }
 
 .tocguide-admin code {
-	background: #eef6f1;
+	background: #eaf0f8;
 	padding: 1px 6px;
 	border-radius: 4px;
+}
+
+/* ── Shortcode reference on the Docs & Support tab ──────────────────────── */
+
+.tocguide-shortcodes {
+	margin: 12px 0 16px;
+	border-color: #bcc8dc;
+}
+
+.tocguide-shortcodes th {
+	width: 180px;
+	color: #0f2a52;
+	font-weight: 700;
+}
+
+.tocguide-shortcodes th,
+.tocguide-shortcodes td {
+	padding: 10px 12px;
+	line-height: 2;
+	vertical-align: top;
+}
+
+.tocguide-shortcodes code {
+	white-space: nowrap;
 }
 
 .tocguide-compat-card .description {
@@ -205,13 +240,13 @@
 	display: block;
 	font-size: 13px;
 	margin-bottom: 4px;
-	color: #1c3d2e;
+	color: #0f2a52;
 }
 
 .tocguide-compat-group ul {
 	margin: 0;
 	padding-left: 16px;
-	color: #3c5a4a;
+	color: #36435a;
 }
 
 .tocguide-compat-group li {
@@ -220,7 +255,7 @@
 
 .tocguide-badge-new {
 	display: inline-block;
-	background: #275c3e;
+	background: #1650b8;
 	color: #fff;
 	font-size: 10px;
 	font-weight: 700;
@@ -251,7 +286,7 @@
 	width: 32px;
 	height: 30px;
 	padding: 1px 2px;
-	border: 1px solid #d8e2db;
+	border: 1px solid #bcc8dc;
 	border-radius: 4px;
 	cursor: pointer;
 	background: none;
@@ -289,7 +324,7 @@
 .tocguide-design-group {
 	margin: 18px 0 0;
 	padding: 0;
-	color: #1c3d2e;
+	color: #0f2a52;
 	font-size: 13px;
 	font-weight: 800;
 	letter-spacing: 0.04em;
@@ -324,23 +359,23 @@
 .tocguide-style-picker__option span {
 	display: inline-block;
 	padding: 6px 12px;
-	border: 1px solid #d8e2db;
+	border: 1px solid #bcc8dc;
 	border-radius: 999px;
 	background: #fff;
-	color: #1c3d2e;
+	color: #1650b8;
 	font-size: 13px;
 	font-weight: 700;
 	line-height: 1.4;
 }
 
 .tocguide-style-picker__option:has(input:checked) span {
-	background: #1c3d2e;
-	border-color: #1c3d2e;
+	background: #1650b8;
+	border-color: #1650b8;
 	color: #fff;
 }
 
 .tocguide-style-picker__option:has(input:focus-visible) span {
-	outline: 2px solid #1c3d2e;
+	outline: 2px solid #1650b8;
 	outline-offset: 2px;
 }
 
@@ -378,12 +413,12 @@
 }
 
 .tocguide-section-badge--guide {
-	background: #0a5c80;
+	background: #0f2a52;
 	color: #fff;
 }
 
 .tocguide-section-badge--study {
-	background: #5b4200;
+	background: #0f2a52;
 	color: #fff;
 }
 
@@ -392,8 +427,8 @@
 #tocguide-guide-subopts {
 	margin-top: 8px;
 	padding: 12px 16px;
-	background: #f6faf8;
-	border-left: 3px solid #2f6f4e;
+	background: #f4f7fb;
+	border-left: 3px solid #1d5fd6;
 	border-radius: 0 4px 4px 0;
 }
 
@@ -435,5 +470,11 @@
 
 	.tocguide-compat-grid {
 		grid-template-columns: 1fr;
+	}
+
+	.tocguide-shortcodes th,
+	.tocguide-shortcodes td {
+		display: block;
+		width: auto;
 	}
 }

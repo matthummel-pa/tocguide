@@ -65,7 +65,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 
 			<section class="tocguide-card tocguide-card--wide tocguide-compat-card">
 				<h2><?php esc_html_e( 'Compatibility', 'tocguide' ); ?></h2>
-				<p class="description"><?php esc_html_e( 'TOCguide works with every major theme, SEO plugin, and multilingual plugin. Exclude theme styles (on by default) keeps list numbers and fonts independent of the theme. It makes zero remote calls and loads no third-party assets.', 'tocguide' ); ?></p>
+				<p class="description"><?php esc_html_e( 'TOCguide is built to work alongside your theme, SEO plugin, and page builder. Exclude theme styles (on by default) keeps list numbers and fonts independent of the theme. It makes no remote calls and loads no third-party assets.', 'tocguide' ); ?></p>
 				<div class="tocguide-compat-grid">
 					<div class="tocguide-compat-group">
 						<strong><?php esc_html_e( 'WordPress &amp; PHP', 'tocguide' ); ?></strong>
@@ -88,7 +88,7 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 						<ul>
 							<li><?php esc_html_e( 'Twenty Twenty-Four / Twenty Twenty-Five', 'tocguide' ); ?></li>
 							<li><?php esc_html_e( 'Astra, Kadence, GeneratePress, Blocksy', 'tocguide' ); ?></li>
-							<li><?php esc_html_e( 'Any theme - inherits your colors &amp; fonts', 'tocguide' ); ?></li>
+							<li><?php esc_html_e( 'Any theme - keep its styles or exclude them', 'tocguide' ); ?></li>
 						</ul>
 					</div>
 					<div class="tocguide-compat-group">
@@ -111,16 +111,70 @@ $tocguide_support_url = 'https://github.com/matthummel-pa/tocguide/issues';
 
 			<section class="tocguide-card tocguide-card--wide">
 				<h2><?php esc_html_e( 'Shortcode', 'tocguide' ); ?></h2>
-				<p><?php esc_html_e( 'Use this in classic content, page-builder text widgets, or a theme template (via do_shortcode):', 'tocguide' ); ?></p>
-				<p><code>[tocguide]</code></p>
-				<p><?php esc_html_e( 'Layout &amp; behavior:', 'tocguide' ); ?> <code>title</code>, <code>showtitle</code>, <code>titletag</code>, <code>h1</code>&ndash;<code>h6</code>, <code>ordered</code>, <code>numbering</code>, <code>markers</code>, <code>collapsible</code>, <code>collapsed</code>, <code>close="0"</code>, <code>focus="1"</code>, <code>sticky</code>, <code>fixed="1"</code>, <code>compact</code>, <code>columns</code>, <code>underline</code>, <code>highlight</code>, <code>maxheight</code>, <code>min</code>, <code>smooth</code>, <code>style</code>, <code>theme="exclude|include"</code></p>
-			<p><?php esc_html_e( 'Reading Guide:', 'tocguide' ); ?> <code>preview="1"</code> <?php esc_html_e( '(hover tooltip)', 'tocguide' ); ?>, <code>guide="1"</code> <?php esc_html_e( '(full guide mode)', 'tocguide' ); ?>, <code>previews="1"</code>, <code>density="1"</code>, <code>readtime="1"</code>, <code>progress="1"</code>, <code>reactions="1"</code>, <code>citations="1"</code>, <code>citation="apa|mla|chicago|harvard|plain"</code></p>
-			<p><?php esc_html_e( 'Study tools:', 'tocguide' ); ?> <code>rprogress="1"</code> <?php esc_html_e( '(reading progress bar)', 'tocguide' ); ?>, <code>bookmark="1"</code> <?php esc_html_e( '(resume reading)', 'tocguide' ); ?>, <code>rnotes="1"</code> <?php esc_html_e( '(reader note pads per section)', 'tocguide' ); ?></p>
-			<p><?php esc_html_e( 'Export &amp; print:', 'tocguide' ); ?> <code>export="1"</code> <?php esc_html_e( '(adds Copy / .md / .doc / Print buttons)', 'tocguide' ); ?></p>
-			<p><code>[tocguide title="On this page" style="boxed" preview="1" export="1"]</code></p>
-			<p><code>[tocguide guide="1" previews="1" readtime="1" reactions="1" citations="1" export="1"]</code></p>
-			<p><code>[tocguide rprogress="1" bookmark="1" rnotes="1"]</code></p>
-		</section>
+				<p><?php esc_html_e( 'Use this in classic content, page-builder text widgets, or a theme template (via do_shortcode):', 'tocguide' ); ?> <code>[tocguide]</code></p>
+				<table class="widefat striped tocguide-shortcodes">
+					<tbody>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Layout &amp; behavior:', 'tocguide' ); ?></th>
+							<td>
+								<code>title</code>
+								<code>showtitle</code>
+								<code>titletag</code>
+								<code>h1&ndash;h6</code>
+								<code>ordered</code>
+								<code>numbering</code>
+								<code>markers</code>
+								<code>collapsible</code>
+								<code>collapsed</code>
+								<code>close="0"</code>
+								<code>focus="1"</code>
+								<code>sticky</code>
+								<code>fixed="1"</code>
+								<code>compact</code>
+								<code>columns</code>
+								<code>underline</code>
+								<code>highlight</code>
+								<code>maxheight</code>
+								<code>min</code>
+								<code>smooth</code>
+								<code>style</code>
+								<code>theme="exclude|include"</code>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Reading Guide:', 'tocguide' ); ?></th>
+							<td>
+								<code>preview="1"</code> <?php esc_html_e( '(hover tooltip)', 'tocguide' ); ?>
+								<code>guide="1"</code> <?php esc_html_e( '(full guide mode)', 'tocguide' ); ?>
+								<code>previews="1"</code>
+								<code>density="1"</code>
+								<code>readtime="1"</code>
+								<code>progress="1"</code>
+								<code>reactions="1"</code>
+								<code>citations="1"</code>
+								<code>citation="apa|mla|chicago|harvard|plain"</code>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Study tools:', 'tocguide' ); ?></th>
+							<td>
+								<code>rprogress="1"</code> <?php esc_html_e( '(reading progress bar)', 'tocguide' ); ?>
+								<code>bookmark="1"</code> <?php esc_html_e( '(resume reading)', 'tocguide' ); ?>
+								<code>rnotes="1"</code> <?php esc_html_e( '(reader note pads per section)', 'tocguide' ); ?>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Export &amp; print:', 'tocguide' ); ?></th>
+							<td>
+								<code>export="1"</code> <?php esc_html_e( '(adds Copy / .md / .doc / Print buttons)', 'tocguide' ); ?>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<p><code>[tocguide title="On this page" style="boxed" preview="1" export="1"]</code></p>
+				<p><code>[tocguide guide="1" previews="1" readtime="1" reactions="1" citations="1" export="1"]</code></p>
+				<p><code>[tocguide rprogress="1" bookmark="1" rnotes="1"]</code></p>
+			</section>
 
 			<section class="tocguide-card tocguide-card--wide">
 				<h2><?php esc_html_e( 'Skip a heading', 'tocguide' ); ?></h2>

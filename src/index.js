@@ -16,13 +16,17 @@ import metadata from './block.json';
 
 const icon = (
 	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-		<Rect x="3" y="3" width="18" height="18" rx="3" fill="#2f6f4e" />
-		<Circle cx="7.5" cy="8" r="1.1" fill="#ffffff" />
-		<Path d="M10 7.3h7v1.4h-7z" fill="#ffffff" />
-		<Circle cx="9" cy="12" r="1" fill="#cdebda" />
-		<Path d="M11.2 11.3h5.3v1.4h-5.3z" fill="#dff3e8" />
-		<Circle cx="9" cy="16" r="1" fill="#cdebda" />
-		<Path d="M11.2 15.3h5.3v1.4h-5.3z" fill="#dff3e8" />
+		<Rect x="2" y="2" width="20" height="20" rx="4.5" fill="#a3e635" />
+		<Path
+			d="M6 7.6h12M10.4 7.6v5a3.8 3.8 0 0 0 3.8 3.8h2"
+			fill="none"
+			stroke="#081527"
+			strokeWidth="3.1"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+		/>
+		<Circle cx="16.8" cy="16.4" r="2.7" fill="#1650b8" />
+		<Circle cx="16.8" cy="16.4" r="1" fill="#ffffff" />
 	</SVG>
 );
 

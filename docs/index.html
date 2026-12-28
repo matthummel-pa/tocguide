@@ -3,593 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOCguide — Table of Contents block for WordPress</title>
-<meta name="description" content="Lightweight, server-rendered Table of Contents block for Gutenberg. TOCguide builds an accessible, SEO-friendly outline from your headings — numbered or bulleted, zero setup. Independent plugin. GPLv2+.">
+<title>TOCguide: table of contents block for WordPress</title>
+<meta name="description" content="A free table of contents block for WordPress. It builds a linked outline from your headings, with optional read times and section previews.">
 <link rel="canonical" href="https://matthummel-pa.github.io/tocguide/">
-<meta property="og:title" content="TOCguide — Table of Contents block for WordPress">
-<meta property="og:description" content="Lightweight, server-rendered Table of Contents for Gutenberg. Accessible linked outline from your headings, optional Reading Guide. Independent plugin — slug tocguide.">
+<meta property="og:title" content="TOCguide: table of contents block for WordPress">
+<meta property="og:description" content="A free table of contents block for WordPress. It builds a linked outline from your headings, with optional read times and section previews.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthummel-pa.github.io/tocguide/">
 <meta property="og:image" content="https://matthummel-pa.github.io/tocguide/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://matthummel-pa.github.io/tocguide/assets/social-preview.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f3eee4; --ink:#1c1915; --muted:#5c564c;
-    --moss:#275c3e; --moss-d:#1c3d2a; --moss-l:#eaf3ed;
-    --copper:#c46b32; --copper-l:#fdf2ea;
-    --line:rgba(28,25,21,.1); --card:#fffaf3; --max:1080px;
-    --sans:Outfit,"Segoe UI",system-ui,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--paper);color:var(--ink);font:600 18px/1.65 var(--sans)}
-  a{color:var(--moss);text-underline-offset:3px}
-  a:hover{color:var(--copper)}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-
-  /* ── Top bar ── */
-  .topbar{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:12px;align-items:center}
-  .topbar a{text-decoration:none;color:var(--muted)}
-  .topbar a:hover{color:var(--moss)}
-  .topbar .sep{opacity:.35}
-
-  /* ── Hero ── */
-  header.hero{padding:56px 0 64px}
-  .kicker{font-family:var(--sans);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--moss);margin:0 0 16px}
-  .hero h1{font-family:var(--sans);font-size:clamp(44px,8vw,88px);line-height:.95;letter-spacing:-.035em;margin:0 0 22px;font-weight:800}
-  .hero h1 em{font-style:normal;color:var(--moss)}
-  .lede{font-size:20px;max-width:40rem;color:var(--muted);margin:0 0 30px;line-height:1.55}
-  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-  .btn{display:inline-block;padding:11px 22px;border-radius:999px;font-size:16px;text-decoration:none;font-weight:700;font-family:var(--sans)}
-  .btn.primary{background:var(--moss);color:#f4efe6}
-  .btn.primary:hover{background:var(--moss-d);color:#fff}
-  .btn.ghost{border:1.5px solid rgba(28,25,21,.3);color:var(--ink);background:transparent}
-  .btn.ghost:hover{border-color:var(--moss);color:var(--moss)}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:13px;color:var(--muted);background:var(--card)}
-  .chip.green{border-color:rgba(39,92,62,.25);color:var(--moss);background:var(--moss-l)}
-
-  /* ── Page nav ── */
-  .page-nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:16px 0;font-size:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:0}
-  .page-nav a{text-decoration:none;color:var(--muted)}
-  .page-nav a:hover{color:var(--moss)}
-
-  /* ── Sections ── */
-  section{padding:56px 0;border-bottom:1px solid var(--line)}
-  .chap{font-weight:700;color:var(--copper);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
-  h2{font-family:var(--sans);font-size:clamp(28px,4vw,38px);margin:0 0 10px;letter-spacing:-.03em;font-weight:800;line-height:1.1}
-  h3{font-family:var(--sans);font-size:20px;margin:24px 0 6px;font-weight:800}
-  p{margin:0 0 14px}
-
-  /* ── Feature grid ── */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px}
-  .card h3{font-size:17px;margin:0 0 6px}
-  .card p{font-size:15px;color:var(--muted);margin:0}
-  .card.accent{background:var(--moss-l);border-color:rgba(39,92,62,.2)}
-  .card.accent h3{color:var(--moss-d)}
-  .icon{font-size:24px;margin-bottom:10px;display:block;line-height:1}
-
-  /* ── Reading Guide feature list ── */
-  .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
-  .guide-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
-  .guide-card .g-icon{font-size:26px;flex-shrink:0;margin-top:2px;line-height:1}
-  .guide-card h3{font-size:16px;margin:0 0 4px}
-  .guide-card p{font-size:14px;color:var(--muted);margin:0}
-
-  /* ── Settings reference ── */
-  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
-  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-family:var(--sans);font-size:13px;font-weight:700;background:#ebe4d6;text-transform:uppercase;letter-spacing:.06em}
-  tr:last-child td{border-bottom:none}
-  code{font-family:var(--mono);background:#ebe4d6;padding:1px 6px;border-radius:4px;font-size:14px}
-
-  /* ── Compatibility ── */
-  .compat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
-  .compat-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center;font-size:14px}
-  .compat-item strong{display:block;font-size:15px;margin-bottom:3px;font-weight:800}
-  .compat-item span{color:var(--muted);font-size:13px}
-  .compat-badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--moss);font-weight:700}
-  .compat-badge::before{content:"✓";font-size:15px}
-  .compat-note{font-size:14px;color:var(--muted);margin-top:16px;font-style:italic}
-
-  /* ── FAQ ── */
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 18px;margin:8px 0}
-  summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px}
-  details p{font-size:16px;padding-bottom:10px;color:var(--muted);margin:0}
-
-  /* ── Footer ── */
-  footer{padding:36px 0 56px;color:var(--muted);font-size:15px}
-
-  /* ── Slug display ── */
-  .slug{font-family:var(--mono);font-size:15px;background:#1c1915;color:#f3eee4;padding:10px 16px;border-radius:10px;display:inline-block;letter-spacing:.04em}
-
-  /* ── CTA banner ── */
-  .cta-banner{background:linear-gradient(135deg,#1c3d2e 0%,#2f6f4e 60%,#3d8a63 100%);border-radius:18px;padding:36px 32px;color:#f4faf6;margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .cta-banner h3{font-size:24px;margin:0 0 6px;color:#fff}
-  .cta-banner p{margin:0;opacity:.85;font-size:16px}
-  .cta-banner .btn.white{background:#fff;color:var(--moss-d)}
-  .cta-banner .btn.white:hover{background:#e8f5ee}
-
-  /* ── Responsive ── */
-  @media(max-width:860px){
-    .grid,.guide-grid{grid-template-columns:1fr 1fr}
-    .compat-grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media(max-width:560px){
-    .grid,.guide-grid,.compat-grid{grid-template-columns:1fr}
-    .hero h1{font-size:44px}
-    .cta-banner{flex-direction:column}
-  }
-</style>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/tocguide-mark.svg">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<div class="wrap">
-  <div class="topbar">
-    <a href="documentation.html">Documentation</a>
-    <span class="sep">·</span>
-    <a href="support.html">Support</a>
-    <span class="sep">·</span>
-    <a href="https://github.com/matthummel-pa/tocguide" target="_blank" rel="noopener">GitHub</a>
-    <span class="sep">·</span>
-    <a href="https://wordpress.org/plugins/tocguide/" target="_blank" rel="noopener">WordPress.org</a>
-  </div>
-</div>
-
-<header class="hero">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
   <div class="wrap">
-    <p class="kicker">WordPress plugin · slug <strong>tocguide</strong> · v1.6.15</p>
-    <h1>Lightweight TOC.<br><em>Zero setup.</em></h1>
-    <p class="lede">Lightweight, server-rendered Table of Contents block for the WordPress block editor (Gutenberg). TOCguide auto-builds an accessible, SEO-friendly linked outline from your post headings — numbered or bulleted, no configuration required. Independent plugin. Not affiliated with any other product.</p>
-    <p class="lede">Optional Reading Guide adds section previews, read-time, hover tooltips, emoji reactions, and one-click citations. All in the first HTML response. No accounts. No tracking. No external APIs.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://github.com/matthummel-pa/tocguide/releases/latest">Download free — tocguide.zip</a>
-      <a class="btn ghost" href="documentation.html">Full documentation</a>
-      <a class="btn ghost" href="support.html">Support</a>
-    </div>
-    <div class="chips">
-      <span class="chip green">v1.6.15</span>
-      <span class="chip">WordPress 6.4 – 7.1</span>
-      <span class="chip">PHP 7.4 – 8.3</span>
-      <span class="chip">GPL-2.0-or-later</span>
-      <span class="chip">No ads · No accounts · No tracking</span>
-    </div>
+    <a class="brand" href="index.html"><img src="assets/tocguide-logo.svg" alt="TOCguide home" width="149" height="34"></a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="documentation.html">Docs</a><a href="support.html">Support</a><a href="https://github.com/matthummel-pa/tocguide">GitHub</a></nav>
   </div>
 </header>
-
-<div class="wrap">
-  <nav class="page-nav" aria-label="On this page">
-    <a href="#whats-new">What's new</a>
-    <a href="#features">Features</a>
-    <a href="#study-assistant">Study assistant</a>
-    <a href="#reading-guide">Reading Guide</a>
-    <a href="#settings">Settings</a>
-    <a href="#compatibility">Compatibility</a>
-    <a href="#quick-start">Quick start</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-
-  <section id="whats-new">
-    <p class="chap">What's new</p>
-    <h2>v1.6.15 — a column for the outline, and a page you can clear.</h2>
-    <p style="color:var(--muted);max-width:38rem">On a wide single post or page, Fixed left keeps the outline in a left column of the main content. Focus clears the rest of the page onto a paper sheet. <strong>Show page</strong> or Escape brings it back. Display name, slug, and repo stay <code>tocguide</code>.</p>
-    <div class="grid">
-      <article class="card">
-        <span class="icon">1.6</span>
-        <h3>Fixed left</h3>
-        <p>At 1100px and up, a single post or page docks the outline in an 18rem column inside the main content. The header stays put. Archives and small screens leave the outline with the content.</p>
-      </article>
-      <article class="card">
-        <span class="icon">Aa</span>
-        <h3>Focus</h3>
-        <p>Focused reading adds <code>tocguide-is-focusing</code> and a paper card in Segoe UI / system UI. The floating control reads <strong>Show page</strong> and <strong>Bring the rest back</strong>, with Esc.</p>
-      </article>
-      <article class="card">
-        <span class="icon">1.5</span>
-        <h3>Identity</h3>
-        <p>PHP, CSS, block <code>tocguide/table-of-contents</code>, shortcode <code>[tocguide]</code>, option <code>tocguide_settings</code>.</p>
-      </article>
-      <article class="card">
-        <span class="icon">!</span>
-        <h3>Breaking</h3>
-        <p>Re-insert the block and re-save Settings if you used an earlier zip. Old keys are not migrated.</p>
-      </article>
-      <article class="card">
-        <span class="icon">1.4</span>
-        <h3>WordPress.org</h3>
-        <p>Guideline 17: a coined name that does not imply affiliation. Five tags. GPLv2 or later. No tracking.</p>
-      </article>
-      <article class="card">
-        <span class="icon">1.3</span>
-        <h3>Design &amp; a11y</h3>
-        <p>Sitewide colours, type, borders, and focus rings that actually print on the <code>&lt;nav&gt;</code>.</p>
-      </article>
-      <article class="card">
-        <span class="icon">1.2</span>
-        <h3>Study tools</h3>
-        <p>Progress bar, resume bookmark, reader notes — all opt-in, all on-device.</p>
-      </article>
-      <article class="card">
-        <span class="icon">1.1</span>
-        <h3>Reading Guide</h3>
-        <p>Previews, density, citations, and page-builder headings. Still the feature most people come for.</p>
-      </article>
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Free WordPress plugin</p>
+    <h1><span class="grad">The table of contents that reads with your reader</span></h1>
+    <p class="lede">Add one block and TOCguide builds a linked outline from your headings. Turn on Reading Guide to show what each section covers and how long it takes to read.</p>
+    <div class="btns">
+      <a class="btn btn-cta" href="https://github.com/matthummel-pa/tocguide/releases/latest/download/tocguide.zip">Download free</a>
+      <a class="btn" href="documentation.html">Read the docs</a>
     </div>
-  </section>
+    <p class="facts">Version 1.6.15 / WordPress 6.4+ / PHP 7.4+</p>
+  </div>
+  <figure class="shot"><img src="assets/screens/reading-guide.webp" alt="A blog post about garden beds with a TOCguide outline. Each section link has a read time and a short preview under it." width="1280" height="800" fetchpriority="high"></figure>
+</div></div>
 
-  <!-- ── Standard features ── -->
-  <section id="features">
-    <p class="chap">What it does</p>
-    <h2>A complete Table of Contents block — and then some.</h2>
-    <p style="color:var(--muted);max-width:38rem">Insert the block. Get a linked outline from your headings. Accessible <code>&lt;nav&gt;</code>, SEO-friendly, numbered or bulleted — built on Gutenberg, no extra services.</p>
-    <div class="grid">
-      <article class="card">
-        <span class="icon">🗂</span>
-        <h3>Live editor preview</h3>
-        <p>The outline updates in real time as you add or reorder Heading blocks. No placeholder-only box.</p>
-      </article>
-      <article class="card">
-        <span class="icon">⚡</span>
-        <h3>Server-rendered</h3>
-        <p>The <code>&lt;nav&gt;</code> is in the HTML response. Search engines and screen readers see it before any JavaScript runs.</p>
-      </article>
-      <article class="card">
-        <span class="icon">🔗</span>
-        <h3>Accurate anchors</h3>
-        <p>Custom HTML anchors on a heading win. Anchors are injected at render time using the same slug map as the list.</p>
-      </article>
-      <article class="card">
-        <span class="icon">🎨</span>
-        <h3>Five style presets</h3>
-        <p>Default, Minimal, Boxed, Underline, Card — all switchable from the Styles panel with a single click.</p>
-      </article>
-      <article class="card">
-        <span class="icon">📌</span>
-        <h3>Sticky &amp; collapsible</h3>
-        <p>Keep the TOC in view while scrolling. Let readers collapse it. Highlight the active section as they scroll. Close hides it for the visit.</p>
-      </article>
-      <article class="card">
-        <span class="icon">◧</span>
-        <h3>Fixed left</h3>
-        <p>On a wide single post or page, the outline sits in an 18rem column of the main content. Archives and small screens leave it with the post.</p>
-      </article>
-      <article class="card">
-        <span class="icon">▣</span>
-        <h3>Focused reading</h3>
-        <p>Focus sets the post on a paper sheet. <strong>Show page</strong>, <strong>Bring the rest back</strong>, or Escape restores the page.</p>
-      </article>
-      <article class="card">
-        <span class="icon">🌐</span>
-        <h3>Auto-insert sitewide</h3>
-        <p>Generate the TOC at the top of content, after the first heading, or Fixed left on a wide single post or page.</p>
-      </article>
-      <article class="card">
-        <span class="icon">📝</span>
-        <h3>Shortcode</h3>
-        <p><code>[tocguide]</code> for Classic Editor content, widgets, and theme templates via <code>do_shortcode()</code>.</p>
-      </article>
-      <article class="card">
-        <span class="icon">♿</span>
-        <h3>Accessible</h3>
-        <p>Proper <code>&lt;nav&gt;</code> landmark, ARIA labels, keyboard navigation, and <code>aria-current</code> on the active link.</p>
-      </article>
-      <article class="card">
-        <span class="icon">📊</span>
-        <h3>JSON-LD schema</h3>
-        <p>Optional ItemList schema markup. Opt-in and off by default — safe alongside Yoast, Rank Math, and Schema Pro.</p>
-      </article>
+<section class="band alt" id="quick-start"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Quick start</p><h2>Set up in three steps</h2></div>
+  <ol class="steps">
+    <li><h3>Install the plugin</h3><p>In WordPress, open <strong>Plugins → Add New</strong> and search for TOCguide. You can also upload the <a href="https://github.com/matthummel-pa/tocguide/releases/latest/download/tocguide.zip">zip file</a>.</p></li>
+    <li><h3>Add the block</h3><p>Edit a post that has headings. Insert the <strong>Table of Contents</strong> block after your intro.</p></li>
+    <li><h3>Or make it automatic</h3><p>Open <strong>Settings → TOCguide → Auto-insert</strong> to add an outline to every post.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">The outline</p>
+      <h2>Your headings do the work</h2>
+      <p>The outline updates in the editor while you write. On the page, it is part of the first HTML response, so the links work before any JavaScript runs.</p>
+      <p><a href="documentation.html#block-sidebar">See every block setting</a></p>
     </div>
-  </section>
+    <figure class="shot"><img src="assets/screens/editor.webp" alt="The WordPress editor with a Table of Contents block selected and its heading level settings open in the sidebar." width="1280" height="800" loading="lazy"></figure>
+  </div>
+  <div style="margin-top:56px">
+  <dl class="features">
+<div><dt>Pick the levels</dt><dd>Include any heading from H1 to H6. H2 and H3 are on by default.</dd></div>
+<div><dt>Bullets or numbers</dt><dd>Use bullets, plain numbers, or nested 1.1.1 numbering.</dd></div>
+<div><dt>Five styles</dt><dd>Default, Minimal, Boxed, Underline, and Card, plus color, spacing, and border controls.</dd></div>
+<div><dt>Keep your anchors</dt><dd>Custom HTML anchors on a heading are used as they are. Missing ones are added for you.</dd></div>
+<div><dt>Sticky, collapsible, or fixed left</dt><dd>On wide screens, Fixed left keeps the outline in its own column beside the post.</dd></div>
+<div><dt>Focus mode</dt><dd>Readers can clear everything but the post. Show page or Escape brings the rest back.</dd></div>
+<div><dt>Shortcode for everything else</dt><dd>Use <code>[tocguide]</code> in classic content and page builders.</dd></div>
+<div><dt>Built for keyboards and screen readers</dt><dd>The outline is a labeled <code>&lt;nav&gt;</code> landmark made of real links, and motion is reduced for visitors who ask for that.</dd></div>
+</dl>
+  </div>
+</div></section>
 
-  <!-- ── Study assistant ── -->
-  <section id="study-assistant">
-    <p class="chap">New in v1.2.0 — study assistant</p>
-    <h2>Private notes, a progress bar, and a resume bookmark.</h2>
-    <p style="color:var(--muted);max-width:42rem">Opt-in tools for long-form reading. State stays in the reader’s browser — no accounts, no server, no tracking.</p>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <span class="g-icon">📝</span>
-        <div>
-          <h3>Reader note pads</h3>
-          <p>A 📝 button on each section lets readers jot personal notes. Stored in <code>localStorage</code> only. Enable with <code>rnotes="1"</code> or the block sidebar toggle.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">📊</span>
-        <div>
-          <h3>Reading progress bar</h3>
-          <p>A thin animated bar shows 0–100% of the document read, based on headings scrolled past. Enable with <code>rprogress="1"</code>.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">↩</span>
-        <div>
-          <h3>Resume bookmark</h3>
-          <p>TOCguide stores the last heading in <code>localStorage</code> as <code>tocguide-bm-{postId}</code>. The ↩ Resume button stays hidden until that heading is in the current post. Enable with <code>bookmark="1"</code>.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">✅</span>
-        <div>
-          <h3>Section Planner</h3>
-          <p>Writers mark each heading Draft, In progress, or Done in the editor, and can still attach a reader-facing teaser note.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">⏱</span>
-        <div>
-          <h3>Total read-time badge</h3>
-          <p>When Reading Guide + read-time are on, the TOC header shows the aggregated read time for the whole post.</p>
-        </div>
-      </div>
+<section class="band alt" id="reading-guide"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Reading Guide</p><h2>Help people decide what to read</h2><p class="lede">Reading Guide is off until you turn it on, for one block or for the whole site. You choose the parts you want.</p></div>
+  <dl class="features">
+<div><dt>Section previews</dt><dd>The first words of each section, under its link or in a tooltip.</dd></div>
+<div><dt>Read time</dt><dd>An estimate for each section and for the full post.</dd></div>
+<div><dt>Length bars</dt><dd>A quick look at which sections are short and which are long.</dd></div>
+<div><dt>Progress</dt><dd>Sections fade in the outline as the reader passes them.</dd></div>
+<div><dt>Your notes</dt><dd>A short teaser you write for any section.</dd></div>
+<div><dt>Citations</dt><dd>Copy a section citation in APA, MLA, Chicago, or Harvard format.</dd></div>
+</dl>
+  <div id="study-assistant" style="margin-top:56px">
+    <div class="cards">
+      <article class="card"><h3>Resume where you left off</h3><p>A Resume button takes returning readers back to the last section they reached.</p></article>
+      <article class="card"><h3>Private notes</h3><p>Readers can write notes on each section. Notes stay in their own browser.</p></article>
+      <article class="card"><h3>Copy, download, print</h3><p>An export bar copies the outline, saves it as .md or .doc, or prints it.</p></article>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <!-- ── Reading Guide ── -->
-  <section id="reading-guide">
-    <p class="chap">From v1.1.0 — what no other TOC plugin does</p>
-    <h2>Reading Guide mode turns your TOC into a reading companion.</h2>
-    <p style="color:var(--muted);max-width:42rem">Enable one toggle in the block sidebar. Every enrichment is extracted from your block content server-side — zero JavaScript fetches, zero external services, zero accounts.</p>
-    <div class="guide-grid">
-      <div class="guide-card">
-        <span class="g-icon">👁</span>
-        <div>
-          <h3>Hover section preview</h3>
-          <p>Hovering over any TOC link pops a floating tooltip with the section's opening text. Reader sees the content without scrolling. Works on keyboard focus too. Smart viewport-aware positioning.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">📖</span>
-        <div>
-          <h3>Section content previews</h3>
-          <p>The opening ~20 words of each section appear beneath its TOC link, extracted server-side from your block content. No JS fetch. Works with nested blocks (Group, Columns, Cover).</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">📏</span>
-        <div>
-          <h3>Content density bars</h3>
-          <p>A thin bar under each TOC link shows that section's word count as a proportion of the longest section. Readers see long vs short at a glance without reading a word.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">⏱</span>
-        <div>
-          <h3>Per-section read-time</h3>
-          <p><em>~N min</em> badge alongside each link, computed at PHP render time (word count ÷ 200 wpm). Readers budget their attention before they click.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">✅</span>
-        <div>
-          <h3>Reading progress</h3>
-          <p>As a reader scrolls past each heading, its TOC item fades out. The outline becomes a live checklist of what has been read and what remains.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">✍️</span>
-        <div>
-          <h3>Author section notes</h3>
-          <p>Type a teaser or hook per heading in the block editor's Section Notes panel. Readers reveal it with a tap. Stored in block attributes — no database round-trip, no extra query.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">💡</span>
-        <div>
-          <h3>Emoji reactions</h3>
-          <p>Readers react per section: 💡 Insightful · ⭐ Saved · 🤔 Unclear · ✅ Got it. Stored in <code>localStorage</code>. Zero server calls. Zero accounts. Zero tracking.</p>
-        </div>
-      </div>
-      <div class="guide-card">
-        <span class="g-icon">§</span>
-        <div>
-          <h3>Per-section academic citations</h3>
-          <p>One-click copy of a formatted citation (APA, MLA, Chicago, Harvard, or plain link) for any section, including the direct <code>#anchor</code>. Built from WordPress post meta — no external API.</p>
-        </div>
-      </div>
-    </div>
+<section class="band" id="settings"><div class="wrap"><div class="split">
+  <div>
+    <p class="eyebrow">Settings</p>
+    <h2>Set the look once</h2>
+    <p>The Design tab controls color, type, and spacing for every outline. The preview changes as you edit, and nothing goes live until you save.</p>
+    <p><a href="documentation.html#settings">See all site settings</a></p>
+  </div>
+  <figure class="shot"><img src="assets/screens/design.webp" alt="The Design tab in TOCguide settings, with style choices on the left and a live outline preview on the right." width="1280" height="800" loading="lazy"></figure>
+</div></div></section>
 
-    <div class="cta-banner">
-      <div>
-        <h3>Every feature is opt-in.</h3>
-        <p>Disable everything and TOCguide is a clean, fast, server-rendered TOC. Enable Reading Guide features one by one in the block sidebar.</p>
-      </div>
-      <a class="btn white" href="documentation.html#reading-guide">See Reading Guide docs →</a>
-    </div>
-  </section>
+<section class="band alt" id="privacy"><div class="wrap">
+  <div class="cards two">
+    <article class="card key"><h2>No accounts, no tracking</h2><p>TOCguide collects no personal data and contacts no outside service. Reader notes, reactions, and reading position stay in the reader’s browser.</p><p><a href="https://github.com/matthummel-pa/tocguide/blob/main/PRIVACY.md">Read the privacy note</a></p></article>
+    <article class="card" id="compatibility"><h2>Works with your setup</h2><p>TOCguide reads headings from the block editor, classic content, Elementor, Bricks, and the final HTML of other page builders.</p><p><a href="documentation.html#compatibility">Check compatibility</a></p></article>
+  </div>
+</div></section>
 
-  <!-- ── Settings ── -->
-  <section id="settings">
-    <p class="chap">Settings reference</p>
-    <h2>Two places to control TOCguide.</h2>
-    <p style="color:var(--muted)">The block sidebar controls individual block instances. <strong>Settings → TOCguide</strong> in wp-admin sets site-wide defaults.</p>
-
-    <h3>Block sidebar (per block)</h3>
-    <table>
-      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Title text, show/hide, HTML tag</td><td>Visible label and document outline tag (P, H2–H4)</td></tr>
-        <tr><td>Heading levels H1–H6</td><td>Which heading levels appear in this TOC</td></tr>
-        <tr><td>Numbered list / nested 1.1.1</td><td>Bullets, sequential numbers, or nested counters</td></tr>
-        <tr><td>Style preset</td><td>Default · Minimal · Boxed · Underline · Card (Styles panel)</td></tr>
-        <tr><td>Hide markers, two columns, compact, underline</td><td>Layout adjustments</td></tr>
-        <tr><td>Max height</td><td>Scroll within the TOC when list overflows</td></tr>
-        <tr><td>Sticky</td><td>Keeps the TOC fixed as the page scrolls</td></tr>
-        <tr><td>Fixed left</td><td>On a wide single post or page, an 18rem column of the main content. Archives and small screens leave it with the content</td></tr>
-        <tr><td>Close button</td><td>Hides the outline for that visit. Show outline brings it back</td></tr>
-        <tr><td>Focused reading</td><td>Paper sheet of the post. Show page or Escape restores the page</td></tr>
-        <tr><td>Collapsible / start collapsed</td><td>Reader-controlled toggle</td></tr>
-        <tr><td>Highlight active heading</td><td>Scroll-spy marks the section currently in view</td></tr>
-        <tr><td>Smooth scroll / offset override</td><td>Per-block override of the site-wide setting</td></tr>
-        <tr><td>Minimum headings</td><td>Hide this block when the post has fewer headings</td></tr>
-        <tr><td><strong>Hover section preview</strong></td><td>Floating tooltip on hover — no full Reading Guide needed</td></tr>
-        <tr><td><strong>Full Reading Guide</strong></td><td>Inline previews, density bars, read time, progress, reactions, citations</td></tr>
-        <tr><td><strong>Section Planner</strong></td><td>Per-heading writing status plus author teaser, revealed by reader tap</td></tr>
-        <tr><td><strong>Reader note pads</strong></td><td>Private per-section notes in localStorage</td></tr>
-        <tr><td><strong>Reading progress bar</strong></td><td>0–100% document progress from headings scrolled past</td></tr>
-        <tr><td><strong>Resume bookmark</strong></td><td>Return-visit jump to the last-read heading</td></tr>
-        <tr><td>Citation format</td><td>APA · MLA · Chicago · Harvard · Plain link</td></tr>
-      </tbody>
-    </table>
-
-    <h3>Settings → TOCguide (site-wide)</h3>
-    <table>
-      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
-      <tbody>
-        <tr><td>Smooth scroll</td><td>Animate jumps to headings sitewide (respects prefers-reduced-motion)</td></tr>
-        <tr><td>Scroll offset (px)</td><td>Space to leave under a sticky admin bar or theme header</td></tr>
-        <tr><td>Highlight active heading</td><td>Site-wide default for the scroll-spy feature</td></tr>
-        <tr><td>Minimum headings</td><td>Hide the TOC when a post has fewer matching headings</td></tr>
-        <tr><td>Auto-generate position</td><td>Off · Top of content · After first heading · Fixed left</td></tr>
-        <tr><td>Design</td><td>Style, colours, type, and spacing. The preview updates as you edit</td></tr>
-        <tr><td>Post types</td><td>Which post types get the auto-generated TOC</td></tr>
-        <tr><td>Auto TOC: title, style, layout, heading levels</td><td>Defaults for the auto-generated block</td></tr>
-        <tr><td>Schema markup (JSON-LD)</td><td>ItemList structured data — off by default, safe with Yoast and Rank Math</td></tr>
-        <tr><td>Delete data on uninstall</td><td>Opt-in cleanup — deactivating never deletes data</td></tr>
-      </tbody>
-    </table>
-    <p><a href="documentation.html#settings">Full settings documentation →</a></p>
-  </section>
-
-  <!-- ── Compatibility ── -->
-  <section id="compatibility">
-    <p class="chap">Works with your stack</p>
-    <h2>Compatibility is a core design principle.</h2>
-    <p style="color:var(--muted);max-width:42rem">TOCguide inherits the active theme's fonts and colors, outputs a standard <code>&lt;nav&gt;</code> landmark, never loads from third-party CDNs, and makes zero remote calls. It co-exists cleanly with every major plugin and theme in the WordPress ecosystem.</p>
-
-    <h3>WordPress &amp; PHP</h3>
-    <div class="compat-grid">
-      <div class="compat-item"><strong>WordPress</strong><span>6.4 through 7.1</span><br><span class="compat-badge">Tested</span></div>
-      <div class="compat-item"><strong>PHP</strong><span>7.4, 8.0, 8.1, 8.2, 8.3</span><br><span class="compat-badge">Tested</span></div>
-      <div class="compat-item"><strong>Block Editor</strong><span>Gutenberg / Core Editor</span><br><span class="compat-badge">Native</span></div>
-      <div class="compat-item"><strong>Classic Editor</strong><span>via <code>[tocguide]</code> shortcode</span><br><span class="compat-badge">Supported</span></div>
-    </div>
-
-    <h3 style="margin-top:28px">SEO plugins</h3>
-    <div class="compat-grid">
-      <div class="compat-item"><strong>Yoast SEO</strong><span>Schema is opt-in and additive — no conflicts</span><br><span class="compat-badge">Confirmed</span></div>
-      <div class="compat-item"><strong>Rank Math</strong><span>TOC schema off by default — enable only if Rank Math is not outputting one</span><br><span class="compat-badge">Confirmed</span></div>
-      <div class="compat-item"><strong>All in One SEO</strong><span>No schema conflicts in default config</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Schema Pro</strong><span>Leave TOCguide's JSON-LD off when Schema Pro is active</span><br><span class="compat-badge">Compatible</span></div>
-    </div>
-
-    <h3 style="margin-top:28px">Themes</h3>
-    <div class="compat-grid">
-      <div class="compat-item"><strong>Twenty Twenty-Four</strong><span>Full Site Editor, block themes</span><br><span class="compat-badge">Tested</span></div>
-      <div class="compat-item"><strong>Twenty Twenty-Five</strong><span>Full Site Editor</span><br><span class="compat-badge">Tested</span></div>
-      <div class="compat-item"><strong>Astra</strong><span>Classic + FSE variants</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Kadence</strong><span>Block-based</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>GeneratePress</strong><span>Classic + block</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>OceanWP</strong><span>Classic</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Blocksy</strong><span>Block-based</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Any theme</strong><span>TOCguide inherits theme fonts &amp; colors — no injected brand styles</span><br><span class="compat-badge">By design</span></div>
-    </div>
-
-    <h3 style="margin-top:28px">Page builders</h3>
-    <p style="color:var(--muted);font-size:15px;margin-bottom:8px">Use <code>[tocguide]</code> in any Shortcode, HTML, or Code element. TOCguide automatically reads headings from each builder's stored data and injects matching anchor IDs into the rendered page — no manual slug mapping needed.</p>
-    <div class="compat-grid">
-      <div class="compat-item"><strong>Elementor</strong><span>Heading widget JSON parsed directly; IDs injected into rendered HTML</span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>Divi</strong><span>HTML scan of rendered output; use <code>[tocguide]</code> in Code module</span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>Bricks Builder</strong><span>Heading &amp; rich-text elements parsed from Bricks meta</span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>Beaver Builder</strong><span>HTML module or Shortcode module with <code>[tocguide]</code></span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>WPBakery</strong><span>Raw HTML element or Shortcode element; heading scan via rendered HTML</span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>Oxygen / Breakdance</strong><span>Code block or Shortcode element; meta-detected for ID injection</span><br><span class="compat-badge">Full support</span></div>
-      <div class="compat-item"><strong>WooCommerce</strong><span>Works in product descriptions with Heading blocks</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Any builder</strong><span>Generic HTML heading scan as final fallback — <code>[tocguide]</code> works everywhere</span><br><span class="compat-badge">By design</span></div>
-    </div>
-
-    <h3 style="margin-top:28px">Multilingual</h3>
-    <div class="compat-grid">
-      <div class="compat-item"><strong>WPML</strong><span>Translatable strings, text domain <code>tocguide</code></span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>Polylang</strong><span>No locale-specific slug issues</span><br><span class="compat-badge">Compatible</span></div>
-      <div class="compat-item"><strong>TranslatePress</strong><span>Front-end translated strings render correctly</span><br><span class="compat-badge">Compatible</span></div>
-    </div>
-
-    <p class="compat-note">Found a conflict? <a href="https://github.com/matthummel-pa/tocguide/issues">Open a GitHub issue</a> — confirmed compatibility is added to this page.</p>
-  </section>
-
-  <!-- ── Quick start ── -->
-  <section id="quick-start">
-    <p class="chap">Get going in 3 steps</p>
-    <h2>Quick start.</h2>
-    <ol style="font-size:18px;line-height:1.8;padding-left:1.4rem">
-      <li>Install and activate from <a href="https://github.com/matthummel-pa/tocguide/releases/latest">tocguide.zip</a> or <strong>Plugins → Add New</strong> (search <em>TOCguide</em>).</li>
-      <li>Edit a post with Heading blocks. Insert the <strong>Table of Contents</strong> block.</li>
-      <li>Optionally open <strong>Settings → TOCguide</strong> for auto-insert (including Fixed left), the Design tab, scroll offset, and defaults.</li>
-    </ol>
-    <p style="color:var(--muted)"><strong>Skip a heading:</strong> Add CSS class <code>no-toc</code> or <code>tocguide-skip</code> to any Heading block (Advanced → Additional CSS class(es)).</p>
-    <p style="color:var(--muted)"><strong>Enable Reading Guide:</strong> Open the block sidebar → Reading Guide panel → toggle <em>Hover section preview</em> or <em>Full Reading Guide</em>.</p>
-    <p style="color:var(--muted)"><strong>Developers:</strong> <code>git clone</code> into <code>wp-content/plugins/tocguide</code>, then <code>npm install &amp;&amp; npm run build</code>. Source in <code>src/</code>, output in <code>build/</code>.</p>
-  </section>
-
-  <!-- ── FAQ ── -->
-  <section id="faq">
-    <p class="chap">Frequently asked</p>
-    <h2>FAQ.</h2>
-
-    <details>
-      <summary>Does it work with the Classic Editor?</summary>
-      <p>Yes — use the <code>[tocguide]</code> shortcode in classic post content, text widgets, or theme templates via <code>do_shortcode('[tocguide]')</code>. Attributes include <code>close</code>, <code>focus</code>, <code>fixed</code>, <code>theme</code> (<code>inherit</code>, <code>exclude</code>, <code>include</code>), and <code>export</code>. The full list is in the <a href="documentation.html#shortcode">shortcode docs</a>.</p>
-    </details>
-    <details>
-      <summary>Will it conflict with my Yoast / Rank Math schema?</summary>
-      <p>No. The JSON-LD ItemList markup is off by default. If you enable it, leave your SEO plugin's TOC schema off, or vice versa. Both cannot be on simultaneously without creating duplicate structured data.</p>
-    </details>
-    <details>
-      <summary>Does it phone home or use external services?</summary>
-      <p>Never. Zero external API calls in any mode. Reading Guide section data is extracted server-side from your block content. Emoji reactions are stored in the reader's browser <code>localStorage</code>. Citations are built from WordPress post meta. No data leaves your server or the reader's device.</p>
-    </details>
-    <details>
-      <summary>Does it work with multilingual plugins (WPML, Polylang)?</summary>
-      <p>Yes. TOCguide is fully translation-ready with a standard <code>tocguide</code> text domain. All user-facing strings are translatable. There are no locale-specific slug issues.</p>
-    </details>
-    <details>
-      <summary>How do hover section previews work?</summary>
-      <p>PHP extracts the opening ~20 words of each section from your parsed block content at render time. The text is embedded in the HTML. JavaScript positions a floating tooltip next to the hovered link — no network request.</p>
-    </details>
-    <details>
-      <summary>How do academic citations work?</summary>
-      <p>The § citation button uses only data WordPress already has: your author display name, post title, site name, published date, and permalink. JavaScript formats it into the chosen style (APA, MLA, Chicago, Harvard, or plain link) and copies it to the clipboard. No external API, no account.</p>
-    </details>
-    <details>
-      <summary>Can I use it in a Full Site Editor template?</summary>
-      <p>Yes. Insert the block in a template using the Template Editor. Auto-insert mode works across any registered public post type.</p>
-    </details>
-    <details>
-      <summary>Where does Fixed left put the outline?</summary>
-      <p>On a wide screen, a single post or page keeps the outline in an 18rem column of the main content. The header and the rest of the page stay put. On a small screen, and on blog or archive pages, the outline stays with the post.</p>
-    </details>
-    <details>
-      <summary>How do I leave focused reading?</summary>
-      <p>Click <strong>Show page</strong> (it also says <strong>Bring the rest back</strong>) or press Escape. That restores the header, sidebar, footer, and outline.</p>
-    </details>
-    <details>
-      <summary>Where do I put the block?</summary>
-      <p>Typically right after the introduction paragraph, before the first heading. Some writers prefer just before the conclusion. Auto-insert mode handles positioning automatically sitewide.</p>
-    </details>
-    <details>
-      <summary>Is TOCguide affiliated with another product?</summary>
-      <p>No. It is an independent plugin by Matt Hummel. Display name TOCguide, slug <code>tocguide</code>. That naming answers WordPress.org guideline 17 (trademarks / implied affiliation).</p>
-    </details>
-    <details>
-      <summary>Is the GitHub repo supposed to be called something else?</summary>
-      <p>GitHub, GitHub Pages, the WordPress.org slug, plugin folder, text domain, PHP prefixes, CSS classes, and the block name are all <code>tocguide</code>. <a href="https://github.com/matthummel-pa/tocguide/blob/main/docs/NAMING.md">Naming notes.</a></p>
-    </details>
-  </section>
-
+<section class="band" id="faq"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Questions</p><h2>Before you install</h2></div>
+  <div class="faq">
+<details><summary>Does it work with the Classic Editor?</summary><p>Yes. Put the <code>[tocguide]</code> shortcode in your post. The <a href="documentation.html#shortcode">shortcode docs</a> list every option.</p></details>
+<details><summary>Will it conflict with Yoast or Rank Math?</summary><p>TOCguide can print ItemList structured data, but that is off by default. Leave it off if your SEO plugin already adds table of contents markup.</p></details>
+<details><summary>Can I leave a heading out?</summary><p>Yes. Add the CSS class <code>no-toc</code> to the heading under <strong>Advanced → Additional CSS class(es)</strong>.</p></details>
+<details><summary>How do I leave Focus mode?</summary><p>Select <strong>Show page</strong> or press Escape. The header, sidebar, footer, and outline come back.</p></details>
+<details><summary>Where does Fixed left put the outline?</summary><p>On a single post or page at least 1100px wide, it sits in a column on the left of the main content. On smaller screens and archive pages it stays in the post.</p></details>
+<details><summary>I used a version before 1.5.0. What changed?</summary><p>The block, shortcode, and settings were renamed. Insert the block again and save your settings once. Old settings are not carried over.</p></details>
 </div>
-
-<footer>
+</div></section>
+</main>
+<footer class="site-footer">
   <div class="wrap">
-    <p>© 2026 <a href="https://matthummel.com">Matt Hummel</a> · Plugin slug <span class="slug">tocguide</span> · GPLv2 or later</p>
-    <p><a href="documentation.html">Documentation</a> · <a href="support.html">Support</a> · <a href="https://github.com/matthummel-pa/tocguide">GitHub</a> · <a href="https://wordpress.org/plugins/tocguide/">WordPress.org</a></p>
+    <div>
+      <a class="wordmark" href="https://matthummel.com"><span class="grad">MATT HUMMEL</span></a>
+      <p>TOCguide is free software, GPLv2 or later. © 2026 Matt Hummel</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="documentation.html">Documentation</a>
+      <a href="support.html">Support</a>
+      <a href="https://wordpress.org/plugins/tocguide/">WordPress.org</a>
+      <a href="https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/matthummel-pa/tocguide/blob/main/PRIVACY.md">Privacy</a>
+    </nav>
   </div>
 </footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
