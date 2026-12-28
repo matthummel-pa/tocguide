@@ -19,6 +19,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 | The docs site said headings from Divi, Beaver Builder, WPBakery, Oxygen, and Breakdance are read from the finished HTML. TOCguide reads only headings saved as HTML in the post content. | The docs now say so and suggest testing one page first. | [#53] |
 | With Fixed left and an accent color from the settings, the current section link was hard to read on the dark panel (3.1:1 with blue). | The accent is lightened there when it is used as text. A background color you choose keeps the exact accent. | [#54] |
 | With Fixed left, the Minimal preset, and any color from the settings, the title and links were near-white on the page background. | They use the page's text color. | [#54] |
+| In posts written in the classic editor, every section showed a reading time of 1 minute, and the previews were empty. | Text between classic headings is now counted. | [#55] |
 
 ### Found, not fixed yet
 
@@ -125,6 +126,7 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 [#51]: https://github.com/matthummel-pa/tocguide/pull/51
 [#53]: https://github.com/matthummel-pa/tocguide/pull/53
 [#54]: https://github.com/matthummel-pa/tocguide/pull/54
+[#55]: https://github.com/matthummel-pa/tocguide/pull/55
 
 ## [1.6.15] - 2026-10-01
 

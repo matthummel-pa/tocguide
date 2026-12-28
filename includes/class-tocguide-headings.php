@@ -471,28 +471,25 @@ class TOCguide_Headings {
 	/**
 	 * Build a flat heading/content sequence from an HTML string.
 	 *
-	 * Parses heading tags and paragraph tags into the same type-keyed array that
+	 * Splits the HTML at its headings into the same type-keyed array that
 	 * flatten_content() produces from block data, so get_sections() can process
-	 * both Gutenberg and builder content with the same downstream logic.
+	 * both Gutenberg and builder content with the same downstream logic. All text
+	 * between headings counts, because the classic editor saves paragraphs
+	 * without <p> tags.
 	 *
 	 * @param string $html Raw HTML.
 	 * @param array  $flat Growing flat sequence, passed by reference.
 	 */
 	private static function flatten_html_to_sequence( $html, &$flat ) {
-		preg_match_all(
-			'/<(h[1-6]|p)(?:\s[^>]*)?>(.+?)<\/\1>/is',
-			$html,
-			$matches,
-			PREG_SET_ORDER
-		);
-		foreach ( $matches as $m ) {
-			$tag  = strtolower( $m[1] );
-			$text = trim( wp_strip_all_tags( $m[2] ) );
+		$parts = preg_split( '/(<h[1-6](?:\s[^>]*)?>.*?<\/h[1-6]>)/is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		foreach ( (array) $parts as $i => $part ) {
+			// The space keeps the last word of one tag apart from the first of the next.
+			$text = trim( wp_strip_all_tags( str_replace( '<', ' <', $part ) ) );
 			if ( '' === $text ) {
 				continue;
 			}
 			$flat[] = array(
-				'type' => ( 'p' === $tag ) ? 'content' : 'heading',
+				'type' => ( $i % 2 ) ? 'heading' : 'content',
 				'text' => $text,
 			);
 		}
@@ -526,17 +523,18 @@ class TOCguide_Headings {
 		self::flatten_content( self::post_blocks( $post ), $flat );
 
 		/*
-		 * Fallback for page-builder content: when parse_blocks() finds no items
-		 * (because the post uses Elementor, Divi, Bricks, WPBakery, etc.),
+		 * Fallback for classic and page-builder content: when parse_blocks()
+		 * finds no heading blocks (the classic editor, Elementor, Divi, etc.),
 		 * extract text directly from builder-specific meta or from post_content
 		 * so hover previews, read-time estimates, and density bars still work.
 		 *
 		 * We do NOT call apply_filters('the_content') here — that would risk
 		 * recursion through our own auto_insert hook.
 		 */
-		if ( empty( $flat ) ) {
+		if ( ! in_array( 'heading', array_column( $flat, 'type' ), true ) ) {
 			$builder_html = self::builder_raw_html( $post_id );
 			if ( '' !== $builder_html ) {
+				$flat = array();
 				self::flatten_html_to_sequence( $builder_html, $flat );
 			}
 		}

@@ -105,4 +105,14 @@ class Test_TOCguide_Output extends TOCguide_TestCase {
 		);
 		$this->assertStringContainsString( '~3&thinsp;min', $this->view( $this->make_post( $content ) ) );
 	}
+
+	/**
+	 * Classic editor posts have no heading blocks and no <p> tags.
+	 */
+	public function test_section_time_in_a_classic_post() {
+		$content = "<h2>Long</h2>\n" . str_repeat( 'word ', 450 ) . "\n\n<h2 class=\"b\">Short</h2>\n<ul><li>One</li><li>Two</li></ul>";
+		$html    = $this->view( $this->make_post( '[tocguide sectiontime="1"]' . "\n\n" . $content ) );
+		preg_match_all( '/<span class="tocguide__time">~(\d+)/', $html, $found );
+		$this->assertSame( array( '3', '1' ), $found[1] );
+	}
 }

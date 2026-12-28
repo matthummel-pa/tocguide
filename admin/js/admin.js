@@ -337,9 +337,11 @@
 		// A border set on the block itself wins, as on the published page.
 		const ownBorder =
 			own &&
-			( nav.style.borderTopWidth ||
-				nav.style.borderTopStyle ||
-				nav.style.borderTopColor ||
+			( Array.from( nav.style ).some( function ( name ) {
+				return /^border-(top|right|bottom|left)-(width|style|color)$/.test(
+					name
+				);
+			} ) ||
 				nav.classList.contains( 'has-border-color' ) );
 		const fill = ownBorder ? '' : value( 'design_border_fill' );
 		nav.classList.toggle( 'has-border-solid', 'solid' === fill );
