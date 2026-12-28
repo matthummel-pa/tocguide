@@ -125,6 +125,10 @@ Yes. Set **Minimum headings** in **Settings → TOCguide**. Posts with fewer hea
 
 Select the Heading block, open **Advanced**, and add `no-toc` under **Additional CSS class(es)**.
 
+= Does it work with the WordPress Table of Contents block? =
+
+Yes. That block currently comes with the Gutenberg plugin. You can use both in one post, and they link to the same headings. If you use auto-insert, TOCguide skips posts that already have the WordPress block.
+
 = Does it work with the classic editor? =
 
 Yes. Add the `[tocguide]` shortcode, or turn on auto-insert.
