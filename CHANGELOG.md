@@ -8,7 +8,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ### Security
 - Password-protected posts no longer show their headings, section previews, or schema in an auto-inserted outline before the password is entered.
 
+### Fixed
+- Outline links reach the right heading when a post uses synced patterns, when the outline title is a heading, when the theme prints its own headings, and when a plugin builds an excerpt first. Headings inside synced patterns are listed too.
+- On blog and archive pages, outline links open the post at that heading instead of doing nothing.
+- Dollar amounts such as "$10" stay in the outline when it is inserted after the first heading.
+- A generated anchor never repeats a custom HTML anchor used elsewhere in the post.
+- Read time counts Chinese, Japanese, Thai, and Cyrillic text.
+- The optional ItemList schema prints once per post, in the footer, even with two outlines on the page.
+- Bricks data is no longer unserialized a second time.
+
 ### Changed
+- Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 
 ### Development

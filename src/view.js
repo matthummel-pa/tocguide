@@ -1254,10 +1254,10 @@ const initHoverPreviews = ( nav ) => {
 // ── Export / print bar ────────────────────────────────────────────────────────
 
 /**
- * Collect the TOC as a flat [{depth, text, slug}] array from the rendered DOM.
+ * Collect the TOC as a flat [{depth, text, url}] array from the rendered DOM.
  *
  * @param {HTMLElement} nav The TOC nav element.
- * @return {Array<{depth: number, text: string, slug: string}>} Flat ordered list.
+ * @return {Array<{depth: number, text: string, url: string}>} Flat ordered list.
  */
 const collectItems = ( nav ) => {
 	const items = [];
@@ -1267,7 +1267,6 @@ const collectItems = ( nav ) => {
 			return;
 		}
 		const text = link.textContent.trim();
-		const slug = ( link.getAttribute( 'href' ) || '' ).replace( /^#/, '' );
 		// Depth = nesting level (tocguide__list = 1, tocguide__sub = 2, …).
 		let depth = 1;
 		let parent = li.parentElement;
@@ -1282,7 +1281,8 @@ const collectItems = ( nav ) => {
 			parent = parent.parentElement;
 		}
 		depth = Math.max( 1, depth );
-		items.push( { depth, text, slug } );
+		// `link.href` is absolute, and right on archive pages too.
+		items.push( { depth, text, url: link.href } );
 	} );
 	return items;
 };
@@ -1290,12 +1290,11 @@ const collectItems = ( nav ) => {
 /**
  * Convert collected TOC items to a Markdown string.
  *
- * @param {string}                                             title Post title.
- * @param {Array<{depth: number, text: string, slug: string}>} items TOC items.
- * @param {string}                                             url   Current page URL.
+ * @param {string}                                            title Post title.
+ * @param {Array<{depth: number, text: string, url: string}>} items TOC items.
  * @return {string} Markdown-formatted outline.
  */
-const toMarkdown = ( title, items, url ) => {
+const toMarkdown = ( title, items ) => {
 	const lines = [ `# ${ title }`, '' ];
 	const minDepth = items.reduce(
 		( m, i ) => Math.min( m, i.depth ),
@@ -1303,7 +1302,7 @@ const toMarkdown = ( title, items, url ) => {
 	);
 	items.forEach( ( item ) => {
 		const indent = '  '.repeat( item.depth - minDepth );
-		lines.push( `${ indent }- [${ item.text }](${ url }#${ item.slug })` );
+		lines.push( `${ indent }- [${ item.text }](${ item.url })` );
 	} );
 	lines.push( '' );
 	return lines.join( '\n' );
@@ -1312,12 +1311,11 @@ const toMarkdown = ( title, items, url ) => {
 /**
  * Build a minimal Word-compatible HTML string for the outline.
  *
- * @param {string}                                             title Post title.
- * @param {Array<{depth: number, text: string, slug: string}>} items TOC items.
- * @param {string}                                             url   Current page URL.
+ * @param {string}                                            title Post title.
+ * @param {Array<{depth: number, text: string, url: string}>} items TOC items.
  * @return {string} HTML document string.
  */
-const toWordHtml = ( title, items, url ) => {
+const toWordHtml = ( title, items ) => {
 	const esc = ( s ) =>
 		s
 			.replace( /&/g, '&amp;' )
@@ -1335,9 +1333,7 @@ const toWordHtml = ( title, items, url ) => {
 		} else if ( item.depth < prevDepth ) {
 			inner += '</ul></li>'.repeat( prevDepth - item.depth );
 		}
-		inner += `<li><a href="${ esc( url ) }#${ esc( item.slug ) }">${ esc(
-			item.text
-		) }</a>`;
+		inner += `<li><a href="${ esc( item.url ) }">${ esc( item.text ) }</a>`;
 		prevDepth = item.depth;
 	} );
 	inner += '</li></ul>'.repeat( prevDepth - minDepth + 1 );
@@ -1405,7 +1401,6 @@ const initExport = ( nav ) => {
 		bar.getAttribute( 'data-tocguide-export-title' ) ||
 		document.title ||
 		'Table of Contents';
-	const pageUrl = window.location.href.split( '#' )[ 0 ];
 	const slug = pageTitle
 		.toLowerCase()
 		.replace( /[^a-z0-9]+/g, '-' )
@@ -1416,8 +1411,8 @@ const initExport = ( nav ) => {
 
 		btn.addEventListener( 'click', () => {
 			const items = collectItems( nav );
-			const md = toMarkdown( pageTitle, items, pageUrl );
-			const docHtml = toWordHtml( pageTitle, items, pageUrl );
+			const md = toMarkdown( pageTitle, items );
+			const docHtml = toWordHtml( pageTitle, items );
 
 			switch ( action ) {
 				case 'copy-md': {
