@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOCguide documentation</title>
-<meta name="description" content="Set up TOCguide: block settings, auto-insert, Reading Guide, shortcode options, page builders, and the PHP filter.">
+<title>How to Add a Table of Contents in WordPress | TOCguide Docs</title>
+<meta name="description" content="Add a table of contents to WordPress posts with a block, a shortcode, or auto-insert. Set up a sticky TOC, read times, page builders, and styles.">
 <link rel="canonical" href="https://matthummel-pa.github.io/tocguide/documentation.html">
-<meta property="og:title" content="TOCguide documentation">
-<meta property="og:description" content="Set up TOCguide: block settings, auto-insert, Reading Guide, shortcode options, page builders, and the PHP filter.">
+<meta property="og:title" content="How to Add a Table of Contents in WordPress | TOCguide Docs">
+<meta property="og:description" content="Add a table of contents to WordPress posts with a block, a shortcode, or auto-insert. Set up a sticky TOC, read times, page builders, and styles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthummel-pa.github.io/tocguide/documentation.html">
 <meta property="og:image" content="https://matthummel-pa.github.io/tocguide/assets/social-preview.png">
@@ -29,7 +29,7 @@
 <div class="wrap docs">
 <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary>
 <ul><li><a href="#install">Install</a></li>
-<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#quick-start">Add a table of contents</a></li>
 <li><a href="#block-sidebar">Block settings</a><ul><li><a href="#styles">Styles</a></li><li><a href="#skip">Skip a heading</a></li></ul></li>
 <li><a href="#reading-layout">Fixed left and Focus</a><ul><li><a href="#close">Close</a></li><li><a href="#focused-reading">Focused reading</a></li></ul></li>
 <li><a href="#reading-guide">Reading Guide</a><ul><li><a href="#hover-preview">Hover preview</a></li><li><a href="#guide-features">Guide features</a></li><li><a href="#section-notes">Section Planner</a></li><li><a href="#citations">Citations</a></li><li><a href="#reactions">Reactions</a></li></ul></li>
@@ -43,22 +43,22 @@
 </ul></details></nav>
 <article class="article">
 <p class="eyebrow">Version 1.7.0</p>
-<h1><span class="grad">Documentation</span></h1>
-<p class="lede">How to add an outline, choose what it shows, and set it up for a whole site. If something is not working, go to <a href="support.html#fixes">common fixes</a>.</p>
+<h1><span class="grad">TOCguide documentation</span></h1>
+<p class="lede">How to add a table of contents to a WordPress post, choose what it shows, and set it up for a whole site. If something is not working, go to <a href="support.html#fixes">common fixes</a>.</p>
 
 <h2 id="install">Install</h2>
-<p><strong>From your dashboard:</strong> open <strong>Plugins → Add New</strong>, search for TOCguide, then install and activate it.</p>
+<p><strong>From your dashboard:</strong> open <strong>Plugins → Add New</strong>, search for <a href="https://wordpress.org/plugins/tocguide/">TOCguide</a>, then install and activate it.</p>
 <p><strong>From a zip:</strong> download <a href="https://github.com/matthummel-pa/tocguide/releases/latest/download/tocguide.zip">tocguide.zip</a>, then go to <strong>Plugins → Add New → Upload Plugin</strong>.</p>
 <p>TOCguide needs WordPress 6.6 or later and PHP 7.4 or later.</p>
 
-<h2 id="quick-start">Quick start</h2>
+<h2 id="quick-start">Add a table of contents to a post</h2>
 <ol>
 <li>Edit a post that has Heading blocks.</li>
 <li>Select <strong>+</strong>, search for <strong>Table of Contents</strong>, and insert it. After the intro is a good spot.</li>
 <li>Change your headings and watch the outline update.</li>
 <li>Preview the post and select a link. It should jump to that heading.</li>
 </ol>
-<p>To add an outline to every post, use <a href="#auto-insert">Auto-insert</a>.</p>
+<p>To add a table of contents to every post, use <a href="#auto-insert">Auto-insert</a>.</p>
 
 <h2 id="block-sidebar">Block settings</h2>
 <p>Select the block to see these settings in the sidebar. Edit the title right in the outline, and switch between bullets and numbers in the toolbar.</p>
@@ -167,7 +167,7 @@
 <li>A block you placed by hand keeps the style you chose in the editor.</li>
 </ul>
 
-<h2 id="shortcode">Shortcode</h2>
+<h2 id="shortcode">Table of contents shortcode</h2>
 <p>Use the shortcode in classic content, a page builder, or a theme template with <code>do_shortcode( '[tocguide]' )</code>.</p>
 <pre tabindex="0"><code>[tocguide]
 [tocguide title="On this page" style="boxed" collapsible="1"]
@@ -238,7 +238,7 @@
 <tbody>
 <tr><th scope="row">Elementor</th><td>From the Heading and Text Editor widgets in the page data</td></tr>
 <tr><th scope="row">Bricks</th><td>From the heading and rich text elements in the page data</td></tr>
-<tr><th scope="row">Beaver Builder, Divi, WPBakery, Oxygen, Breakdance</th><td>From the headings in the finished HTML</td></tr>
+<tr><th scope="row">Beaver Builder, Divi, WPBakery, Oxygen, Breakdance</th><td>From headings saved as normal HTML in the post content. Headings the builder stores elsewhere may not appear, so test one page first.</td></tr>
 </tbody></table></div>
 <h3 id="multilingual">Translation</h3>
 <p>All plugin text uses the <code>tocguide</code> text domain, and a template is in <code>languages/tocguide.pot</code>. The outline itself uses the headings in your post, in whatever language they are written.</p>
