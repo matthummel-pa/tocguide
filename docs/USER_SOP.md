@@ -69,7 +69,7 @@ This prints the same **Table of Contents** Gutenberg block on the front end from
 
 Choose post types (Posts, Pages, …). Set title, heading levels, style, columns, collapse, and the rest of the layout on that same screen.
 
-If a post already has the block or `[tocguide]`, auto-generate is skipped so you never get two outlines.
+If a post already has the block, `[tocguide]`, or the WordPress Table of Contents block, auto-generate is skipped so you never get two outlines.
 
 ---
 

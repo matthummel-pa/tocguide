@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/matthummel-pa/tocguide/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/matthummel-pa/tocguide/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Version 1.6.15" src="https://img.shields.io/badge/version-1.6.15-1650b8">
+  <img alt="Version 1.7.0" src="https://img.shields.io/badge/version-1.7.0-1650b8">
   <img alt="WordPress 6.6 or later" src="https://img.shields.io/badge/WordPress-6.6%2B-1650b8">
   <img alt="PHP 7.4 or later" src="https://img.shields.io/badge/PHP-7.4%2B-1650b8">
   <img alt="License: GPLv2 or later" src="https://img.shields.io/badge/license-GPLv2%2B-15803d">

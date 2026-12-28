@@ -44,6 +44,6 @@ A coined brand is one token (`akismet`, `jetpack`). **TOCguide** is a coined bra
 
 https://wordpress.org/plugins/developers/add/
 
-- **Plugin name / Plugin Name header:** TOCguide
+- **Plugin name / Plugin Name header:** TOCguide – Automatic Table of Contents Block with Sticky TOC (must match the `readme.txt` title; the slug stays `tocguide`)
 - **ZIP folder:** `tocguide/` (run `npm run plugin-zip`)
 - **Contributors:** wordpress.org username in `readme.txt`
