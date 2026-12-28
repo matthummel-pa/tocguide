@@ -42,6 +42,9 @@
 				// Text → swatch (only when value is a valid 6-digit hex).
 				text.addEventListener( 'input', function () {
 					const v = text.value.trim();
+					if ( '' === v ) {
+						swatch.value = swatch.dataset.base || '#ffffff';
+					}
 					if ( /^#[0-9a-fA-F]{6}$/.test( v ) ) {
 						swatch.value = v;
 					}
@@ -68,9 +71,11 @@
 					clear.addEventListener( 'click', function ( e ) {
 						e.preventDefault();
 						text.value = '';
-						swatch.value = '#ffffff';
 						text.dispatchEvent(
 							new Event( 'input', { bubbles: true } )
+						);
+						text.dispatchEvent(
+							new Event( 'change', { bubbles: true } )
 						);
 					} );
 				}
@@ -191,7 +196,20 @@
 	 * Hidden sections stay in the form, so every tab can update it.
 	 */
 	function refreshPreview() {
-		const nav = document.getElementById( 'tocguide-preview-nav' );
+		paintOutline(
+			document.getElementById( 'tocguide-preview-nav' ),
+			false
+		);
+	}
+
+	/**
+	 * Apply the current design settings to an outline.
+	 *
+	 * @param {HTMLElement|null} nav The outline.
+	 * @param {boolean}          own Whether the author placed it by hand. It then
+	 *                               keeps its own preset and layout.
+	 */
+	function paintOutline( nav, own ) {
 		const form = document.querySelector( '.tocguide-admin__form' );
 		if ( ! nav || ! form ) {
 			return;
@@ -292,22 +310,9 @@
 			nav.style.removeProperty( '--tocguide-font-family' );
 		}
 
-		const styles = [ 'default', 'minimal', 'boxed', 'underline', 'card' ];
-		const style =
-			styles.indexOf( value( 'auto_style' ) ) >= 0
-				? value( 'auto_style' )
-				: 'default';
-		styles.forEach( function ( name ) {
-			nav.classList.remove( 'is-style-' + name, 'tocguide--' + name );
-		} );
-		nav.classList.add( 'is-style-' + style, 'tocguide--' + style );
-
-		nav.classList.toggle(
-			'is-theme-isolated',
-			checked( 'exclude_theme_styles' )
-		);
-		nav.classList.toggle( 'is-compact', checked( 'auto_compact' ) );
-		nav.classList.toggle( 'is-no-markers', checked( 'auto_hide_markers' ) );
+		if ( ! own ) {
+			paintLayout( nav, value, checked );
+		}
 
 		const colorKeys = [
 			'design_bg_color',
@@ -336,6 +341,32 @@
 		} else {
 			nav.removeAttribute( 'data-tocguide-focus' );
 		}
+	}
+
+	/**
+	 * Apply the settings that only reach auto-inserted outlines.
+	 *
+	 * @param {HTMLElement} nav     The outline.
+	 * @param {Function}    value   Reads a field.
+	 * @param {Function}    checked Reads a checkbox.
+	 */
+	function paintLayout( nav, value, checked ) {
+		const styles = [ 'default', 'minimal', 'boxed', 'underline', 'card' ];
+		const style =
+			styles.indexOf( value( 'auto_style' ) ) >= 0
+				? value( 'auto_style' )
+				: 'default';
+		styles.forEach( function ( name ) {
+			nav.classList.remove( 'is-style-' + name, 'tocguide--' + name );
+		} );
+		nav.classList.add( 'is-style-' + style, 'tocguide--' + style );
+
+		nav.classList.toggle(
+			'is-theme-isolated',
+			checked( 'exclude_theme_styles' )
+		);
+		nav.classList.toggle( 'is-compact', checked( 'auto_compact' ) );
+		nav.classList.toggle( 'is-no-markers', checked( 'auto_hide_markers' ) );
 	}
 
 	/**
@@ -384,6 +415,7 @@
 				'tocguide-section-',
 				''
 			);
+			document.dispatchEvent( new Event( 'tocguide-section' ) );
 			if ( section && window.history && window.history.replaceState ) {
 				const url = new URL( window.location.href );
 				url.searchParams.set( 'section', section );
@@ -462,6 +494,11 @@
 		}, 400 );
 	}
 
+	// The style editor paints the outline in its preview frame the same way.
+	admin.paintOutline = paintOutline;
+	admin.normalizeLength = normalizeLength;
+	window.tocguideAdmin = admin;
+
 	document.addEventListener( 'DOMContentLoaded', function () {
 		initColorFields();
 		refreshPreview();
@@ -479,7 +516,7 @@
 			} );
 			form.querySelectorAll( '[data-tocguide-length]' ).forEach(
 				function ( input ) {
-					input.addEventListener( 'blur', function () {
+					input.addEventListener( 'change', function () {
 						commitLengthField( input );
 					} );
 				}

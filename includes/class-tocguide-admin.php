@@ -37,6 +37,8 @@ class TOCguide_Admin {
 	 * Hook admin actions.
 	 */
 	public function boot() {
+		require_once TOCGUIDE_DIR . 'includes/class-tocguide-preview.php';
+		add_action( 'wp_ajax_tocguide_preview', array( 'TOCguide_Preview', 'sample' ) );
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_notices', array( $this, 'welcome_notice' ) );
@@ -102,6 +104,35 @@ class TOCguide_Admin {
 					'signed' => __( 'Use a length such as -0.02em. A number without a unit is saved as em.', 'tocguide' ),
 					'number' => __( 'Use a unitless number, such as 1.6.', 'tocguide' ),
 				),
+			)
+		);
+		wp_enqueue_script(
+			'tocguide-style-editor',
+			TOCGUIDE_URL . 'admin/js/style-editor.js',
+			array( 'tocguide-admin' ),
+			TOCGUIDE_VERSION,
+			true
+		);
+		wp_localize_script(
+			'tocguide-style-editor',
+			'tocguideEditorText',
+			array(
+				'nonce'     => wp_create_nonce( TOCguide_Preview::FIELD ),
+				'contrast'  => __( 'Text contrast (4.5 passes WCAG AA):', 'tocguide' ),
+				'title'     => __( 'Title', 'tocguide' ),
+				'links'     => __( 'Links', 'tocguide' ),
+				'current'   => __( 'Current section', 'tocguide' ),
+				'numbers'   => __( 'Numbers', 'tocguide' ),
+				'pass'      => __( 'pass', 'tocguide' ),
+				'low'       => __( 'too low', 'tocguide' ),
+				'builtIn'   => __( 'Built-in', 'tocguide' ),
+				'unsaved'   => __( 'Unsaved changes. Choose Save settings to publish them.', 'tocguide' ),
+				'saved'     => __( 'Everything here is saved.', 'tocguide' ),
+				'comparing' => __( 'Showing the saved look.', 'tocguide' ),
+				'failed'    => __( 'This page could not be previewed. Choose Sample article instead.', 'tocguide' ),
+				'noOutline' => __( 'No outline shows here. The page may have too few headings at the chosen levels.', 'tocguide' ),
+				'own'       => __( 'This page has its own Table of Contents block or shortcode. It keeps that outline’s preset and features, and takes colors, type, and spacing from here.', 'tocguide' ),
+				'noBorder'  => __( 'This preset draws no box border, so border settings do not show on it.', 'tocguide' ),
 			)
 		);
 	}

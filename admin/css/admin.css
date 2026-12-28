@@ -404,6 +404,216 @@
 	width: 90px;
 }
 
+/* ── Style editor ───────────────────────────────────────────────────────── */
+
+/* The editor needs the full width, and has its own preview. */
+.tocguide-admin:has(.tocguide-editor:not([hidden])) {
+	max-width: none;
+}
+
+.tocguide-admin__layout:has(.tocguide-editor:not([hidden])) {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.tocguide-admin__layout:has(.tocguide-editor:not([hidden])) .tocguide-preview {
+	display: none;
+}
+
+.tocguide-editor:not([hidden]) {
+	display: grid;
+	grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+	align-items: start;
+	padding: 0;
+}
+
+.tocguide-editor [hidden],
+.no-js .tocguide-editor__js {
+	display: none;
+}
+
+.tocguide-editor__controls {
+	padding: 8px 20px 18px;
+}
+
+.tocguide-editor__buttons {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.tocguide-editor__js > .tocguide-editor__buttons {
+	display: flex;
+	margin: 12px 0;
+}
+
+.tocguide-editor .button[aria-pressed="true"] {
+	background: #1650b8;
+	border-color: #1650b8;
+	color: #fff;
+}
+
+.tocguide-editor details {
+	border-top: 1px solid #bcc8dc;
+}
+
+.tocguide-editor details[open] {
+	padding-bottom: 14px;
+}
+
+.tocguide-editor summary {
+	padding: 12px 0;
+	color: #0f2a52;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.tocguide-editor summary:focus-visible {
+	outline: 2px solid #1650b8;
+	outline-offset: 2px;
+}
+
+.tocguide-control {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr);
+	gap: 4px 10px;
+	align-items: center;
+	margin: 0 0 10px;
+}
+
+.tocguide-control select {
+	width: 100%;
+	max-width: none;
+}
+
+.tocguide-control .tocguide-color-field input[type="text"] {
+	flex: 1;
+	min-width: 0;
+}
+
+.tocguide-size-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 78px;
+	gap: 8px;
+	align-items: center;
+}
+
+.tocguide-size-field input {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+
+.tocguide-size-field input[type="range"] {
+	min-height: 24px;
+	accent-color: #1650b8;
+}
+
+.tocguide-size-field .tocguide-field-hint {
+	grid-column: 1 / -1;
+}
+
+.tocguide-check {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 28px;
+}
+
+.tocguide-editor__stage {
+	position: sticky;
+	top: 32px;
+	display: flex;
+	flex-direction: column;
+	height: calc(100vh - 100px);
+	min-height: 420px;
+	border-radius: 0 9px 9px 0;
+	background: #0f2a52;
+	color: #fff;
+	overflow: hidden;
+}
+
+.tocguide-editor__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	padding: 12px 16px;
+}
+
+.tocguide-editor__bar select {
+	max-width: 220px;
+}
+
+.tocguide-editor__bar .button {
+	background: transparent;
+	border-color: #bcc8dc;
+	color: #fff;
+}
+
+.tocguide-editor__bar .button:hover {
+	background: #1650b8;
+	color: #fff;
+}
+
+.tocguide-editor__bar .button[aria-pressed="true"] {
+	background: #d9f99d;
+	border-color: #d9f99d;
+	color: #0a1222;
+}
+
+.tocguide-editor__stage :focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.tocguide-editor__hold {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	margin: 0 16px;
+	overflow: hidden;
+}
+
+.tocguide-editor__hold iframe {
+	position: absolute;
+	top: 0;
+	border: 0;
+	border-radius: 8px 8px 0 0;
+	background: #fff;
+	transform-origin: 0 0;
+}
+
+.tocguide-editor__stage .tocguide-editor__note {
+	margin: 0;
+	padding: 8px 16px;
+}
+
+.tocguide-editor__stage .tocguide-editor__note:empty {
+	display: none;
+}
+
+.tocguide-editor__stage .tocguide-editor__contrast {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 18px;
+	min-height: 20px;
+	margin: 0;
+	padding: 10px 16px;
+	background: #fff;
+	border: 1px solid #bcc8dc;
+	border-width: 1px 0 0;
+	color: #1f2b40;
+}
+
+.tocguide-editor__contrast .is-pass {
+	color: #3f7a0b;
+}
+
+.tocguide-editor__contrast .is-low {
+	color: #b32d2e;
+}
+
 /* ── Section badges ─────────────────────────────────────────────────────── */
 
 .tocguide-section-badge {
@@ -453,6 +663,19 @@
 }
 
 @media (max-width: 960px) {
+
+	.tocguide-editor:not([hidden]) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.tocguide-editor__stage {
+		top: 0;
+		z-index: 10;
+		order: -1;
+		height: 56vh;
+		min-height: 320px;
+		border-radius: 9px 9px 0 0;
+	}
 
 	.tocguide-admin__layout {
 		grid-template-columns: 1fr;
