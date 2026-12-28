@@ -9,7 +9,7 @@ Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add an automatic table of contents to posts and pages. Use the TOC block, shortcode, or auto-insert. Sticky, collapsible, with optional read times.
+Automatic table of contents (TOC) for posts and pages. Use the Gutenberg block, shortcode, or auto-insert. Sticky, collapsible, optional read times.
 
 == Description ==
 
@@ -17,32 +17,34 @@ Add an automatic table of contents to posts and pages. Use the TOC block, shortc
 
 Add it the way that suits you:
 
-* **Block:** drop the Table of Contents block into any post
-* **Auto-insert:** add one to every post, page, or custom post type
-* **Shortcode:** use `[tocguide]` in the classic editor or Elementor
+* **Gutenberg block:** place the Table of Contents block anywhere in a post
+* **Auto-insert:** add a table of contents to every post, page, or custom post type
+* **TOC shortcode:** use `[tocguide]` in the classic editor or Elementor
 
 Every feature here is free, with no account and no tracking.
 
 = Why choose TOCguide =
 
-* **It works right away.** Activate it, add the block, and you have a linked outline.
-* **It stays with the reader.** Make it sticky, or keep it in a left column on wide screens.
+* **It works right away.** Activate it, add the block, and you have a linked table of contents.
+* **It stays with the reader.** Make the TOC sticky, or keep it floating beside the post on wide screens.
 * **It shows more than links.** Add a read time and a short preview for each section.
 * **It fits your design.** Pick one of five styles, then set your own colors, type, and spacing.
-* **It keeps the front end simple.** The list is built on your server, and the script doesn't need jQuery.
+* **It keeps the front end simple.** The list is built on your server, the script doesn't need jQuery, and nothing loads on pages without a table of contents.
 
-= Automatic table of contents =
+= Automatic table of contents for WordPress posts and pages =
 
 * Insert it at the top of the content, after the first heading, or fixed on the left
 * Choose which post types get one
 * Set a minimum number of headings so short posts stay clean
-* Posts that already have the block or shortcode won't get a second one
+* Posts that already have a table of contents block or shortcode won't get a second one
 
-= Sticky TOC and smooth scrolling =
+= Sticky and floating TOC with smooth scrolling =
 
-* Highlight the section on screen as the reader scrolls
+* Keep the table of contents in view while the reader scrolls
+* Float it in a left column on wide screens, and leave it in the post on phones
+* Highlight the section on screen
 * Set a scroll offset so a sticky header does not cover the heading
-* Let readers collapse or close the list
+* Let readers collapse or close the table of contents
 * Offer a focus mode that hides everything but the post
 
 = Choose your headings and numbering =
@@ -55,7 +57,7 @@ Every feature here is free, with no account and no tracking.
 = Styles and layout =
 
 * Default, Minimal, Boxed, Underline, and Card styles
-* Color, border, spacing, and type controls in the block editor
+* Color, border, spacing, and type controls in the Gutenberg sidebar
 * Site-wide design settings with a live preview
 * Two columns, compact spacing, and a maximum height with scroll
 
@@ -72,7 +74,12 @@ Reading Guide is off until you want it. Turn on only the parts you need:
 * **Reader tools** such as private notes, reactions, and a resume button
 * **Export** to copy, download, or print the outline
 
-It's a good fit for long guides, documentation, course notes, and research posts.
+= Where a table of contents helps =
+
+* Long blog posts and how-to guides
+* Documentation and knowledge base articles
+* Course notes, lessons, and research posts
+* Policy pages and long FAQs
 
 = Accessibility =
 
@@ -86,7 +93,7 @@ The table of contents is a labeled navigation landmark made of real links and li
 
 `[tocguide sticky="1" guide="1" readtime="1"]`
 
-See the [documentation](https://matthummel-pa.github.io/tocguide/documentation.html) for every option.
+The [TOCguide documentation](https://matthummel-pa.github.io/tocguide/documentation.html) lists every shortcode option and block setting.
 
 = Privacy =
 
@@ -107,21 +114,21 @@ The readable JavaScript and SCSS are in `src/`, and the compiled files are in `b
 
 = How do I add a table of contents to a WordPress post? =
 
-Edit the post, click the **+** button, and search for "Table of Contents" or "TOC". Choose the block with the TOCguide icon. It lists your headings right away.
+Edit the post, click the **+** button, and search for "Table of Contents" or "TOC". Choose the block with the TOCguide icon. Your headings appear as links right away.
 
-= How do I add one to every post automatically? =
+= How do I add a table of contents to every post automatically? =
 
 Go to **Settings → TOCguide → Auto-insert**, choose a position, and tick the post types you want.
 
 = How do I make the table of contents sticky? =
 
-Select the block, open **Behavior** in the sidebar, and turn on **Sticky while scrolling**. For auto-inserted lists, use the same option under **Settings → TOCguide → Auto-insert**. To keep the list beside the post on wide screens, choose **Fixed left**.
+Select the block, open **Behavior** in the sidebar, and turn on **Sticky while scrolling**. For auto-inserted lists, use the same option under **Settings → TOCguide → Auto-insert**. For a floating TOC beside the post on wide screens, choose **Fixed left**.
 
 = Can I hide the table of contents on short posts? =
 
 Yes. Set **Minimum headings** in **Settings → TOCguide**. Posts with fewer headings won't show one.
 
-= How do I exclude a heading? =
+= How do I exclude a heading from the table of contents? =
 
 Select the Heading block, open **Advanced**, and add `no-toc` under **Additional CSS class(es)**.
 
@@ -133,7 +140,7 @@ Yes. That block currently comes with the Gutenberg plugin. You can use both in o
 
 Yes. Add the `[tocguide]` shortcode, or turn on auto-insert.
 
-= Does it work with Elementor? =
+= Does the table of contents work with Elementor? =
 
 Yes. Add a Shortcode widget with `[tocguide]`. TOCguide reads Elementor's Heading and Text Editor widgets. Headings made by other widgets may not appear.
 
@@ -190,13 +197,6 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 = 1.6.15 =
 * Fixed left stays in the post on blog and archive pages. It still sits in a left column of the main content when you open a single post or page on a wide screen.
-
-= 1.6.14 =
-* Resume stays hidden until this visit has a saved place in the post.
-* The left outline keeps its column on themes that center the content. Closing it leaves a readable Show outline control.
-
-= 1.6.13 =
-* Show page in focused reading is a floating control with an expand icon, a short restore hint, and an Esc keycap so it is obvious how to leave Focus.
 
 Older versions are in the [full changelog](https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md).
 
