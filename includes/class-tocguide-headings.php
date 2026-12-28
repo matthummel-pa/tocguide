@@ -14,6 +14,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOCguide_Headings {
 
+	const SCRIPT_HANDLE = 'tocguide-table-of-contents-view-script';
+	const STYLE_HANDLE  = 'tocguide-table-of-contents-style';
+
+	/**
+	 * JSON-LD for each outline on this page, keyed by post ID.
+	 *
+	 * @var array<int, string>
+	 */
+	private static $schema = array();
+
+	/**
+	 * Whether an outline has been printed on this page.
+	 *
+	 * @var bool
+	 */
+	private static $printed = false;
+
 	/**
 	 * Create a URL-safe, unique anchor slug from heading text.
 	 *
@@ -58,11 +75,12 @@ class TOCguide_Headings {
 	/**
 	 * Recursively walk parsed blocks and collect heading data in document order.
 	 *
-	 * @param array $blocks    Parsed blocks from parse_blocks().
-	 * @param array $used      Used slugs (by reference) for dedup.
+	 * Headings without an anchor get an empty slug here. assign_slugs() fills it.
+	 *
+	 * @param array $blocks    Parsed blocks.
 	 * @param array $collected Growing list of headings (by reference).
 	 */
-	public static function collect( $blocks, &$used, &$collected ) {
+	public static function collect( $blocks, &$collected ) {
 		foreach ( $blocks as $block ) {
 			if ( 'core/heading' === $block['blockName'] ) {
 				$html = isset( $block['innerHTML'] ) ? $block['innerHTML'] : '';
@@ -77,16 +95,11 @@ class TOCguide_Headings {
 
 				if ( '' !== $text && ! self::should_skip( $block, $html ) ) {
 					$slug = '';
-					if ( ! empty( $block['attrs']['anchor'] ) ) {
-						$slug = sanitize_title( $block['attrs']['anchor'] );
-					} elseif ( preg_match( '/\sid=["\']([^"\']+)["\']/i', $html, $id_match ) ) {
+					// The id in the markup is what the browser sees, so it wins.
+					if ( preg_match( '/<h[1-6]\b[^>]*?\sid=["\']([^"\']+)["\']/i', $html, $id_match ) ) {
 						$slug = $id_match[1];
-					}
-
-					if ( '' === $slug ) {
-						$slug = self::make_slug( $text, $used );
-					} else {
-						$used[ $slug ] = true;
+					} elseif ( ! empty( $block['attrs']['anchor'] ) ) {
+						$slug = sanitize_title( $block['attrs']['anchor'] );
 					}
 
 					$collected[] = array(
@@ -98,9 +111,137 @@ class TOCguide_Headings {
 			}
 
 			if ( ! empty( $block['innerBlocks'] ) ) {
-				self::collect( $block['innerBlocks'], $used, $collected );
+				self::collect( $block['innerBlocks'], $collected );
 			}
 		}
+	}
+
+	/**
+	 * Generate the missing slugs.
+	 *
+	 * Anchors set by the author are reserved first, so a generated slug never
+	 * takes one that appears later in the post.
+	 *
+	 * @param array $headings Headings, with an empty slug where one is needed.
+	 * @return array
+	 */
+	private static function assign_slugs( $headings ) {
+		$used = array();
+		foreach ( $headings as $heading ) {
+			if ( '' !== $heading['slug'] ) {
+				$used[ $heading['slug'] ] = true;
+			}
+		}
+		foreach ( $headings as &$heading ) {
+			if ( '' === $heading['slug'] ) {
+				$heading['slug'] = self::make_slug( $heading['text'], $used );
+			}
+		}
+		unset( $heading );
+		return $headings;
+	}
+
+	/**
+	 * Parsed blocks for a post, with patterns replaced by the blocks they print.
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return array
+	 */
+	private static function post_blocks( $post ) {
+		return self::expand_patterns( parse_blocks( $post->post_content ) );
+	}
+
+	/**
+	 * How many headings come before a page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return int
+	 */
+	public static function count_before_page( $post_id, $page ) {
+		$post = get_post( $post_id );
+		if ( ! $post || $page < 2 ) {
+			return 0;
+		}
+		$earlier  = array_slice( explode( '<!--nextpage-->', $post->post_content ), 0, $page - 1 );
+		$headings = array();
+		self::collect( self::expand_patterns( parse_blocks( implode( "\n", $earlier ) ) ), $headings );
+		return count( $headings );
+	}
+
+	/**
+	 * The outline headings printed on one page of a post split by page breaks.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $page    Page number, from 1.
+	 * @return array All headings when the post is not split, or not made of heading blocks.
+	 */
+	public static function get_page( $post_id, $page ) {
+		$headings = array_values( self::get_all( $post_id ) );
+		$pages    = substr_count( (string) get_post_field( 'post_content', $post_id, 'raw' ), '<!--nextpage-->' ) + 1;
+		if ( $pages < 2 || self::count_before_page( $post_id, $pages + 1 ) !== count( $headings ) ) {
+			return $headings;
+		}
+		$start = self::count_before_page( $post_id, $page );
+		return array_slice( $headings, $start, self::count_before_page( $post_id, $page + 1 ) - $start );
+	}
+
+	/**
+	 * Put the content of synced and registered patterns in the block tree.
+	 *
+	 * Follows the same rules as core's render_block_core_block(): unpublished,
+	 * password-protected, and self-referencing patterns print nothing.
+	 *
+	 * @param array $blocks    Parsed blocks.
+	 * @param array $overrides Pattern override values, keyed by block name.
+	 * @param array $seen      Pattern IDs already open, to stop recursion.
+	 * @return array
+	 */
+	private static function expand_patterns( $blocks, $overrides = array(), $seen = array() ) {
+		$blocks = resolve_pattern_blocks( $blocks );
+
+		foreach ( $blocks as &$block ) {
+			if ( 'core/block' === $block['blockName'] ) {
+				$block['innerBlocks'] = array();
+
+				$ref     = isset( $block['attrs']['ref'] ) ? (int) $block['attrs']['ref'] : 0;
+				$pattern = $ref ? get_post( $ref ) : null;
+				if ( ! $pattern || 'wp_block' !== $pattern->post_type || isset( $seen[ $ref ] )
+					|| 'publish' !== $pattern->post_status || '' !== $pattern->post_password ) {
+					continue;
+				}
+
+				$values = isset( $block['attrs']['content'] ) && is_array( $block['attrs']['content'] ) ? $block['attrs']['content'] : array();
+
+				$block['innerBlocks'] = self::expand_patterns(
+					parse_blocks( $pattern->post_content ),
+					$values,
+					$seen + array( $ref => true )
+				);
+				continue;
+			}
+
+			// A synced pattern can let each post replace a named heading's text.
+			$name = isset( $block['attrs']['metadata']['name'] ) ? $block['attrs']['metadata']['name'] : '';
+			if ( 'core/heading' === $block['blockName'] && is_string( $name )
+				&& isset( $overrides[ $name ]['content'] ) && is_string( $overrides[ $name ]['content'] ) ) {
+				$text               = $overrides[ $name ]['content'];
+				$block['innerHTML'] = (string) preg_replace_callback(
+					'/(<h[1-6]\b[^>]*>).*(<\/h[1-6]>)/is',
+					static function ( $parts ) use ( $text ) {
+						return $parts[1] . $text . $parts[2];
+					},
+					$block['innerHTML']
+				);
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$block['innerBlocks'] = self::expand_patterns( $block['innerBlocks'], $overrides, $seen );
+			}
+		}
+		unset( $block );
+
+		return $blocks;
 	}
 
 	/**
@@ -123,12 +264,12 @@ class TOCguide_Headings {
 		}
 
 		$post      = get_post( $post_id );
-		$used      = array();
 		$collected = array();
 
 		if ( $post ) {
 			// Primary: Gutenberg block parsing.
-			self::collect( parse_blocks( $post->post_content ), $used, $collected );
+			self::collect( self::post_blocks( $post ), $collected );
+			$collected = self::assign_slugs( $collected );
 
 			// Fallback for page-builder content (no core/heading blocks present).
 			if ( empty( $collected ) ) {
@@ -297,9 +438,8 @@ class TOCguide_Headings {
 		// Bricks Builder.
 		$bricks = get_post_meta( (int) $post_id, '_bricks_page_content_2', true );
 		if ( ! empty( $bricks ) ) {
-			$elements = is_string( $bricks ) ? maybe_unserialize( $bricks ) : $bricks;
-			if ( is_array( $elements ) ) {
-				foreach ( $elements as $el ) {
+			if ( is_array( $bricks ) ) {
+				foreach ( $bricks as $el ) {
 					$name     = isset( $el['name'] ) ? $el['name'] : '';
 					$settings = isset( $el['settings'] ) && is_array( $el['settings'] ) ? $el['settings'] : array();
 					if ( 'heading' === $name && ! empty( $settings['text'] ) ) {
@@ -383,7 +523,7 @@ class TOCguide_Headings {
 
 		// Flatten block tree into a linear heading / content sequence.
 		$flat = array();
-		self::flatten_content( parse_blocks( $post->post_content ), $flat );
+		self::flatten_content( self::post_blocks( $post ), $flat );
 
 		/*
 		 * Fallback for page-builder content: when parse_blocks() finds no items
@@ -417,7 +557,7 @@ class TOCguide_Headings {
 		$headings = self::get_all( $post_id );
 		foreach ( $headings as $i => &$heading ) {
 			$text                    = isset( $section_texts[ $i ] ) ? trim( $section_texts[ $i ] ) : '';
-			$words                   = '' !== $text ? str_word_count( $text ) : 0;
+			$words                   = self::count_words( $text );
 			$heading['word_count']   = $words;
 			$heading['read_minutes'] = max( 1, (int) ceil( max( 1, $words ) / 200 ) );
 			$heading['preview']      = '' !== $text ? wp_trim_words( $text, 20, '' ) : '';
@@ -426,6 +566,25 @@ class TOCguide_Headings {
 
 		$cache[ $post_id ] = $headings;
 		return $headings;
+	}
+
+	/**
+	 * Count words in any script.
+	 *
+	 * Chinese, Japanese, and Thai do not put spaces between words, so their
+	 * characters are converted at 2.5 to a word. That makes the 200 words a
+	 * minute used for read time equal to 500 characters a minute.
+	 *
+	 * @param string $text Plain text.
+	 * @return int
+	 */
+	private static function count_words( $text ) {
+		$text     = html_entity_decode( $text, ENT_QUOTES, 'UTF-8' );
+		$unspaced = '/(?=\p{L})[\p{Han}\p{Hiragana}\p{Katakana}\p{Thai}]/u';
+		$chars    = (int) preg_match_all( $unspaced, $text );
+		$rest     = (string) preg_replace( $unspaced, ' ', $text );
+		$words    = (int) preg_match_all( '/[\p{L}\p{N}][\p{L}\p{N}\p{M}\'’-]*/u', $rest );
+		return $words + (int) ceil( $chars / 2.5 );
 	}
 
 	/**
@@ -583,6 +742,7 @@ class TOCguide_Headings {
 		$numbering         = isset( $guide['numbering'] ) ? sanitize_key( $guide['numbering'] ) : 'default';
 		$hide_markers      = ! empty( $guide['hide_markers'] );
 		$marker_counts     = array();
+		$base_url          = isset( $guide['base_url'] ) ? (string) $guide['base_url'] : '';
 
 		// Denominator for density bar proportions.
 		$max_words = 1;
@@ -601,6 +761,7 @@ class TOCguide_Headings {
 		foreach ( $headings as $heading ) {
 			$level  = (int) $heading['level'];
 			$slug   = $heading['slug'];
+			$href   = '' === $base_url ? esc_attr( '#' . $slug ) : esc_url( $base_url . '#' . $slug );
 			$text   = $heading['text'];
 			if ( $isolate ) {
 				$text = self::strip_stray_zero( $text );
@@ -624,7 +785,8 @@ class TOCguide_Headings {
 			}
 
 			// ── Item opening tag ──────────────────────────────────────────────
-			$tip_id = $preview_on_hover ? 'tocguide-tip-' . sanitize_html_class( $slug ) : '';
+			// Unique ids, because a page can hold more than one outline.
+			$tip_id = $preview_on_hover && ! empty( $heading['preview'] ) ? wp_unique_id( 'tocguide-tip-' ) : '';
 			if ( $any_guide ) {
 				$item_extra = '';
 				if ( $preview_on_hover ) {
@@ -646,8 +808,8 @@ class TOCguide_Headings {
 			}
 
 			$has_author_note = isset( $notes[ $slug ] ) && '' !== (string) $notes[ $slug ];
-			$note_id         = $has_author_note ? 'tocguide-note-' . sanitize_html_class( $slug ) : '';
-			$rnote_id        = $show_reader_notes ? 'tocguide-rnote-' . sanitize_html_class( $slug ) : '';
+			$note_id         = $has_author_note ? wp_unique_id( 'tocguide-note-' ) : '';
+			$rnote_id        = $show_reader_notes ? wp_unique_id( 'tocguide-rnote-' ) : '';
 			$has_tools       = $show_reader_notes || $has_author_note || $show_citations;
 
 			// ── Link row: marker, heading, then icons on the right ───────────
@@ -655,19 +817,19 @@ class TOCguide_Headings {
 			if ( 'bullet' === $marker ) {
 				$html .= '<span class="tocguide__marker tocguide__marker--bullet" aria-hidden="true"></span>';
 			} elseif ( '' !== $marker ) {
-				$html .= '<span class="tocguide__marker" aria-hidden="true">' . esc_html( $marker ) . '</span>';
+				$html .= '<span class="tocguide__marker">' . esc_html( $marker ) . '</span>';
 			}
 
 			if ( $tip_id ) {
-				$html .= '<a class="tocguide__link" href="#' . esc_attr( $slug ) . '"'
+				$html .= '<a class="tocguide__link" href="' . $href . '"'
 					. ' aria-describedby="' . esc_attr( $tip_id ) . '">'
 					. esc_html( $text ) . '</a>';
 			} else {
-				$html .= '<a class="tocguide__link" href="#' . esc_attr( $slug ) . '">' . esc_html( $text ) . '</a>';
+				$html .= '<a class="tocguide__link" href="' . $href . '">' . esc_html( $text ) . '</a>';
 			}
 			if ( $show_time && isset( $heading['read_minutes'] ) ) {
 				$mins  = (int) $heading['read_minutes'];
-				$html .= '<span class="tocguide__time" aria-hidden="true">~'
+				$html .= '<span class="tocguide__time">~'
 					. $mins . '&thinsp;'
 					/* translators: abbreviation for "minute" in read-time estimates, e.g. "~3 min" */
 					. esc_html( __( 'min', 'tocguide' ) )
@@ -688,26 +850,24 @@ class TOCguide_Headings {
 					$html .= '<button type="button" class="tocguide__icon-btn tocguide__note-toggle"'
 						. ' aria-expanded="false"'
 						. ' aria-controls="' . esc_attr( $note_id ) . '"'
-						. ' aria-label="' . esc_attr__( "Author's note", 'tocguide' ) . '">'
+						. ' aria-label="' . esc_attr( sprintf( /* translators: %s = heading text */ __( "Author's note for: %s", 'tocguide' ), $text ) ) . '">'
 						. self::icon_svg( 'pencil' )
 						. '</button>';
 				}
 				if ( $show_citations ) {
 					$html .= '<button type="button" class="tocguide__icon-btn tocguide__cite-btn"'
-						. ' aria-label="' . esc_attr__( 'Copy citation for this section', 'tocguide' ) . '">'
+						. ' aria-label="' . esc_attr( sprintf( /* translators: %s = heading text */ __( 'Copy citation for: %s', 'tocguide' ), $text ) ) . '">'
 						. self::icon_svg( 'cite' )
-						. '<span class="tocguide__visually-hidden">' . esc_html__( 'Cite', 'tocguide' ) . '</span>'
 						. '</button>';
 				}
 				$html .= '</span>';
 			}
 			$html .= '</div>';
 
-			// ── Hover tooltip label (screen-reader target for aria-describedby) ─
-			if ( $preview_on_hover && ! empty( $heading['preview'] ) ) {
-				$html .= '<span class="tocguide__tip-label tocguide__visually-hidden"'
-					. ' id="' . esc_attr( $tip_id ) . '"'
-					. ' role="tooltip">'
+			// ── Hover tooltip text. Hidden, so it is read only as the link's description ─
+			if ( $tip_id ) {
+				$html .= '<span class="tocguide__tip-label"'
+					. ' id="' . esc_attr( $tip_id ) . '" hidden>'
 					. esc_html( $heading['preview'] )
 					. '</span>';
 			}
@@ -749,7 +909,7 @@ class TOCguide_Headings {
 				);
 				$html        .= '<div class="tocguide__actions">';
 				$html        .= '<div class="tocguide__reactions" role="group" aria-label="'
-					. esc_attr__( 'React to this section', 'tocguide' ) . '">';
+					. esc_attr( sprintf( /* translators: %s = heading text */ __( 'React to: %s', 'tocguide' ), $text ) ) . '">';
 				foreach ( $reaction_map as $emoji => $label ) {
 					$html .= '<button type="button" class="tocguide__reaction"'
 						. ' aria-pressed="false"'
@@ -776,6 +936,45 @@ class TOCguide_Headings {
 	}
 
 	/**
+	 * Load the outline's stylesheet and script on this page.
+	 */
+	public static function enqueue_assets() {
+		if ( wp_script_is( self::SCRIPT_HANDLE, 'registered' ) ) {
+			wp_enqueue_script( self::SCRIPT_HANDLE );
+		}
+		if ( wp_style_is( self::STYLE_HANDLE, 'registered' ) ) {
+			wp_enqueue_style( self::STYLE_HANDLE );
+		}
+	}
+
+	/**
+	 * Whether an outline has been printed on this page so far.
+	 *
+	 * @return bool
+	 */
+	public static function has_printed() {
+		return self::$printed;
+	}
+
+	/**
+	 * Headings an outline with these attributes would list.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @param int   $post_id    Post ID.
+	 * @return array Normalized headings. Empty when there are too few to show an outline.
+	 */
+	public static function outline_items( $attributes, $post_id ) {
+		$items = self::filter_and_normalize( self::get_all( $post_id ), self::levels_from_attributes( $attributes ) );
+
+		$min = (int) TOCguide_Settings::get_value( 'min_headings', 2 );
+		if ( isset( $attributes['minHeadings'] ) && (int) $attributes['minHeadings'] >= 1 ) {
+			$min = (int) $attributes['minHeadings'];
+		}
+
+		return count( $items ) < $min ? array() : $items;
+	}
+
+	/**
 	 * Build the full <nav> markup for a TOC.
 	 *
 	 * @param array $attributes Block attributes.
@@ -784,9 +983,19 @@ class TOCguide_Headings {
 	 * @return string
 	 */
 	public static function render_nav( $attributes, $post_id, $wrap = true ) {
-		$levels = self::levels_from_attributes( $attributes );
-		$all    = self::get_all( $post_id );
-		$items  = self::filter_and_normalize( $all, $levels );
+		// Headings and previews are post content, so the password applies to them too.
+		if ( post_password_required( $post_id ) ) {
+			return '';
+		}
+
+		$items = self::outline_items( $attributes, $post_id );
+		if ( empty( $items ) ) {
+			return '';
+		}
+
+		// Covers outlines in widgets and templates, which are not in the post content.
+		self::enqueue_assets();
+		self::$printed = true;
 
 		// ── Section data (shared by guide mode and hover previews) ───────────
 		$sections      = array();
@@ -816,7 +1025,7 @@ class TOCguide_Headings {
 			$notes = array();
 			if ( ! empty( $attributes['sectionNotes'] ) && is_array( $attributes['sectionNotes'] ) ) {
 				foreach ( $attributes['sectionNotes'] as $k => $v ) {
-					$notes[ sanitize_key( $k ) ] = sanitize_text_field( (string) $v );
+					$notes[ (string) $k ] = sanitize_text_field( (string) $v );
 				}
 			}
 
@@ -849,14 +1058,6 @@ class TOCguide_Headings {
 		// Reader notes work independently of guide mode.
 		if ( ! empty( $attributes['showReaderNotes'] ) ) {
 			$guide['show_reader_notes'] = true;
-		}
-
-		$min = (int) TOCguide_Settings::get_value( 'min_headings', 2 );
-		if ( isset( $attributes['minHeadings'] ) && (int) $attributes['minHeadings'] >= 1 ) {
-			$min = (int) $attributes['minHeadings'];
-		}
-		if ( count( $items ) < $min ) {
-			return '';
 		}
 
 		$settings   = TOCguide_Settings::get();
@@ -1040,6 +1241,11 @@ class TOCguide_Headings {
 			$guide_attrs['data-tocguide-reader-notes'] = '1';
 		}
 
+		$messages = self::script_messages( $attributes, $focus_mode );
+		if ( ! empty( $messages ) ) {
+			$guide_attrs['data-tocguide-text'] = (string) wp_json_encode( $messages );
+		}
+
 		if ( $wrap ) {
 			$wrapper_args = array_merge(
 				array(
@@ -1082,7 +1288,7 @@ class TOCguide_Headings {
 			}
 			$html .= '<div class="tocguide__header-actions">';
 			if ( $focus_mode ) {
-				$html .= '<button type="button" class="tocguide__focus" aria-pressed="false" aria-label="' . esc_attr__( 'Focused reading', 'tocguide' ) . '" data-tocguide-restore="' . esc_attr__( 'Show page', 'tocguide' ) . '">';
+				$html .= '<button type="button" class="tocguide__focus" aria-pressed="false" aria-label="' . esc_attr__( 'Focus: show only the post', 'tocguide' ) . '" data-tocguide-restore="' . esc_attr__( 'Show page', 'tocguide' ) . '">';
 				$html .= self::icon_svg( 'focus' );
 				$html .= '<span>' . esc_html__( 'Focus', 'tocguide' ) . '</span>';
 				$html .= '</button>';
@@ -1122,7 +1328,7 @@ class TOCguide_Headings {
 				}
 				$total_mins = max( 1, (int) ceil( $total_words / 200 ) );
 				/* translators: %d = estimated total reading time in minutes */
-				$html .= '<span class="tocguide__total-time" aria-hidden="true">'
+				$html .= '<span class="tocguide__total-time">'
 					/* translators: %d = estimated total reading time in minutes */
 					. sprintf( esc_html__( '~%d min total', 'tocguide' ), $total_mins )
 					. '</span>';
@@ -1146,6 +1352,9 @@ class TOCguide_Headings {
 				. '</div>';
 		}
 
+		// Heading ids exist only on the post's own page. Elsewhere, link to that page.
+		$guide['base_url'] = self::is_current_post( $post_id ) ? '' : (string) get_permalink( $post_id );
+
 		$guide['ordered']      = ! empty( $attributes['ordered'] );
 		$guide['isolate']      = $isolate;
 		$guide['numbering']    = isset( $attributes['numbering'] ) ? sanitize_key( $attributes['numbering'] ) : 'default';
@@ -1166,17 +1375,16 @@ class TOCguide_Headings {
 				. ' aria-label="' . esc_attr__( 'Copy outline as Markdown', 'tocguide' ) . '">'
 				. self::icon_svg( 'copy' )
 				. '<span>' . esc_html__( 'Copy', 'tocguide' ) . '</span>'
-				. '<span class="tocguide__export-confirm tocguide__visually-hidden" role="status" aria-live="polite"></span>'
 				. '</button>';
 
 			$html .= '<button type="button" class="tocguide__export-btn" data-tocguide-action="download-md"'
-				. ' aria-label="' . esc_attr__( 'Download outline as Markdown file', 'tocguide' ) . '">'
+				. ' aria-label="' . esc_attr__( 'Download outline as .md file', 'tocguide' ) . '">'
 				. self::icon_svg( 'download' )
 				. '<span>' . esc_html__( '.md', 'tocguide' ) . '</span>'
 				. '</button>';
 
 			$html .= '<button type="button" class="tocguide__export-btn" data-tocguide-action="download-doc"'
-				. ' aria-label="' . esc_attr__( 'Download outline as Word document', 'tocguide' ) . '">'
+				. ' aria-label="' . esc_attr__( 'Download outline as .doc file', 'tocguide' ) . '">'
 				. self::icon_svg( 'download' )
 				. '<span>' . esc_html__( '.doc', 'tocguide' ) . '</span>'
 				. '</button>';
@@ -1193,10 +1401,40 @@ class TOCguide_Headings {
 		$html .= '</nav>';
 
 		if ( ! empty( $settings['schema_markup'] ) ) {
-			$html .= self::schema_json( $items, $post_id );
+			self::$schema[ $post_id ] = self::schema_json( $items, $post_id );
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Translated text that view.js shows or announces, for the features in use.
+	 *
+	 * @param array $attributes Block attributes.
+	 * @param bool  $focus_mode Whether the Focus button is shown.
+	 * @return array<string, string>
+	 */
+	private static function script_messages( $attributes, $focus_mode ) {
+		$messages = array();
+		$cites    = ! empty( $attributes['guideMode'] ) && ! empty( $attributes['showCitations'] );
+		$exports  = ! empty( $attributes['showExport'] );
+		if ( $focus_mode ) {
+			$messages['focusDetail'] = __( 'Bring the rest back', 'tocguide' );
+		}
+		if ( ! empty( $attributes['showReaderNotes'] ) ) {
+			$messages['noteSaved'] = __( 'has a note', 'tocguide' );
+		}
+		if ( $cites ) {
+			$messages['cited'] = __( 'Citation copied.', 'tocguide' );
+		}
+		if ( $exports ) {
+			$messages['copied']     = __( 'Outline copied as Markdown.', 'tocguide' );
+			$messages['downloaded'] = __( 'Outline downloaded.', 'tocguide' );
+		}
+		if ( $cites || $exports ) {
+			$messages['copyFailed'] = __( 'Copying failed. Your browser blocked it.', 'tocguide' );
+		}
+		return $messages;
 	}
 
 	/**
@@ -1206,7 +1444,7 @@ class TOCguide_Headings {
 	 * @param int   $post_id Post ID.
 	 * @return string
 	 */
-	public static function schema_json( $items, $post_id ) {
+	private static function schema_json( $items, $post_id ) {
 		$permalink = get_permalink( $post_id );
 		$list      = array();
 		$position  = 1;
@@ -1231,66 +1469,23 @@ class TOCguide_Headings {
 	}
 
 	/**
-	 * Inject matching anchor IDs into core/heading blocks on the front end.
-	 *
-	 * @param string $block_content Rendered block HTML.
-	 * @param array  $block         Parsed block.
-	 * @return string
+	 * Print the collected JSON-LD, once per post however many outlines it has.
 	 */
-	public static function add_heading_ids( $block_content, $block ) {
-		if ( is_admin() || ! is_singular() || empty( $block['blockName'] ) || 'core/heading' !== $block['blockName'] ) {
-			return $block_content;
+	public static function print_schema() {
+		foreach ( self::$schema as $json_ld ) {
+			echo $json_ld, "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_TAG in schema_json().
 		}
+		self::$schema = array();
+	}
 
-		if ( ! self::should_inject_ids() ) {
-			return $block_content;
-		}
-
-		$post_id = get_the_ID();
-		if ( ! $post_id ) {
-			return $block_content;
-		}
-
-		$text = trim( wp_strip_all_tags( $block_content ) );
-		if ( '' === $text ) {
-			return $block_content;
-		}
-
-		if ( self::should_skip( $block, $block_content ) ) {
-			return $block_content;
-		}
-
-		$headings = self::get_all( $post_id );
-
-		static $pointers = array();
-		$pointer         = isset( $pointers[ $post_id ] ) ? $pointers[ $post_id ] : 0;
-
-		if ( ! isset( $headings[ $pointer ] ) ) {
-			return $block_content;
-		}
-		$pointers[ $post_id ] = $pointer + 1;
-
-		$slug = $headings[ $pointer ]['slug'];
-
-		if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
-			$processor = new WP_HTML_Tag_Processor( $block_content );
-			while ( $processor->next_tag() ) {
-				$tag = $processor->get_tag();
-				if ( $tag && preg_match( '/^H[1-6]$/', $tag ) ) {
-					if ( null === $processor->get_attribute( 'id' ) ) {
-						$processor->set_attribute( 'id', $slug );
-					}
-					return $processor->get_updated_html();
-				}
-			}
-			return $block_content;
-		}
-
-		if ( preg_match( '/<h[1-6][^>]*\sid=/i', $block_content ) ) {
-			return $block_content;
-		}
-
-		return preg_replace( '/(<h[1-6])(\s|>)/i', '$1 id="' . esc_attr( $slug ) . '"$2', $block_content, 1 );
+	/**
+	 * Whether the visitor is on this post's own page.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function is_current_post( $post_id ) {
+		return is_singular() && (int) get_queried_object_id() === (int) $post_id;
 	}
 
 	// -------------------------------------------------------------------------
@@ -1308,7 +1503,6 @@ class TOCguide_Headings {
 	 * @return array Heading entries identical in shape to collect() output.
 	 */
 	public static function get_all_from_html( $html ) {
-		$used      = array();
 		$collected = array();
 
 		preg_match_all(
@@ -1335,11 +1529,8 @@ class TOCguide_Headings {
 
 			// Preserve any existing id.
 			$slug = '';
-			if ( preg_match( '/\bid=["\']([^"\']+)["\']/i', $attrs, $id_m ) ) {
-				$slug          = $id_m[1];
-				$used[ $slug ] = true;
-			} else {
-				$slug = self::make_slug( $text, $used );
+			if ( preg_match( '/\sid=["\']([^"\']+)["\']/i', $attrs, $id_m ) ) {
+				$slug = $id_m[1];
 			}
 
 			$collected[] = array(
@@ -1349,7 +1540,7 @@ class TOCguide_Headings {
 			);
 		}
 
-		return $collected;
+		return self::assign_slugs( $collected );
 	}
 
 	/**
@@ -1424,17 +1615,12 @@ class TOCguide_Headings {
 	 */
 	public static function get_all_from_bricks( $post_id ) {
 		$data = get_post_meta( (int) $post_id, '_bricks_page_content_2', true );
-		if ( empty( $data ) ) {
-			return array();
-		}
-
-		$elements = is_string( $data ) ? maybe_unserialize( $data ) : $data;
-		if ( ! is_array( $elements ) ) {
+		if ( ! is_array( $data ) ) {
 			return array();
 		}
 
 		$parts = array();
-		foreach ( $elements as $el ) {
+		foreach ( $data as $el ) {
 			$name     = isset( $el['name'] ) ? $el['name'] : '';
 			$settings = isset( $el['settings'] ) && is_array( $el['settings'] ) ? $el['settings'] : array();
 
@@ -1454,50 +1640,148 @@ class TOCguide_Headings {
 	}
 
 	/**
-	 * Inject IDs into heading tags in an HTML string.
+	 * Add the outline's ids to the matching headings in rendered content.
 	 *
-	 * Used for page-builder content where render_block is not fired.
-	 * Skips headings that already have an id attribute or carry a skip class.
+	 * The page can hold headings the outline does not list (its own title,
+	 * related posts, a pattern), so headings are matched by level and text,
+	 * never by position alone. Existing ids are left as they are.
 	 *
 	 * @param string $html     Rendered HTML content.
 	 * @param array  $headings Slug-stamped heading map from get_all().
 	 * @return string Modified HTML.
 	 */
 	public static function inject_ids_in_html( $html, $headings ) {
-		if ( empty( $headings ) || '' === $html ) {
+		$pattern = '/<h([1-6])(\s[^>]*)?>(.*?)<\/h\1>/is';
+		if ( empty( $headings ) || ! preg_match_all( $pattern, $html, $tags, PREG_SET_ORDER ) ) {
 			return $html;
 		}
 
-		$index = 0;
-		$total = count( $headings );
+		$rendered = array();
+		foreach ( $tags as $index => $tag ) {
+			if ( preg_match( '/class=["\'][^"\']*(?:no-toc|tocguide-skip|tocguide__title)[^"\']*["\']/i', $tag[2] ) ) {
+				continue;
+			}
+			$rendered[] = array(
+				'index' => $index,
+				'level' => (int) $tag[1],
+				'key'   => self::match_key( wp_strip_all_tags( $tag[3] ) ),
+				'id'    => preg_match( '/\sid=["\']([^"\']+)["\']/i', $tag[2], $id ) ? $id[1] : '',
+			);
+		}
 
-		return preg_replace_callback(
-			'/<h([1-6])(\s[^>]*)?>/',
-			function ( $heading_tag ) use ( $headings, &$index, $total ) {
-				$attrs = isset( $heading_tag[2] ) ? $heading_tag[2] : '';
+		$slugs = array();
+		foreach ( self::align( array_values( $headings ), $rendered ) as $position => $heading_index ) {
+			if ( '' === $rendered[ $position ]['id'] ) {
+				$slugs[ $rendered[ $position ]['index'] ] = $headings[ $heading_index ]['slug'];
+			}
+		}
 
-				// Skip headings excluded from the TOC.
-				if ( preg_match( '/class=["\'][^"\']*(?:no-toc|tocguide-skip)[^"\']*["\']/i', $attrs ) ) {
-					return $heading_tag[0];
+		$index  = -1;
+		$result = preg_replace_callback(
+			$pattern,
+			static function ( $tag ) use ( $slugs, &$index ) {
+				++$index;
+				if ( ! isset( $slugs[ $index ] ) ) {
+					return $tag[0];
 				}
-
-				if ( $index >= $total ) {
-					return $heading_tag[0];
-				}
-
-				// Already has an id — advance the pointer without changing markup.
-				if ( preg_match( '/\bid=["\']/i', $attrs ) ) {
-					$index++;
-					return $heading_tag[0];
-				}
-
-				$slug = $headings[ $index ]['slug'];
-				$index++;
-
-				return '<h' . $heading_tag[1] . ' id="' . esc_attr( $slug ) . '"' . $attrs . '>';
+				return '<h' . $tag[1] . ' id="' . esc_attr( $slugs[ $index ] ) . '"' . substr( $tag[0], 3 );
 			},
 			$html
 		);
+
+		return is_string( $result ) ? $result : $html;
+	}
+
+	/**
+	 * Comparable form of heading text.
+	 *
+	 * Rendering can change quotes, dashes, and entities. sanitize_title()
+	 * removes those differences.
+	 *
+	 * @param string $text Heading text.
+	 * @return string
+	 */
+	private static function match_key( $text ) {
+		$text = trim( html_entity_decode( $text, ENT_QUOTES, 'UTF-8' ) );
+		$key  = sanitize_title( $text );
+		return '' !== $key ? $key : $text;
+	}
+
+	/**
+	 * Pair rendered headings with outline headings, keeping both in order.
+	 *
+	 * Uses the longest common subsequence, so an extra or missing heading does
+	 * not move the ones after it. Then, where a gap holds the same number of
+	 * leftovers on both sides at the same levels, they are paired too: their
+	 * text changed while rendering, for example through a shortcode.
+	 *
+	 * @param array $headings Outline headings.
+	 * @param array $rendered Rendered headings.
+	 * @return array<int, int> Rendered position => outline index.
+	 */
+	private static function align( $headings, $rendered ) {
+		$rows    = count( $headings );
+		$columns = count( $rendered );
+		$keys    = array();
+		foreach ( $headings as $heading ) {
+			$keys[] = self::match_key( $heading['text'] );
+		}
+
+		$same = static function ( $i, $j ) use ( $headings, $rendered, $keys ) {
+			return (int) $headings[ $i ]['level'] === $rendered[ $j ]['level']
+				&& ( $keys[ $i ] === $rendered[ $j ]['key'] || $headings[ $i ]['slug'] === $rendered[ $j ]['id'] );
+		};
+
+		$length = array_fill( 0, $rows + 1, array_fill( 0, $columns + 1, 0 ) );
+		for ( $i = $rows - 1; $i >= 0; $i-- ) {
+			for ( $j = $columns - 1; $j >= 0; $j-- ) {
+				$length[ $i ][ $j ] = $same( $i, $j )
+					? $length[ $i + 1 ][ $j + 1 ] + 1
+					: max( $length[ $i + 1 ][ $j ], $length[ $i ][ $j + 1 ] );
+			}
+		}
+
+		$pairs = array();
+		$gap_i = array();
+		$gap_j = array();
+		$i     = 0;
+		$j     = 0;
+		while ( $i < $rows || $j < $columns ) {
+			if ( $i < $rows && $j < $columns && $same( $i, $j ) ) {
+				$pairs += self::pair_gap( $gap_i, $gap_j, $headings, $rendered );
+				$gap_i  = array();
+				$gap_j  = array();
+
+				$pairs[ $j++ ] = $i++;
+			} elseif ( $j >= $columns || ( $i < $rows && $length[ $i + 1 ][ $j ] >= $length[ $i ][ $j + 1 ] ) ) {
+				$gap_i[] = $i++;
+			} else {
+				$gap_j[] = $j++;
+			}
+		}
+
+		return $pairs + self::pair_gap( $gap_i, $gap_j, $headings, $rendered );
+	}
+
+	/**
+	 * Pair the leftovers between two matches when their levels line up.
+	 *
+	 * @param int[] $gap_i    Unmatched outline indexes.
+	 * @param int[] $gap_j    Unmatched rendered positions.
+	 * @param array $headings Outline headings.
+	 * @param array $rendered Rendered headings.
+	 * @return array<int, int> Rendered position => outline index.
+	 */
+	private static function pair_gap( $gap_i, $gap_j, $headings, $rendered ) {
+		if ( ! $gap_i || count( $gap_i ) !== count( $gap_j ) ) {
+			return array();
+		}
+		foreach ( $gap_i as $n => $i ) {
+			if ( (int) $headings[ $i ]['level'] !== $rendered[ $gap_j[ $n ] ]['level'] ) {
+				return array();
+			}
+		}
+		return array_combine( $gap_j, $gap_i );
 	}
 
 	/**
@@ -1526,9 +1810,16 @@ class TOCguide_Headings {
 			return true;
 		}
 		$post = get_post();
-		if ( ! $post ) {
-			return false;
-		}
+		return $post && self::post_has_outline( $post );
+	}
+
+	/**
+	 * Whether the author placed the block or shortcode in this post.
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return bool
+	 */
+	public static function post_has_outline( $post ) {
 		if ( has_block( 'tocguide/table-of-contents', $post ) ) {
 			return true;
 		}

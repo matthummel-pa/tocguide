@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/matthummel-pa/tocguide
  * Description:       A lightweight Table of Contents block that auto-generates a linked outline from your post headings. Independent plugin by Matt Hummel — not affiliated with any other product.
  * Version:           1.6.15
- * Requires at least: 6.4
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Matt Hummel
  * Author URI:        https://matthummel.com
@@ -30,6 +30,7 @@ define( 'TOCGUIDE_BASENAME', plugin_basename( __FILE__ ) );
 
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-settings.php';
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-headings.php';
+require_once TOCGUIDE_DIR . 'includes/class-tocguide-core-toc.php';
 require_once TOCGUIDE_DIR . 'includes/class-tocguide-plugin.php';
 
 /**

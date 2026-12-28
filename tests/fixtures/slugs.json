@@ -1,0 +1,79 @@
+{
+	"en_US": {
+		"accents": {
+			"è": "e",
+			"û": "u",
+			"é": "e",
+			"ß": "s",
+			"Ø": "O",
+			"Ł": "L",
+			"ó": "o",
+			"ź": "z",
+			"ế": "e",
+			"ệ": "e",
+			"€": "E",
+			"£": ""
+		},
+		"slugs": {
+			"Plain heading": "plain-heading",
+			"Q&amp;A": "qa",
+			"Crème brûlée": "creme-brulee",
+			"日本語の見出し": "%e6%97%a5%e6%9c%ac%e8%aa%9e%e3%81%ae%e8%a6%8b%e5%87%ba%e3%81%97",
+			"Привет, мир!": "%d0%bf%d1%80%d0%b8%d0%b2%d0%b5%d1%82-%d0%bc%d0%b8%d1%80",
+			"It’s “here” – now…": "its-here-now",
+			"It's \"here\" -- now": "its-here-now",
+			"Save $10 (50% off)": "save-10-50-off",
+			"Version 2.0/3.1": "version-2-0-3-1",
+			"2×4 lumber": "2x4-lumber",
+			"snake_case & more": "snake_case-more",
+			"A&nbsp;B&mdash;C": "a-b-c",
+			"مرحبا بالعالم": "%d9%85%d8%b1%d8%ad%d8%a8%d8%a7-%d8%a8%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85",
+			"한국어 제목": "%ed%95%9c%ea%b5%ad%ec%96%b4-%ec%a0%9c%eb%aa%a9",
+			"Emoji 🎉 party": "emoji-%f0%9f%8e%89-party",
+			"???": "",
+			"長い見出し長い見出し長い見出し長い見出し長い見出し長い見出し": "%e9%95%b7%e3%81%84%e8%a6%8b%e5%87%ba%e3%81%97%e9%95%b7%e3%81%84%e8%a6%8b%e5%87%ba%e3%81%97%e9%95%b7%e3%81%84%e8%a6%8b%e5%87%ba%e3%81%97%e9%95%b7%e3%81%84%e8%a6%8b%e5%87%ba%e3%81%97%e9%95%b7%e3%81%84",
+			"Straße Ørsted Łódź": "strase-orsted-lodz",
+			"Tiếng Việt": "tieng-viet",
+			"€5 vs £4": "e5-vs-4"
+		}
+	},
+	"de_DE": {
+		"accents": {
+			"Ü": "Ue",
+			"ö": "oe",
+			"ß": "ss"
+		},
+		"slugs": {
+			"Über uns": "ueber-uns",
+			"Größe & Maße": "groesse-masse"
+		}
+	},
+	"da_DK": {
+		"accents": {
+			"å": "aa",
+			"æ": "ae",
+			"ø": "oe"
+		},
+		"slugs": {
+			"Blå bær og øl": "blaa-baer-og-oel"
+		}
+	},
+	"ca": {
+		"accents": {
+			"l·l": "ll",
+			"ó": "o"
+		},
+		"slugs": {
+			"Col·laboració": "collaboracio"
+		}
+	},
+	"sr_RS": {
+		"accents": {
+			"Đ": "DJ",
+			"đ": "dj"
+		},
+		"slugs": {
+			"Đorđe": "djordje"
+		}
+	}
+}
