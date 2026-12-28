@@ -34,7 +34,7 @@
 <li><a href="#reading-layout">Fixed left and Focus</a><ul><li><a href="#close">Close</a></li><li><a href="#focused-reading">Focused reading</a></li></ul></li>
 <li><a href="#reading-guide">Reading Guide</a><ul><li><a href="#hover-preview">Hover preview</a></li><li><a href="#guide-features">Guide features</a></li><li><a href="#section-notes">Section Planner</a></li><li><a href="#citations">Citations</a></li><li><a href="#reactions">Reactions</a></li></ul></li>
 <li><a href="#study-assistant">Study tools</a></li>
-<li><a href="#settings">Site settings</a><ul><li><a href="#auto-insert">Auto-insert</a></li><li><a href="#design">Design</a></li></ul></li>
+<li><a href="#settings">Site settings</a><ul><li><a href="#auto-insert">Auto-insert</a></li><li><a href="#design">Style editor</a></li></ul></li>
 <li><a href="#shortcode">Shortcode</a></li>
 <li><a href="#compatibility">Compatibility</a><ul><li><a href="#seo-plugins">SEO plugins</a></li><li><a href="#themes">Themes</a></li><li><a href="#page-builders">Page builders</a></li><li><a href="#multilingual">Translation</a></li></ul></li>
 <li><a href="#dev-build">Build from source</a></li>
@@ -42,7 +42,7 @@
 <li><a href="#privacy">Privacy</a></li>
 </ul></details></nav>
 <article class="article">
-<p class="eyebrow">Version 1.7.0</p>
+<p class="eyebrow">Version 1.8.0</p>
 <h1><span class="grad">TOCguide documentation</span></h1>
 <p class="lede">How to add a table of contents to a WordPress post, choose what it shows, and set it up for a whole site. If something is not working, go to <a href="support.html#fixes">common fixes</a>.</p>
 
@@ -68,7 +68,7 @@
 <tr><th scope="row">Heading levels</th><td>Choose which levels, H1 to H6, appear. H2 and H3 are on by default.</td></tr>
 <tr><th scope="row">Title</th><td>Show or hide the title and choose its HTML element: paragraph, H2, H3, or H4.</td></tr>
 <tr><th scope="row">Theme styles</th><td>Follow the site setting, or exclude or include your theme’s list styles for this block.</td></tr>
-<tr><th scope="row">Numbering</th><td>Sequential (1, 2, 3) or nested (1, 1.1, 1.1.1). Shown for numbered lists.</td></tr>
+<tr><th scope="row">Numbering</th><td>Sequential (1, 2, 3), nested (1, 1.1, 1.1.1), letters (A, B, C), or Roman numerals (I, II, III). Shown for numbered lists.</td></tr>
 <tr><th scope="row">Hide bullets and numbers</th><td>Removes the markers and keeps the list structure.</td></tr>
 <tr><th scope="row">Two columns, compact spacing, underlined links</th><td>Changes the list layout. Two columns become one on small screens.</td></tr>
 <tr><th scope="row">Max height</th><td>Scrolls the list when it is taller than this many pixels. 0 means no limit.</td></tr>
@@ -158,9 +158,12 @@
 <h3 id="auto-insert">Auto-insert</h3>
 <p>Choose <strong>Top of content</strong>, <strong>After the first heading</strong>, or <strong>Fixed left</strong>, then pick the post types. The same tab sets the title, heading levels, and layout for these outlines.</p>
 <p>Posts that already have the block or shortcode are left alone, so no post gets two outlines.</p>
-<h3 id="design">Design</h3>
-<p>Sets the style, color, type, and spacing. The preview changes as you edit. Save to publish the look.</p>
+<h3 id="design">Style editor</h3>
+<p>Sets the style, color, type, spacing, borders, and markers beside a live preview. Preview a sample article or one of your own posts at desktop, tablet, or phone width. Your site keeps its current look until you save.</p>
 <ul>
+<li><strong>Undo</strong>, <strong>Redo</strong>, and <strong>Back to saved</strong> let you try things safely. <strong>Show saved look</strong> compares your changes with the live look.</li>
+<li>Text contrast is shown under the preview, so you can fix hard-to-read colors before you save.</li>
+<li>The box and the number markers have separate corner settings. Any style can have a solid or gradient border.</li>
 <li>A whole number is saved in pixels, so 15 becomes 15px.</li>
 <li>A small decimal is saved in rem, so 0.95 becomes 0.95rem.</li>
 <li>Fonts are ones already on the visitor’s device. Nothing is downloaded.</li>
@@ -182,7 +185,7 @@
 <tr><th scope="row"><code>titletag</code></th><td><code>p</code>, <code>h2</code>, <code>h3</code>, <code>h4</code></td><td>p</td></tr>
 <tr><th scope="row"><code>h1</code> to <code>h6</code></th><td>On/off</td><td>h2 and h3 on</td></tr>
 <tr><th scope="row"><code>ordered</code></th><td>On/off</td><td>Off</td></tr>
-<tr><th scope="row"><code>numbering</code></th><td><code>default</code>, <code>nested</code></td><td>default</td></tr>
+<tr><th scope="row"><code>numbering</code></th><td><code>default</code>, <code>nested</code>, <code>upper-alpha</code>, <code>lower-alpha</code>, <code>upper-roman</code>, <code>lower-roman</code>. Any value except <code>default</code> also numbers the list.</td><td>default</td></tr>
 <tr><th scope="row"><code>markers</code></th><td>On/off</td><td>On</td></tr>
 <tr><th scope="row"><code>style</code></th><td><code>default</code>, <code>minimal</code>, <code>boxed</code>, <code>underline</code>, <code>card</code></td><td>default</td></tr>
 <tr><th scope="row"><code>theme</code></th><td><code>inherit</code>, <code>exclude</code>, <code>include</code></td><td>inherit</td></tr>
@@ -216,6 +219,7 @@
 <tr><th scope="row"><code>previews</code></th><td>Section previews, needs guide</td></tr>
 <tr><th scope="row"><code>density</code></th><td>Section length bars, needs guide</td></tr>
 <tr><th scope="row"><code>readtime</code></th><td>Read time, needs guide</td></tr>
+<tr><th scope="row"><code>sectiontime</code></th><td>Reading time beside each section</td></tr>
 <tr><th scope="row"><code>progress</code></th><td>Fading for sections already read, needs guide</td></tr>
 <tr><th scope="row"><code>reactions</code></th><td>Reactions, needs guide</td></tr>
 <tr><th scope="row"><code>citations</code></th><td>Citation buttons, needs guide</td></tr>
@@ -230,7 +234,7 @@
 <h3 id="seo-plugins">SEO plugins</h3>
 <p>TOCguide prints no structured data unless you turn it on. If Yoast SEO, Rank Math, All in One SEO, SEOPress, or Schema Pro already adds table of contents markup, leave ours off.</p>
 <h3 id="themes">Themes</h3>
-<p>By default the outline ignores your theme’s list styles and uses the visitor’s system font. That stops stray numbers and checkmarks. To use your theme’s font and list styles, turn off <strong>Exclude theme styles</strong> on the Design tab.</p>
+<p>By default the outline ignores your theme’s list styles and uses the visitor’s system font. That stops stray numbers and checkmarks. To use your theme’s font and list styles, turn off <strong>Exclude theme styles</strong> in the style editor.</p>
 <h3 id="page-builders">Page builders</h3>
 <p>Add <code>[tocguide]</code> with your builder’s shortcode or code element. TOCguide finds the headings and adds the matching anchors.</p>
 <div class="table" role="region" aria-label="Page builders" tabindex="0"><table>

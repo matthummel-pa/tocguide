@@ -5,7 +5,7 @@ Tags: table of contents, toc, gutenberg block, navigation, reading time
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -182,6 +182,15 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 
 == Changelog ==
 
+= 1.8.0 =
+* New style editor in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, borders, and markers beside a live preview, then save.
+* Letters and Roman numerals for numbered outlines.
+* Reading time per section works without the Reading Guide.
+* Round the box and marker corners, set the marker size, and add a solid or gradient border.
+* Fixed: with Fixed left, some colors from the settings were hard to read.
+* Fixed: reading time per section was always 1 minute in classic editor posts.
+* Everything new is off until you turn it on. Your saved look does not change.
+
 = 1.7.0 =
 * Security: auto-inserted outlines no longer show the headings, previews, or schema of a password-protected post before the password is entered.
 * Requires WordPress 6.6 or newer. The block never loaded in the editor on older versions.
@@ -201,6 +210,9 @@ Ask in the support forum here, or open an issue on [GitHub](https://github.com/m
 Older versions are in the [full changelog](https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md).
 
 == Upgrade Notice ==
+
+= 1.8.0 =
+Adds a style editor with a live preview, more marker and border options, and reading time per section. Your saved look does not change.
 
 = 1.7.0 =
 Security fix: auto-inserted outlines could show headings from password-protected posts. Update soon. Requires WordPress 6.6 or newer.

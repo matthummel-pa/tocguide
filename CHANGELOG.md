@@ -5,6 +5,15 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Found, not fixed yet
+
+- In a post split by page breaks, TOCguide links to a heading on another page do nothing.
+- Schema names contain HTML entities, such as `Q&amp;A` instead of `Q&A`.
+- On multisite, uninstall cleans up only the current site.
+- Plugin Check warns about the LiteSpeed purge hook. The call is intentional and needs a code comment.
+
+## [1.8.0] - 2026-12-28
+
 ### Added
 
 - **Style editor** in Settings → TOCguide, in place of the Design tab. Change colors, type, spacing, markers, and features beside a live preview of a sample article or one of your own posts. Undo, compare with the saved look, check phone and tablet widths, and see text contrast before you save. Existing settings and the default look are unchanged.
@@ -20,13 +29,6 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 | With Fixed left and an accent color from the settings, the current section link was hard to read on the dark panel (3.1:1 with blue). | The accent is lightened there when it is used as text. A background color you choose keeps the exact accent. | [#54] |
 | With Fixed left, the Minimal preset, and any color from the settings, the title and links were near-white on the page background. | They use the page's text color. | [#54] |
 | In posts written in the classic editor, every section showed a reading time of 1 minute, and the previews were empty. | Text between classic headings is now counted. | [#55] |
-
-### Found, not fixed yet
-
-- In a post split by page breaks, TOCguide links to a heading on another page do nothing.
-- Schema names contain HTML entities, such as `Q&amp;A` instead of `Q&A`.
-- On multisite, uninstall cleans up only the current site.
-- Plugin Check warns about the LiteSpeed purge hook. The call is intentional and needs a code comment.
 
 ## [1.7.0] - 2026-12-28
 

@@ -55,8 +55,9 @@ Block Directory (those cannot have wp-admin UI).
 3. A `render_block` filter injects matching `id` attributes with
    `WP_HTML_Tag_Processor`. Both sides use the same map.
 4. Settings (`tocguide_settings`) control smooth-scroll offset, auto-generate
-   (top, after the first heading, or Fixed left), the Design tab, schema,
-   and uninstall cleanup. The Design preview updates as you edit.
+   (top, after the first heading, or Fixed left), the Style editor tab, schema,
+   and uninstall cleanup. The style editor posts
+   the unsaved form into a preview iframe (`includes/class-tocguide-preview.php`).
 5. Auto-generate calls `WP_Block::render()` with settings as block attributes.
    `[tocguide]` still maps to the same `render_nav()` output for classic content.
    Shortcode attributes include `close`, `focus`, `fixed`, `theme`
@@ -86,7 +87,7 @@ Block Directory (those cannot have wp-admin UI).
 ## Roadmap
 **Free (this repo):** block, shortcode, auto-insert (including Fixed left on a
 wide single post or page), presets, collapse, close, Focus, sticky, scroll-spy,
-Design settings with a live preview, offset, schema opt-in, admin support pages.
+style editor with a live preview, offset, schema opt-in, admin support pages.
 
 **Later / Pro ideas:** extra numbering styles, per-heading include/exclude UI,
 site-editor pattern library, premium presets. Do not cripple the free plugin

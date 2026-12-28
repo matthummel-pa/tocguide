@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T06:47:11+00:00\n"
-"Project-Id-Version: TOCguide – Automatic Table of Contents Block with Sticky TOC 1.7.0\n"
+"POT-Creation-Date: 2026-12-28T15:38:16+00:00\n"
+"Project-Id-Version: TOCguide – Automatic Table of Contents Block with Sticky TOC 1.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tocguide/\n"
 "X-Domain: tocguide\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -40,8 +40,8 @@ msgid "https://matthummel.com"
 msgstr ""
 
 #: admin/views/settings.php:25
-#: includes/class-tocguide-admin.php:52
-#: includes/class-tocguide-admin.php:53
+#: includes/class-tocguide-admin.php:54
+#: includes/class-tocguide-admin.php:55
 msgid "TOCguide"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgid "TOCguide sections"
 msgstr ""
 
 #: admin/views/settings.php:33
-#: includes/class-tocguide-plugin.php:476
+#: includes/class-tocguide-plugin.php:482
 msgid "Settings"
 msgstr ""
 
@@ -202,8 +202,9 @@ msgid "Full compatibility notes"
 msgstr ""
 
 #: admin/views/settings.php:107
-#: admin/views/settings.php:220
-#: src/edit.js:804
+#: admin/views/settings.php:194
+#: admin/views/style-editor.php:106
+#: src/edit.js:841
 msgid "Reading Guide"
 msgstr ""
 
@@ -216,7 +217,7 @@ msgid "Reading Guide documentation"
 msgstr ""
 
 #: admin/views/settings.php:113
-#: includes/class-tocguide-admin.php:134
+#: includes/class-tocguide-admin.php:166
 msgid "Shortcode"
 msgstr ""
 
@@ -240,1314 +241,1553 @@ msgstr ""
 msgid "(full guide mode)"
 msgstr ""
 
-#: admin/views/settings.php:159
+#: admin/views/settings.php:160
 msgid "Study tools:"
 msgstr ""
 
-#: admin/views/settings.php:161
+#: admin/views/settings.php:162
 msgid "(reading progress bar)"
 msgstr ""
 
-#: admin/views/settings.php:162
+#: admin/views/settings.php:163
 msgid "(resume reading)"
 msgstr ""
 
-#: admin/views/settings.php:163
+#: admin/views/settings.php:164
 msgid "(reader note pads per section)"
 msgstr ""
 
-#: admin/views/settings.php:167
+#: admin/views/settings.php:168
 msgid "Export &amp; print:"
 msgstr ""
 
-#: admin/views/settings.php:169
+#: admin/views/settings.php:170
 msgid "(adds Copy / .md / .doc / Print buttons)"
 msgstr ""
 
-#: admin/views/settings.php:180
+#: admin/views/settings.php:181
 msgid "Skip a heading"
 msgstr ""
 
-#: admin/views/settings.php:181
+#: admin/views/settings.php:182
 msgid "Add the CSS class no-toc or tocguide-skip to a Heading block (Advanced > Additional CSS class(es)) to keep it out of the outline."
 msgstr ""
 
-#. translators: %s: colour field name.
-#: admin/views/settings.php:209
+#: admin/views/settings.php:191
+msgid "Reading"
+msgstr ""
+
+#: admin/views/settings.php:192
+#: admin/views/style-editor.php:285
+msgid "Auto-insert"
+msgstr ""
+
+#: admin/views/settings.php:193
+#: admin/views/style-editor.php:120
+msgid "Style editor"
+msgstr ""
+
+#: admin/views/settings.php:195
+msgid "Study tools"
+msgstr ""
+
+#: admin/views/settings.php:196
+msgid "SEO & data"
+msgstr ""
+
+#: admin/views/settings.php:197
+#: admin/views/settings.php:641
+msgid "Accessibility"
+msgstr ""
+
+#: admin/views/settings.php:235
+msgid "Settings sections"
+msgstr ""
+
+#: admin/views/settings.php:252
+msgid "Reading experience"
+msgstr ""
+
+#: admin/views/settings.php:255
+#: src/edit.js:723
+msgid "Smooth scroll"
+msgstr ""
+
+#: admin/views/settings.php:259
+msgid "Animate jumps to headings (respects reduced-motion preferences)."
+msgstr ""
+
+#: admin/views/settings.php:264
+msgid "Scroll offset (px)"
+msgstr ""
+
+#: admin/views/settings.php:267
+msgid "Space to leave under a sticky admin bar or site header so headings are not covered."
+msgstr ""
+
+#: admin/views/settings.php:271
+msgid "Highlight active heading"
+msgstr ""
+
+#: admin/views/settings.php:275
+msgid "Mark the section currently in view in the table of contents."
+msgstr ""
+
+#: admin/views/settings.php:280
+msgid "Minimum headings"
+msgstr ""
+
+#: admin/views/settings.php:283
+msgid "Hide the TOC when a post has fewer matching headings than this."
+msgstr ""
+
+#: admin/views/settings.php:290
+msgid "Auto-generate the block"
+msgstr ""
+
+#: admin/views/settings.php:291
+msgid "Prints the Table of Contents Gutenberg block on the front end. Posts that already have the block (or the [tocguide] shortcode) are left alone. You can still insert the block by hand in the editor."
+msgstr ""
+
+#: admin/views/settings.php:294
+#: admin/views/settings.php:297
+msgid "Position"
+msgstr ""
+
+#: admin/views/settings.php:298
+msgid "Off - only show when the block or shortcode is added"
+msgstr ""
+
+#: admin/views/settings.php:299
+#: admin/views/style-editor.php:288
+msgid "Top of content"
+msgstr ""
+
+#: admin/views/settings.php:300
+#: admin/views/style-editor.php:289
+msgid "After the first heading"
+msgstr ""
+
+#: admin/views/settings.php:301
+#: admin/views/style-editor.php:290
+#: src/edit.js:657
+msgid "Fixed left"
+msgstr ""
+
+#: admin/views/settings.php:303
+msgid "Fixed left keeps the outline on the left of the main content on wide screens when reading a single post or page. The rest of the page stays put. On small screens, and on archive pages, it stays with the content."
+msgstr ""
+
+#: admin/views/settings.php:307
+#: admin/views/settings.php:310
+msgid "Post types"
+msgstr ""
+
+#: admin/views/settings.php:321
+#: admin/views/style-editor.php:161
+#: includes/class-tocguide-admin.php:122
+#: src/edit.js:451
+msgid "Title"
+msgstr ""
+
+#: admin/views/settings.php:327
+msgid "Show the title above the list"
+msgstr ""
+
+#: admin/views/settings.php:333
+#: src/edit.js:469
+msgid "Title element"
+msgstr ""
+
+#: admin/views/settings.php:336
+#: src/edit.js:473
+msgid "Paragraph"
+msgstr ""
+
+#: admin/views/settings.php:344
+#: admin/views/settings.php:347
+#: src/edit.js:396
+msgid "Heading levels"
+msgstr ""
+
+#: admin/views/settings.php:365
+msgid "H1 is usually the post title. Leave it off unless headings inside the content use H1."
+msgstr ""
+
+#: admin/views/settings.php:369
+#: admin/views/settings.php:372
+msgid "List"
+msgstr ""
+
+#: admin/views/settings.php:375
+#: src/edit.js:388
+msgid "Numbered list"
+msgstr ""
+
+#: admin/views/settings.php:377
+#: src/edit.js:527
+msgid "Numbering"
+msgstr ""
+
+#: admin/views/settings.php:379
+#: src/edit.js:531
+msgid "Sequential (1, 2, 3)"
+msgstr ""
+
+#: admin/views/settings.php:380
+#: admin/views/style-editor.php:256
+#: src/edit.js:538
+msgid "Nested (1, 1.1, 1.1.1)"
+msgstr ""
+
+#: admin/views/settings.php:381
+#: admin/views/style-editor.php:257
+#: src/edit.js:545
+msgid "Letters (A, B, C)"
+msgstr ""
+
+#: admin/views/settings.php:382
+#: admin/views/style-editor.php:258
+#: src/edit.js:552
+msgid "Small letters (a, b, c)"
+msgstr ""
+
+#: admin/views/settings.php:383
+#: admin/views/style-editor.php:259
+#: src/edit.js:559
+msgid "Roman numerals (I, II, III)"
+msgstr ""
+
+#: admin/views/settings.php:384
+#: admin/views/style-editor.php:260
+#: src/edit.js:566
+msgid "Small Roman numerals (i, ii, iii)"
+msgstr ""
+
+#: admin/views/settings.php:386
+msgid "Nested numbering applies when the list is numbered."
+msgstr ""
+
+#: admin/views/settings.php:389
+msgid "Hide bullets and browser numbers"
+msgstr ""
+
+#: admin/views/settings.php:395
+msgid "Style"
+msgstr ""
+
+#: admin/views/settings.php:397
+msgid "Default, Minimal, Boxed, Underline, and Card are on the Style editor tab. Compact, below, tightens padding and type on any of them."
+msgstr ""
+
+#: admin/views/settings.php:401
+#: admin/views/settings.php:404
+msgid "Layout"
+msgstr ""
+
+#: admin/views/settings.php:407
+#: admin/views/style-editor.php:114
+#: src/edit.js:608
+msgid "Compact spacing"
+msgstr ""
+
+#: admin/views/settings.php:411
+msgid "Two columns (stacks on small screens)"
+msgstr ""
+
+#: admin/views/settings.php:415
+msgid "Reading time beside each section"
+msgstr ""
+
+#: admin/views/settings.php:419
+#: src/edit.js:616
+msgid "Always underline links"
+msgstr ""
+
+#: admin/views/settings.php:421
+#: src/edit.js:625
+msgid "Max height (px)"
+msgstr ""
+
+#: admin/views/settings.php:423
+msgid "0 is unlimited. A max height makes long outlines scroll."
+msgstr ""
+
+#: admin/views/settings.php:428
+#: admin/views/settings.php:431
+#: src/edit.js:640
+msgid "Behavior"
+msgstr ""
+
+#: admin/views/settings.php:434
+#: admin/views/style-editor.php:112
+#: src/edit.js:645
+msgid "Sticky while scrolling"
+msgstr ""
+
+#: admin/views/settings.php:438
+#: src/edit.js:669
+msgid "Collapsible"
+msgstr ""
+
+#: admin/views/settings.php:442
+msgid "Start collapsed. The left-edge outline stays open so the headings stay on screen."
+msgstr ""
+
+#: admin/views/settings.php:446
+msgid "Close button (hides the outline; Show outline brings it back)"
+msgstr ""
+
+#: admin/views/settings.php:450
+msgid "Focused reading. Focus clears the page so only the post copy remains, on a plain sheet."
+msgstr ""
+
+#: admin/views/settings.php:459
+msgid "SEO &amp; data"
+msgstr ""
+
+#: admin/views/settings.php:462
+msgid "Schema markup"
+msgstr ""
+
+#: admin/views/settings.php:466
+msgid "Output ItemList JSON-LD for the outline. Leave off if your SEO plugin already outputs a TOC schema."
+msgstr ""
+
+#: admin/views/settings.php:471
+msgid "Uninstall"
+msgstr ""
+
+#: admin/views/settings.php:475
+msgid "Delete TOCguide settings when the plugin is deleted. Deactivating never deletes data."
+msgstr ""
+
+#: admin/views/settings.php:487
+msgid "Reading Guide &amp; Study Tools"
+msgstr ""
+
+#: admin/views/settings.php:491
+msgid "Global defaults for auto-inserted blocks and shortcodes. Manual blocks keep their own per-block settings from the editor sidebar."
+msgstr ""
+
+#: admin/views/settings.php:495
+#: src/edit.js:846
+msgid "Hover section preview"
+msgstr ""
+
+#: admin/views/settings.php:499
+msgid "Show the opening sentence of each section in a tooltip when hovering a TOC link."
+msgstr ""
+
+#: admin/views/settings.php:504
+msgid "Reading Guide mode"
+msgstr ""
+
+#: admin/views/settings.php:508
+msgid "Enable the full Reading Guide (inline previews, density bars, read time, progress fade)."
+msgstr ""
+
+#: admin/views/settings.php:513
+msgid "Section content previews"
+msgstr ""
+
+#: admin/views/settings.php:517
+msgid "Show the first ~20 words of each section under its TOC link."
+msgstr ""
+
+#: admin/views/settings.php:522
+msgid "Content density bars"
+msgstr ""
+
+#: admin/views/settings.php:526
+msgid "Show a proportional bar indicating each section's word count."
+msgstr ""
+
+#: admin/views/settings.php:531
+msgid "Per-section read time"
+msgstr ""
+
+#: admin/views/settings.php:535
+msgid "Show an estimated read time next to each TOC link."
+msgstr ""
+
+#: admin/views/settings.php:540
+msgid "Reading progress fade"
+msgstr ""
+
+#: admin/views/settings.php:544
+msgid "Fade out TOC items as the reader scrolls past each section."
+msgstr ""
+
+#: admin/views/settings.php:549
+#: src/edit.js:938
+msgid "Emoji reactions"
+msgstr ""
+
+#: admin/views/settings.php:553
+msgid "Let readers react per section (💡 ⭐ 🤔 ✅) — stored in browser localStorage, never on your server."
+msgstr ""
+
+#: admin/views/settings.php:558
+msgid "Academic citations"
+msgstr ""
+
+#: admin/views/settings.php:562
+msgid "Show a § button that copies a formatted citation for each section — built from post meta, no external API."
+msgstr ""
+
+#: admin/views/settings.php:565
+msgid "Citation format:"
+msgstr ""
+
+#: admin/views/settings.php:573
+#: src/edit.js:984
+msgid "Plain link"
+msgstr ""
+
+#: admin/views/settings.php:593
+msgid "Study Tools &amp; Export"
+msgstr ""
+
+#: admin/views/settings.php:597
+msgid "All features are off by default and store data only in the reader's browser — nothing is sent to your server."
+msgstr ""
+
+#: admin/views/settings.php:601
+#: admin/views/style-editor.php:107
+#: src/edit.js:803
+msgid "Reading progress bar"
+msgstr ""
+
+#: admin/views/settings.php:605
+msgid "Show a thin progress bar (0–100 % of headings read) above the TOC list."
+msgstr ""
+
+#: admin/views/settings.php:610
+#: src/edit.js:815
+msgid "Resume reading bookmark"
+msgstr ""
+
+#: admin/views/settings.php:614
+msgid "Bookmark the reader's last-read heading in localStorage and show a ↩ Resume button on return visits."
+msgstr ""
+
+#: admin/views/settings.php:619
+#: src/edit.js:827
+msgid "Reader note pads"
+msgstr ""
+
+#: admin/views/settings.php:623
+msgid "Add a note button to the right of each heading so readers can jot private notes (localStorage only — no account needed)."
+msgstr ""
+
+#: admin/views/settings.php:628
+msgid "Export &amp; print toolbar"
+msgstr ""
+
+#: admin/views/settings.php:632
+msgid "Add Copy / Download .md / Download .doc / Print buttons under the TOC."
+msgstr ""
+
+#: admin/views/settings.php:644
+msgid "Focus ring style"
+msgstr ""
+
+#: admin/views/settings.php:647
+msgid "Default — 2 px outline"
+msgstr ""
+
+#: admin/views/settings.php:648
+msgid "Bold — 3 px outline"
+msgstr ""
+
+#: admin/views/settings.php:649
+msgid "High contrast — black outline on yellow background"
+msgstr ""
+
+#: admin/views/settings.php:651
+msgid "Tab to a sample link in the preview to see this ring. It applies on the published outline and does not affect the block editor."
+msgstr ""
+
+#: admin/views/settings.php:660
+#: admin/views/style-editor.php:320
+msgid "Outline preview"
+msgstr ""
+
+#: admin/views/settings.php:661
+msgid "Updates as you change style, colours, and type. Save to publish this look."
+msgstr ""
+
+#: admin/views/settings.php:663
+msgid "Sample outline. These links show the current design and stay on this page."
+msgstr ""
+
+#: admin/views/settings.php:672
+#: includes/class-tocguide-headings.php:1131
+#: includes/class-tocguide-headings.php:1528
+#: includes/class-tocguide-plugin.php:177
+#: includes/class-tocguide-settings.php:175
+#: src/edit.js:366
+#: src/edit.js:1108
+msgid "Table of Contents"
+msgstr ""
+
+#: admin/views/settings.php:674
+#: includes/class-tocguide-headings.php:1357
+#: src/edit.js:1120
+msgid "Focus"
+msgstr ""
+
+#: admin/views/settings.php:681
+msgid "Getting started"
+msgstr ""
+
+#: admin/views/settings.php:687
+msgid "How the styles differ"
+msgstr ""
+
+#: admin/views/settings.php:693
+msgid "Colours, type, and spacing"
+msgstr ""
+
+#: admin/views/settings.php:702
+msgid "Save settings"
+msgstr ""
+
+#. translators: %s: color setting name.
+#: admin/views/style-editor.php:31
 #, php-format
 msgid "Pick %s"
 msgstr ""
 
-#: admin/views/settings.php:210
-msgid "Clear"
+#: admin/views/style-editor.php:32
+#: admin/views/style-editor.php:54
+#: admin/views/style-editor.php:96
+#: admin/views/style-editor.php:175
+#: admin/views/style-editor.php:228
+#: admin/views/style-editor.php:240
+#: includes/class-tocguide-admin.php:128
+msgid "Built-in"
 msgstr ""
 
-#. translators: %s: colour field name.
-#: admin/views/settings.php:211
+#. translators: %s: color setting name.
+#: admin/views/style-editor.php:33
 #, php-format
 msgid "Clear %s"
 msgstr ""
 
-#: admin/views/settings.php:217
-msgid "Reading"
+#: admin/views/style-editor.php:33
+msgid "Clear"
 msgstr ""
 
-#: admin/views/settings.php:218
-msgid "Auto-insert"
+#. translators: %s: size setting name.
+#: admin/views/style-editor.php:53
+#, php-format
+msgid "%s slider"
 msgstr ""
 
-#: admin/views/settings.php:219
-msgid "Design"
+#: admin/views/style-editor.php:82
+msgid "Built-in green"
 msgstr ""
 
-#: admin/views/settings.php:221
-msgid "Study tools"
+#: admin/views/style-editor.php:83
+msgid "Blue"
 msgstr ""
 
-#: admin/views/settings.php:222
-msgid "SEO & data"
+#: admin/views/style-editor.php:84
+msgid "Blue card"
 msgstr ""
 
-#: admin/views/settings.php:223
-#: admin/views/settings.php:893
-msgid "Accessibility"
+#: admin/views/style-editor.php:85
+msgid "Quiet lines"
 msgstr ""
 
-#: admin/views/settings.php:261
-msgid "Settings sections"
-msgstr ""
-
-#: admin/views/settings.php:278
-msgid "Reading experience"
-msgstr ""
-
-#: admin/views/settings.php:281
-#: src/edit.js:686
-msgid "Smooth scroll"
-msgstr ""
-
-#: admin/views/settings.php:285
-msgid "Animate jumps to headings (respects reduced-motion preferences)."
-msgstr ""
-
-#: admin/views/settings.php:290
-msgid "Scroll offset (px)"
-msgstr ""
-
-#: admin/views/settings.php:293
-msgid "Space to leave under a sticky admin bar or site header so headings are not covered."
-msgstr ""
-
-#: admin/views/settings.php:297
-msgid "Highlight active heading"
-msgstr ""
-
-#: admin/views/settings.php:301
-msgid "Mark the section currently in view in the table of contents."
-msgstr ""
-
-#: admin/views/settings.php:306
-msgid "Minimum headings"
-msgstr ""
-
-#: admin/views/settings.php:309
-msgid "Hide the TOC when a post has fewer matching headings than this."
-msgstr ""
-
-#: admin/views/settings.php:316
-msgid "Auto-generate the block"
-msgstr ""
-
-#: admin/views/settings.php:317
-msgid "Prints the Table of Contents Gutenberg block on the front end. Posts that already have the block (or the [tocguide] shortcode) are left alone. You can still insert the block by hand in the editor."
-msgstr ""
-
-#: admin/views/settings.php:320
-#: admin/views/settings.php:323
-msgid "Position"
-msgstr ""
-
-#: admin/views/settings.php:324
-msgid "Off - only show when the block or shortcode is added"
-msgstr ""
-
-#: admin/views/settings.php:325
-msgid "Top of content"
-msgstr ""
-
-#: admin/views/settings.php:326
-msgid "After the first heading"
-msgstr ""
-
-#: admin/views/settings.php:327
-#: src/edit.js:620
-msgid "Fixed left"
-msgstr ""
-
-#: admin/views/settings.php:329
-msgid "Fixed left keeps the outline on the left of the main content on wide screens when reading a single post or page. The rest of the page stays put. On small screens, and on archive pages, it stays with the content."
-msgstr ""
-
-#: admin/views/settings.php:333
-#: admin/views/settings.php:336
-msgid "Post types"
-msgstr ""
-
-#: admin/views/settings.php:347
-#: src/edit.js:442
-msgid "Title"
-msgstr ""
-
-#: admin/views/settings.php:353
-msgid "Show the title above the list"
-msgstr ""
-
-#: admin/views/settings.php:359
-#: src/edit.js:460
-msgid "Title element"
-msgstr ""
-
-#: admin/views/settings.php:362
-#: src/edit.js:464
-msgid "Paragraph"
-msgstr ""
-
-#: admin/views/settings.php:370
-#: admin/views/settings.php:373
-#: src/edit.js:387
-msgid "Heading levels"
-msgstr ""
-
-#: admin/views/settings.php:391
-msgid "H1 is usually the post title. Leave it off unless headings inside the content use H1."
-msgstr ""
-
-#: admin/views/settings.php:395
-#: admin/views/settings.php:398
-msgid "List"
-msgstr ""
-
-#: admin/views/settings.php:401
-#: src/edit.js:379
-msgid "Numbered list"
-msgstr ""
-
-#: admin/views/settings.php:403
-#: src/edit.js:518
-msgid "Numbering"
-msgstr ""
-
-#: admin/views/settings.php:405
-#: src/edit.js:522
-msgid "Sequential (1, 2, 3)"
-msgstr ""
-
-#: admin/views/settings.php:406
-#: src/edit.js:529
-msgid "Nested (1, 1.1, 1.1.1)"
-msgstr ""
-
-#: admin/views/settings.php:408
-msgid "Nested numbering applies when the list is numbered."
-msgstr ""
-
-#: admin/views/settings.php:411
-msgid "Hide bullets and browser numbers"
-msgstr ""
-
-#: admin/views/settings.php:417
-#: admin/views/settings.php:508
-msgid "Style"
-msgstr ""
-
-#: admin/views/settings.php:419
-msgid "Default, Minimal, Boxed, Underline, and Card are on the Design tab. Compact, below, tightens padding and type on any of them."
-msgstr ""
-
-#: admin/views/settings.php:423
-#: admin/views/settings.php:426
-msgid "Layout"
-msgstr ""
-
-#: admin/views/settings.php:429
-#: src/edit.js:571
-msgid "Compact spacing"
-msgstr ""
-
-#: admin/views/settings.php:433
-msgid "Two columns (stacks on small screens)"
-msgstr ""
-
-#: admin/views/settings.php:437
-#: src/edit.js:579
-msgid "Always underline links"
-msgstr ""
-
-#: admin/views/settings.php:439
-#: src/edit.js:588
-msgid "Max height (px)"
-msgstr ""
-
-#: admin/views/settings.php:441
-msgid "0 is unlimited. A max height makes long outlines scroll."
-msgstr ""
-
-#: admin/views/settings.php:446
-#: admin/views/settings.php:449
-#: src/edit.js:603
-msgid "Behavior"
-msgstr ""
-
-#: admin/views/settings.php:452
-#: src/edit.js:608
-msgid "Sticky while scrolling"
-msgstr ""
-
-#: admin/views/settings.php:456
-#: src/edit.js:632
-msgid "Collapsible"
-msgstr ""
-
-#: admin/views/settings.php:460
-msgid "Start collapsed. The left-edge outline stays open so the headings stay on screen."
-msgstr ""
-
-#: admin/views/settings.php:464
-msgid "Close button (hides the outline; Show outline brings it back)"
-msgstr ""
-
-#: admin/views/settings.php:468
-msgid "Focused reading. Focus clears the page so only the post copy remains, on a plain sheet."
-msgstr ""
-
-#: admin/views/settings.php:477
-msgid "SEO &amp; data"
-msgstr ""
-
-#: admin/views/settings.php:480
-msgid "Schema markup"
-msgstr ""
-
-#: admin/views/settings.php:484
-msgid "Output ItemList JSON-LD for the outline. Leave off if your SEO plugin already outputs a TOC schema."
-msgstr ""
-
-#: admin/views/settings.php:489
-msgid "Uninstall"
-msgstr ""
-
-#: admin/views/settings.php:493
-msgid "Delete TOCguide settings when the plugin is deleted. Deactivating never deletes data."
-msgstr ""
-
-#: admin/views/settings.php:502
-msgid "Design &amp; Appearance"
-msgstr ""
-
-#: admin/views/settings.php:504
-msgid "The preview updates as you edit. Colours, type, and spacing apply to every outline when you save, on desktop, tablet, and mobile, including the left-edge outline. The style below applies to auto-inserted outlines. A block placed by hand keeps the style chosen in the editor. Leave a size empty to keep the built-in value. A whole number is saved as pixels (15 becomes 15px). A small decimal is saved as rem (0.95 becomes 0.95rem)."
-msgstr ""
-
-#: admin/views/settings.php:511
-msgid "Outline style"
-msgstr ""
-
-#: admin/views/settings.php:514
+#: admin/views/style-editor.php:89
 msgid "Default"
 msgstr ""
 
-#: admin/views/settings.php:515
+#: admin/views/style-editor.php:90
 msgid "Minimal"
 msgstr ""
 
-#: admin/views/settings.php:516
+#: admin/views/style-editor.php:91
 msgid "Boxed"
 msgstr ""
 
-#: admin/views/settings.php:517
+#: admin/views/style-editor.php:92
 msgid "Underline"
 msgstr ""
 
-#: admin/views/settings.php:518
+#: admin/views/style-editor.php:93
 msgid "Card"
 msgstr ""
 
-#: admin/views/settings.php:528
-msgid "Default keeps the bordered box. Minimal drops the border and shadow. Boxed adds an inner frame. Underline is a top rule. Card is a floating panel with a shadow."
+#: admin/views/style-editor.php:105
+#: src/edit.js:858
+msgid "Reading time per section"
 msgstr ""
 
-#: admin/views/settings.php:532
-#: src/edit.js:495
-msgid "Exclude theme styles"
+#: admin/views/style-editor.php:108
+msgid "Copy, download, and print bar"
 msgstr ""
 
-#: admin/views/settings.php:536
-msgid "Keep the outline independent of the theme. The list is drawn with TOCguide badges instead of the theme’s numbers, so a stray “0.” cannot appear in front of a heading. Turn off to let the theme style the list."
+#: admin/views/style-editor.php:109
+msgid "Collapse button"
 msgstr ""
 
-#: admin/views/settings.php:541
+#: admin/views/style-editor.php:110
+#: src/edit.js:687
+msgid "Close button"
+msgstr ""
+
+#: admin/views/style-editor.php:111
+msgid "Focus button"
+msgstr ""
+
+#: admin/views/style-editor.php:113
+#: src/edit.js:596
+msgid "Two columns"
+msgstr ""
+
+#: admin/views/style-editor.php:115
+msgid "Underline links"
+msgstr ""
+
+#: admin/views/style-editor.php:121
+msgid "Change anything here and the preview follows. Your site keeps its current look until you save."
+msgstr ""
+
+#: admin/views/style-editor.php:124
+msgid "Start from"
+msgstr ""
+
+#: admin/views/style-editor.php:130
+msgid "Undo"
+msgstr ""
+
+#: admin/views/style-editor.php:131
+msgid "Redo"
+msgstr ""
+
+#: admin/views/style-editor.php:132
+msgid "Back to saved"
+msgstr ""
+
+#: admin/views/style-editor.php:138
+msgid "Preset"
+msgstr ""
+
+#: admin/views/style-editor.php:140
+msgid "Outline style"
+msgstr ""
+
+#: admin/views/style-editor.php:148
+msgid "Applies to auto-inserted outlines. A block you add by hand keeps the style chosen in the editor."
+msgstr ""
+
+#: admin/views/style-editor.php:151
+msgid "Exclude theme styles, so the theme cannot restyle the list"
+msgstr ""
+
+#: admin/views/style-editor.php:156
+msgid "Colors"
+msgstr ""
+
+#: admin/views/style-editor.php:158
+msgid "Accent"
+msgstr ""
+
+#: admin/views/style-editor.php:159
+msgid "Background"
+msgstr ""
+
+#: admin/views/style-editor.php:160
+msgid "Text"
+msgstr ""
+
+#: admin/views/style-editor.php:162
+#: includes/class-tocguide-admin.php:123
+msgid "Links"
+msgstr ""
+
+#: admin/views/style-editor.php:163
+msgid "Link hover"
+msgstr ""
+
+#: admin/views/style-editor.php:164
+msgid "Icons"
+msgstr ""
+
+#: admin/views/style-editor.php:169
 msgid "Type"
 msgstr ""
 
-#: admin/views/settings.php:544
+#: admin/views/style-editor.php:173
 msgid "Font"
 msgstr ""
 
-#: admin/views/settings.php:547
-msgid "System sans when theme styles are excluded, otherwise the theme font"
-msgstr ""
-
-#: admin/views/settings.php:548
+#: admin/views/style-editor.php:176
 msgid "System UI"
 msgstr ""
 
-#: admin/views/settings.php:549
+#: admin/views/style-editor.php:177
 msgid "Geometric sans"
 msgstr ""
 
-#: admin/views/settings.php:550
+#: admin/views/style-editor.php:178
 msgid "Neutral sans (Arial)"
 msgstr ""
 
-#: admin/views/settings.php:551
+#: admin/views/style-editor.php:179
 msgid "Monospace"
 msgstr ""
 
-#: admin/views/settings.php:553
-msgid "Sans-serif and monospace only, using fonts already on the device. No remote font files."
+#: admin/views/style-editor.php:182
+msgid "Text size"
 msgstr ""
 
-#: admin/views/settings.php:557
-msgid "Link case"
-msgstr ""
-
-#: admin/views/settings.php:560
-msgid "As written"
-msgstr ""
-
-#: admin/views/settings.php:561
-msgid "Capitalize words"
-msgstr ""
-
-#: admin/views/settings.php:562
-msgid "Uppercase"
-msgstr ""
-
-#: admin/views/settings.php:567
-msgid "Colours"
-msgstr ""
-
-#: admin/views/settings.php:570
-msgid "Background colour"
-msgstr ""
-
-#: admin/views/settings.php:572
-msgid "Background colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:573
-msgid "e.g. #f8fafc — overrides the preset background."
-msgstr ""
-
-#: admin/views/settings.php:577
-msgid "Text colour"
-msgstr ""
-
-#: admin/views/settings.php:579
-msgid "Text colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:583
-msgid "Link colour"
-msgstr ""
-
-#: admin/views/settings.php:585
-msgid "Link colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:589
-msgid "Link hover colour"
-msgstr ""
-
-#: admin/views/settings.php:591
-msgid "Link hover colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:595
-msgid "Accent colour"
-msgstr ""
-
-#: admin/views/settings.php:597
-msgid "Accent colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:598
-msgid "Active link, progress bar, and the default number badge."
-msgstr ""
-
-#: admin/views/settings.php:602
-msgid "Title colour"
-msgstr ""
-
-#: admin/views/settings.php:604
-msgid "Title colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:608
-msgid "Icon colour"
-msgstr ""
-
-#: admin/views/settings.php:610
-msgid "Icon colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:611
-msgid "Note, citation, collapse, and resume buttons."
-msgstr ""
-
-#: admin/views/settings.php:615
-msgid "Markers and frame"
-msgstr ""
-
-#: admin/views/settings.php:618
-msgid "Number badge"
-msgstr ""
-
-#: admin/views/settings.php:620
-msgid "Badge background (hex)"
-msgstr ""
-
-#: admin/views/settings.php:621
-msgid "Badge text (hex)"
-msgstr ""
-
-#: admin/views/settings.php:622
-msgid "Shown when Exclude theme styles is on and the list is numbered."
-msgstr ""
-
-#: admin/views/settings.php:626
-msgid "Number style"
-msgstr ""
-
-#: admin/views/settings.php:629
-msgid "Circle badge"
-msgstr ""
-
-#: admin/views/settings.php:630
-msgid "Rounded square"
-msgstr ""
-
-#: admin/views/settings.php:631
-msgid "Plain number"
-msgstr ""
-
-#: admin/views/settings.php:636
-msgid "Shadow"
-msgstr ""
-
-#: admin/views/settings.php:639
-msgid "None"
-msgstr ""
-
-#: admin/views/settings.php:640
-msgid "Soft"
-msgstr ""
-
-#: admin/views/settings.php:641
-msgid "Medium"
-msgstr ""
-
-#: admin/views/settings.php:643
-msgid "The Minimal style stays flat."
-msgstr ""
-
-#: admin/views/settings.php:647
-msgid "Font size"
-msgstr ""
-
-#: admin/views/settings.php:649
-msgid "e.g. 15px or 0.9rem"
-msgstr ""
-
-#: admin/views/settings.php:653
-msgid "Link font weight"
-msgstr ""
-
-#: admin/views/settings.php:656
-msgid "— inherit from theme —"
-msgstr ""
-
-#: admin/views/settings.php:666
+#: admin/views/style-editor.php:183
 msgid "Title size"
 msgstr ""
 
-#: admin/views/settings.php:668
-msgid "e.g. 1.15rem"
+#: admin/views/style-editor.php:184
+msgid "Link weight"
 msgstr ""
 
-#: admin/views/settings.php:672
+#: admin/views/style-editor.php:185
 msgid "Title weight"
 msgstr ""
 
-#: admin/views/settings.php:675
-msgid "— 700 —"
-msgstr ""
-
-#: admin/views/settings.php:685
+#: admin/views/style-editor.php:186
 msgid "Line height"
 msgstr ""
 
-#: admin/views/settings.php:687
-msgid "e.g. 1.6"
-msgstr ""
-
-#: admin/views/settings.php:688
-msgid "Unitless number, e.g. 1.6."
-msgstr ""
-
-#: admin/views/settings.php:692
+#: admin/views/style-editor.php:187
 msgid "Letter spacing"
 msgstr ""
 
-#: admin/views/settings.php:694
-msgid "e.g. -0.02em"
+#: admin/views/style-editor.php:190
+msgid "Link case"
 msgstr ""
 
-#: admin/views/settings.php:698
+#: admin/views/style-editor.php:192
+msgid "As written"
+msgstr ""
+
+#: admin/views/style-editor.php:193
+msgid "Capitalize words"
+msgstr ""
+
+#: admin/views/style-editor.php:194
+msgid "Uppercase"
+msgstr ""
+
+#: admin/views/style-editor.php:201
+msgid "Spacing"
+msgstr ""
+
+#: admin/views/style-editor.php:203
 msgid "Item spacing"
 msgstr ""
 
-#: admin/views/settings.php:700
-msgid "e.g. 0.35rem"
-msgstr ""
-
-#: admin/views/settings.php:701
-msgid "Space above and below each section row."
-msgstr ""
-
-#: admin/views/settings.php:705
-#: admin/views/settings.php:708
-msgid "Border"
-msgstr ""
-
-#: admin/views/settings.php:710
-msgid "width e.g. 1px"
-msgstr ""
-
-#: admin/views/settings.php:710
-msgid "Border width"
-msgstr ""
-
-#: admin/views/settings.php:711
-msgid "Border style"
-msgstr ""
-
-#: admin/views/settings.php:712
-msgid "— style —"
-msgstr ""
-
-#: admin/views/settings.php:717
-msgid "Border colour (hex)"
-msgstr ""
-
-#: admin/views/settings.php:720
-msgid "Border radius:"
-msgstr ""
-
-#: admin/views/settings.php:721
-msgid "e.g. 8px"
-msgstr ""
-
-#: admin/views/settings.php:727
+#: admin/views/style-editor.php:204
 msgid "Padding"
 msgstr ""
 
-#: admin/views/settings.php:729
-msgid "e.g. 1.25rem"
+#: admin/views/style-editor.php:209
+msgid "Border and corners"
 msgstr ""
 
-#: admin/views/settings.php:730
-msgid "One to four lengths, such as 1rem or 1.25rem 1.5rem. Leave blank for the preset default."
+#: admin/views/style-editor.php:211
+msgid "Box corners"
 msgstr ""
 
-#: admin/views/settings.php:739
-msgid "Reading Guide &amp; Study Tools"
+#: admin/views/style-editor.php:214
+msgid "Border"
 msgstr ""
 
-#: admin/views/settings.php:743
-msgid "Global defaults for auto-inserted blocks and shortcodes. Manual blocks keep their own per-block settings from the editor sidebar."
+#: admin/views/style-editor.php:216
+msgid "Preset border"
 msgstr ""
 
-#: admin/views/settings.php:747
-#: src/edit.js:809
-msgid "Hover section preview"
+#: admin/views/style-editor.php:217
+msgid "Solid color"
 msgstr ""
 
-#: admin/views/settings.php:751
-msgid "Show the opening sentence of each section in a tooltip when hovering a TOC link."
+#: admin/views/style-editor.php:218
+msgid "Gradient"
 msgstr ""
 
-#: admin/views/settings.php:756
-msgid "Reading Guide mode"
+#: admin/views/style-editor.php:221
+msgid "Border color"
 msgstr ""
 
-#: admin/views/settings.php:760
-msgid "Enable the full Reading Guide (inline previews, density bars, read time, progress fade)."
+#: admin/views/style-editor.php:222
+msgid "Gradient end"
 msgstr ""
 
-#: admin/views/settings.php:765
-msgid "Section content previews"
+#: admin/views/style-editor.php:223
+msgid "Border width"
 msgstr ""
 
-#: admin/views/settings.php:769
-msgid "Show the first ~20 words of each section under its TOC link."
+#: admin/views/style-editor.php:226
+msgid "Border style"
 msgstr ""
 
-#: admin/views/settings.php:774
-msgid "Content density bars"
+#: admin/views/style-editor.php:229
+msgid "Solid"
 msgstr ""
 
-#: admin/views/settings.php:778
-msgid "Show a proportional bar indicating each section's word count."
+#: admin/views/style-editor.php:230
+msgid "Dashed"
 msgstr ""
 
-#: admin/views/settings.php:783
-msgid "Per-section read time"
+#: admin/views/style-editor.php:231
+msgid "Dotted"
 msgstr ""
 
-#: admin/views/settings.php:787
-msgid "Show an estimated read time next to each TOC link."
+#: admin/views/style-editor.php:232
+msgid "Double"
 msgstr ""
 
-#: admin/views/settings.php:792
-msgid "Reading progress fade"
+#: admin/views/style-editor.php:233
+#: admin/views/style-editor.php:261
+msgid "None"
 msgstr ""
 
-#: admin/views/settings.php:796
-msgid "Fade out TOC items as the reader scrolls past each section."
+#: admin/views/style-editor.php:238
+msgid "Shadow"
 msgstr ""
 
-#: admin/views/settings.php:801
-#: src/edit.js:889
-msgid "Emoji reactions"
+#: admin/views/style-editor.php:241
+msgid "Soft"
 msgstr ""
 
-#: admin/views/settings.php:805
-msgid "Let readers react per section (💡 ⭐ 🤔 ✅) — stored in browser localStorage, never on your server."
+#: admin/views/style-editor.php:242
+msgid "Medium"
 msgstr ""
 
-#: admin/views/settings.php:810
-msgid "Academic citations"
+#: admin/views/style-editor.php:250
+msgid "List markers"
 msgstr ""
 
-#: admin/views/settings.php:814
-msgid "Show a § button that copies a formatted citation for each section — built from post meta, no external API."
+#: admin/views/style-editor.php:252
+msgid "Markers"
 msgstr ""
 
-#: admin/views/settings.php:817
-msgid "Citation format:"
+#: admin/views/style-editor.php:254
+msgid "Bullets"
 msgstr ""
 
-#: admin/views/settings.php:825
-#: src/edit.js:935
-msgid "Plain link"
+#: admin/views/style-editor.php:255
+msgid "Numbers (1, 2, 3)"
 msgstr ""
 
-#: admin/views/settings.php:845
-msgid "Study Tools &amp; Export"
+#: admin/views/style-editor.php:267
+msgid "Number shape"
 msgstr ""
 
-#: admin/views/settings.php:849
-msgid "All features are off by default and store data only in the reader's browser — nothing is sent to your server."
+#: admin/views/style-editor.php:269
+msgid "Circle"
 msgstr ""
 
-#: admin/views/settings.php:853
-#: src/edit.js:766
-msgid "Reading progress bar"
+#: admin/views/style-editor.php:270
+msgid "Rounded square"
 msgstr ""
 
-#: admin/views/settings.php:857
-msgid "Show a thin progress bar (0–100 % of headings read) above the TOC list."
+#: admin/views/style-editor.php:271
+msgid "Plain number"
 msgstr ""
 
-#: admin/views/settings.php:862
-#: src/edit.js:778
-msgid "Resume reading bookmark"
+#: admin/views/style-editor.php:274
+msgid "Marker corners"
 msgstr ""
 
-#: admin/views/settings.php:866
-msgid "Bookmark the reader's last-read heading in localStorage and show a ↩ Resume button on return visits."
+#: admin/views/style-editor.php:275
+msgid "Marker size"
 msgstr ""
 
-#: admin/views/settings.php:871
-#: src/edit.js:790
-msgid "Reader note pads"
+#: admin/views/style-editor.php:276
+msgid "Marker"
 msgstr ""
 
-#: admin/views/settings.php:875
-msgid "Add a note button to the right of each heading so readers can jot private notes (localStorage only — no account needed)."
+#: admin/views/style-editor.php:277
+msgid "Marker number"
 msgstr ""
 
-#: admin/views/settings.php:880
-msgid "Export &amp; print toolbar"
+#: admin/views/style-editor.php:282
+msgid "Position and features"
 msgstr ""
 
-#: admin/views/settings.php:884
-msgid "Add Copy / Download .md / Download .doc / Print buttons under the TOC."
+#: admin/views/style-editor.php:283
+msgid "For auto-inserted outlines. A block you add by hand has its own options. The other tabs hold more settings for these."
 msgstr ""
 
-#: admin/views/settings.php:896
-msgid "Focus ring style"
+#: admin/views/style-editor.php:287
+#: src/edit.js:735
+msgid "Off"
 msgstr ""
 
-#: admin/views/settings.php:899
-msgid "Default — 2 px outline"
+#: admin/views/style-editor.php:302
+msgid "Live preview"
 msgstr ""
 
-#: admin/views/settings.php:900
-msgid "Bold — 3 px outline"
+#: admin/views/style-editor.php:304
+msgid "Page to preview"
 msgstr ""
 
-#: admin/views/settings.php:901
-msgid "High contrast — black outline on yellow background"
+#: admin/views/style-editor.php:306
+msgid "Sample article"
 msgstr ""
 
-#: admin/views/settings.php:903
-msgid "Tab to a sample link in the preview to see this ring. It applies on the published outline and does not affect the block editor."
+#: admin/views/style-editor.php:311
+msgid "Screen size"
 msgstr ""
 
-#: admin/views/settings.php:912
-msgid "Outline preview"
+#: admin/views/style-editor.php:312
+msgid "Desktop"
 msgstr ""
 
-#: admin/views/settings.php:913
-msgid "Updates as you change style, colours, and type. Save to publish this look."
+#: admin/views/style-editor.php:313
+msgid "Tablet"
 msgstr ""
 
-#: admin/views/settings.php:915
-msgid "Sample outline. These links show the current design and stay on this page."
+#: admin/views/style-editor.php:314
+msgid "Phone"
 msgstr ""
 
-#: admin/views/settings.php:924
-#: includes/class-tocguide-headings.php:1067
-#: includes/class-tocguide-headings.php:1464
-#: includes/class-tocguide-plugin.php:173
-#: includes/class-tocguide-settings.php:165
-#: src/edit.js:357
-#: src/edit.js:1059
-msgid "Table of Contents"
+#: admin/views/style-editor.php:316
+msgid "Dark page"
 msgstr ""
 
-#: admin/views/settings.php:926
-#: includes/class-tocguide-headings.php:1293
-#: src/edit.js:1071
-msgid "Focus"
+#: admin/views/style-editor.php:317
+msgid "Show saved look"
 msgstr ""
 
-#: admin/views/settings.php:933
-msgid "Getting started"
-msgstr ""
-
-#: admin/views/settings.php:939
-msgid "How the styles differ"
-msgstr ""
-
-#: admin/views/settings.php:945
-msgid "Colours, type, and spacing"
-msgstr ""
-
-#: admin/views/settings.php:954
-msgid "Save settings"
-msgstr ""
-
-#: includes/class-tocguide-admin.php:98
-msgid "Outline preview updated."
+#: admin/views/style-preview.php:36
+msgid "A raised bed is a good first garden. The soil warms up early, the weeds stay manageable, and you can build one in a weekend."
 msgstr ""
 
 #: includes/class-tocguide-admin.php:100
-msgid "Use px, rem, or em. A whole number is saved as pixels. A small decimal is saved as rem."
-msgstr ""
-
-#: includes/class-tocguide-admin.php:101
-msgid "Use one to four lengths, such as 1rem or 12px 16px. A whole number is saved as pixels."
+msgid "Outline preview updated."
 msgstr ""
 
 #: includes/class-tocguide-admin.php:102
-msgid "Use a length such as -0.02em. A number without a unit is saved as em."
+msgid "Use px, rem, or em. A whole number is saved as pixels. A small decimal is saved as rem."
 msgstr ""
 
 #: includes/class-tocguide-admin.php:103
+msgid "Use one to four lengths, such as 1rem or 12px 16px. A whole number is saved as pixels."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:104
+msgid "Use a length such as -0.02em. A number without a unit is saved as em."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:105
 msgid "Use a unitless number, such as 1.6."
 msgstr ""
 
-#: includes/class-tocguide-admin.php:120
-msgid "Using the block"
+#: includes/class-tocguide-admin.php:121
+msgid "Text contrast (4.5 passes WCAG AA):"
 msgstr ""
 
-#: includes/class-tocguide-admin.php:121
-msgid "Edit a post, click the inserter, and search for “Table of Contents”. The outline is built from Heading blocks in that post."
+#: includes/class-tocguide-admin.php:124
+msgid "Current section"
+msgstr ""
+
+#: includes/class-tocguide-admin.php:125
+msgid "Numbers"
+msgstr ""
+
+#: includes/class-tocguide-admin.php:126
+msgid "pass"
 msgstr ""
 
 #: includes/class-tocguide-admin.php:127
-msgid "Auto-generate"
+msgid "too low"
 msgstr ""
 
-#: includes/class-tocguide-admin.php:128
-msgid "Settings → TOCguide can print the Table of Contents block at the top of content or after the first heading. Customize title, heading levels, style, and layout there. Manual blocks and the [tocguide] shortcode still skip auto-generate so you never get two outlines."
+#: includes/class-tocguide-admin.php:129
+msgid "Unsaved changes. Choose Save settings to publish them."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:130
+msgid "Everything here is saved."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:131
+msgid "Showing the saved look."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:132
+msgid "This page could not be previewed. Choose Sample article instead."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:133
+msgid "No outline shows here. The page may have too few headings at the chosen levels."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:134
+msgid "This page has its own Table of Contents block or shortcode. It keeps that outline’s preset and features, and takes colors, type, and spacing from here."
 msgstr ""
 
 #: includes/class-tocguide-admin.php:135
+msgid "This preset draws no box border. Choose Solid color or Gradient to add one."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:136
+msgid "The Fixed left panel follows Box corners after you choose Solid color or Gradient."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:152
+msgid "Using the block"
+msgstr ""
+
+#: includes/class-tocguide-admin.php:153
+msgid "Edit a post, click the inserter, and search for “Table of Contents”. The outline is built from Heading blocks in that post."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:159
+msgid "Auto-generate"
+msgstr ""
+
+#: includes/class-tocguide-admin.php:160
+msgid "Settings → TOCguide can print the Table of Contents block at the top of content or after the first heading. Customize title, heading levels, style, and layout there. Manual blocks and the [tocguide] shortcode still skip auto-generate so you never get two outlines."
+msgstr ""
+
+#: includes/class-tocguide-admin.php:167
 msgid "prints the same outline in classic content, widgets, or a theme template. The Gutenberg block is the primary placement method."
 msgstr ""
 
-#: includes/class-tocguide-admin.php:139
-#: includes/class-tocguide-plugin.php:494
+#: includes/class-tocguide-admin.php:171
+#: includes/class-tocguide-plugin.php:500
 msgid "Support"
 msgstr ""
 
-#: includes/class-tocguide-admin.php:140
+#: includes/class-tocguide-admin.php:172
 msgid "GitHub issues"
 msgstr ""
 
-#: includes/class-tocguide-admin.php:141
+#: includes/class-tocguide-admin.php:173
 msgid "Online docs"
 msgstr ""
 
-#: includes/class-tocguide-admin.php:185
+#: includes/class-tocguide-admin.php:217
 msgid "TOCguide is ready."
 msgstr ""
 
-#: includes/class-tocguide-admin.php:186
+#: includes/class-tocguide-admin.php:218
 msgid "Add the Table of Contents block to a post, or auto-generate it under Settings → TOCguide. The [tocguide] shortcode still works in classic content."
 msgstr ""
 
-#: includes/class-tocguide-admin.php:187
+#: includes/class-tocguide-admin.php:219
 msgid "Open settings"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:835
+#: includes/class-tocguide-headings.php:888
 msgid "min"
 msgstr ""
 
 #. translators: %s = heading text
-#: includes/class-tocguide-headings.php:845
+#: includes/class-tocguide-headings.php:898
 #, php-format
 msgid "My note for: %s"
 msgstr ""
 
 #. translators: %s = heading text
-#: includes/class-tocguide-headings.php:853
+#: includes/class-tocguide-headings.php:906
 #, php-format
 msgid "Author's note for: %s"
 msgstr ""
 
 #. translators: %s = heading text
-#: includes/class-tocguide-headings.php:859
+#: includes/class-tocguide-headings.php:912
 #, php-format
 msgid "Copy citation for: %s"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:896
+#: includes/class-tocguide-headings.php:949
 msgid "Your notes for this section…"
 msgstr ""
 
 #. translators: %s = heading text
-#: includes/class-tocguide-headings.php:897
+#: includes/class-tocguide-headings.php:950
 #, php-format
 msgid "Notes for: %s"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:905
+#: includes/class-tocguide-headings.php:958
 msgid "Insightful"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:906
+#: includes/class-tocguide-headings.php:959
 msgid "Saved"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:907
+#: includes/class-tocguide-headings.php:960
 msgid "Unclear"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:908
+#: includes/class-tocguide-headings.php:961
 msgid "Got it"
 msgstr ""
 
 #. translators: %s = heading text
-#: includes/class-tocguide-headings.php:912
+#: includes/class-tocguide-headings.php:965
 #, php-format
 msgid "React to: %s"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1291
+#: includes/class-tocguide-headings.php:1355
 msgid "Focus: show only the post"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1291
+#: includes/class-tocguide-headings.php:1355
 msgid "Show page"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1299
+#: includes/class-tocguide-headings.php:1363
 msgid "Toggle table of contents"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1304
+#: includes/class-tocguide-headings.php:1368
 msgid "Close table of contents"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1311
+#: includes/class-tocguide-headings.php:1375
 msgid "Show outline"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1333
+#: includes/class-tocguide-headings.php:1397
 #, php-format
 msgid "~%d min total"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1339
+#: includes/class-tocguide-headings.php:1403
 msgid "Resume"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1350
-#: src/edit.js:877
+#: includes/class-tocguide-headings.php:1414
+#: src/edit.js:926
 msgid "Reading progress"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1371
+#: includes/class-tocguide-headings.php:1435
 msgid "Export table of contents"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1375
+#: includes/class-tocguide-headings.php:1439
 msgid "Copy outline as Markdown"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1377
+#: includes/class-tocguide-headings.php:1441
 msgid "Copy"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1381
+#: includes/class-tocguide-headings.php:1445
 msgid "Download outline as .md file"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1383
+#: includes/class-tocguide-headings.php:1447
 msgid ".md"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1387
+#: includes/class-tocguide-headings.php:1451
 msgid "Download outline as .doc file"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1389
+#: includes/class-tocguide-headings.php:1453
 msgid ".doc"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1393
+#: includes/class-tocguide-headings.php:1457
 msgid "Print table of contents"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1395
+#: includes/class-tocguide-headings.php:1459
 msgid "Print"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1422
+#: includes/class-tocguide-headings.php:1486
 msgid "Bring the rest back"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1425
+#: includes/class-tocguide-headings.php:1489
 msgid "has a note"
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1428
+#: includes/class-tocguide-headings.php:1492
 msgid "Citation copied."
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1431
+#: includes/class-tocguide-headings.php:1495
 msgid "Outline copied as Markdown."
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1432
+#: includes/class-tocguide-headings.php:1496
 msgid "Outline downloaded."
 msgstr ""
 
-#: includes/class-tocguide-headings.php:1435
+#: includes/class-tocguide-headings.php:1499
 msgid "Copying failed. Your browser blocked it."
 msgstr ""
 
-#: includes/class-tocguide-plugin.php:477
+#: includes/class-tocguide-plugin.php:483
 msgid "Docs & Support"
 msgstr ""
 
-#: includes/class-tocguide-plugin.php:493
+#: includes/class-tocguide-plugin.php:499
 msgid "Documentation"
 msgstr ""
 
-#: src/edit.js:368
+#: includes/class-tocguide-preview.php:50
+msgid "This preview has expired. Reload the settings page."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:128
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:149
+msgid "How to build your first raised garden bed"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:180
+msgid "Pick the right spot"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:180
+msgid "Most vegetables want at least six hours of direct sun a day. Walk the yard in the morning, at noon, and in late afternoon, and note where the shade falls each time. Stay close to a hose."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:181
+msgid "Build the frame"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:181
+msgid "A bed four feet wide lets you reach the middle from either side without stepping on the soil. Length is up to you, though eight feet matches a standard board and saves a cut."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:182
+msgid "Choose your lumber"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:182
+msgid "Cedar lasts for years without treatment. Pine costs less and will need replacing sooner. Either works for a first bed, so buy what fits the budget."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:183
+msgid "Level the ground"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:183
+msgid "Set the frame in place and check it with a level on all four sides. Dig out the high side instead of propping up the low one, or soil will wash out after the first hard rain."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:184
+msgid "Fill it with good soil"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:184
+msgid "Mix topsoil and compost, roughly two parts to one. Fill to an inch below the rim so water soaks in instead of running off. Expect the level to drop over the first month."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:185
+msgid "Plan what to plant"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:185
+msgid "Group plants by the weather they like. Cool crops go in first and make room for warm ones later, so one bed can feed you twice in a season."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:186
+msgid "Cool-season crops"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:186
+msgid "Lettuce, peas, spinach, and radishes can go in weeks before the last frost. They bolt once the days turn hot."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:187
+msgid "Warm-season crops"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:187
+msgid "Tomatoes, peppers, and beans wait until nights stay mild. Give tomatoes a stake on planting day so you never have to push one through the roots."
+msgstr ""
+
+#: includes/class-tocguide-preview.php:188
+msgid "Water and weed"
+msgstr ""
+
+#: includes/class-tocguide-preview.php:188
+msgid "Water deeply two or three times a week instead of a little every day. Pull weeds while they are small. Ten minutes on a Saturday morning is usually enough for one bed."
+msgstr ""
+
+#: src/edit.js:377
 msgid "Bulleted list"
 msgstr ""
 
-#: src/edit.js:390
+#: src/edit.js:399
 msgid "Include H1 headings"
 msgstr ""
 
-#: src/edit.js:395
+#: src/edit.js:404
 msgid "Most themes already print the post title as H1. Only enable this if headings inside the content use H1."
 msgstr ""
 
-#: src/edit.js:402
+#: src/edit.js:411
 msgid "Include H2 headings"
 msgstr ""
 
-#: src/edit.js:410
+#: src/edit.js:419
 msgid "Include H3 headings"
 msgstr ""
 
-#: src/edit.js:418
+#: src/edit.js:427
 msgid "Include H4 headings"
 msgstr ""
 
-#: src/edit.js:426
+#: src/edit.js:435
 msgid "Include H5 headings"
 msgstr ""
 
-#: src/edit.js:434
+#: src/edit.js:443
 msgid "Include H6 headings"
 msgstr ""
 
-#: src/edit.js:447
+#: src/edit.js:456
 msgid "Show title"
 msgstr ""
 
-#: src/edit.js:452
+#: src/edit.js:461
 msgid "The title still appears in the editor so you can edit the accessible name."
 msgstr ""
 
-#: src/edit.js:474
+#: src/edit.js:483
 msgid "Use a heading if this outline should appear in the document outline. Prefer a paragraph when the post already has a nearby heading."
 msgstr ""
 
-#: src/edit.js:481
+#: src/edit.js:490
 msgid "List & layout"
 msgstr ""
 
-#: src/edit.js:487
+#: src/edit.js:496
 msgid "Theme styles"
 msgstr ""
 
-#: src/edit.js:491
+#: src/edit.js:500
 msgid "Use the site setting"
 msgstr ""
 
-#: src/edit.js:499
+#: src/edit.js:504
+msgid "Exclude theme styles"
+msgstr ""
+
+#: src/edit.js:508
 msgid "Inherit theme list styles"
 msgstr ""
 
-#: src/edit.js:509
-msgid "Exclude theme styles removes the theme’s list numbers, including a stray “0.”, and uses TOCguide badges instead. Fonts, colours, and shadow are set under Settings → TOCguide → Design."
+#: src/edit.js:518
+msgid "Exclude theme styles removes the theme’s list numbers, including a stray “0.”, and uses TOCguide badges instead. Fonts, colours, and shadow are set under Settings → TOCguide → Style editor."
 msgstr ""
 
-#: src/edit.js:543
+#: src/edit.js:580
 msgid "Hide bullets and numbers"
 msgstr ""
 
-#: src/edit.js:550
+#: src/edit.js:587
 msgid "Nested numbering still prints 1.1-style counters."
 msgstr ""
 
-#: src/edit.js:559
-msgid "Two columns"
-msgstr ""
-
-#: src/edit.js:564
+#: src/edit.js:601
 msgid "Top-level items sit side by side. Stacks on small screens."
 msgstr ""
 
-#: src/edit.js:596
+#: src/edit.js:633
 msgid "0 is unlimited. A max height makes long outlines scroll — useful with sticky."
 msgstr ""
 
-#: src/edit.js:613
+#: src/edit.js:650
 msgid "Keeps the outline in view in a sidebar or wide column."
 msgstr ""
 
-#: src/edit.js:625
+#: src/edit.js:662
 msgid "On a single post or page, wide screens keep this outline on the left of the main content. The rest of the page stays put. Archives and small screens leave it with the content."
 msgstr ""
 
-#: src/edit.js:641
+#: src/edit.js:678
 msgid "Start collapsed"
 msgstr ""
 
-#: src/edit.js:650
-msgid "Close button"
-msgstr ""
-
-#: src/edit.js:655
+#: src/edit.js:692
 msgid "Readers can hide the outline. Show outline brings it back for that visit."
 msgstr ""
 
-#: src/edit.js:662
+#: src/edit.js:699
 msgid "Focused reading"
 msgstr ""
 
-#: src/edit.js:667
+#: src/edit.js:704
 msgid "Adds a Focus control. Turning it on clears chrome so the post copy sits on a plain sheet. Click Show page or press Escape to bring the rest of the page back."
 msgstr ""
 
-#: src/edit.js:674
+#: src/edit.js:711
 msgid "Highlight the section in view"
 msgstr ""
 
-#: src/edit.js:690
+#: src/edit.js:727
 msgid "Use site setting"
 msgstr ""
 
-#: src/edit.js:694
+#: src/edit.js:731
 msgid "On"
 msgstr ""
 
-#: src/edit.js:698
-msgid "Off"
-msgstr ""
-
-#: src/edit.js:709
+#: src/edit.js:746
 msgid "Minimum headings override"
 msgstr ""
 
-#: src/edit.js:716
+#: src/edit.js:753
 msgid "Use −1 to inherit Settings → TOCguide. Hide this block when the post has fewer matching headings."
 msgstr ""
 
-#: src/edit.js:724
+#: src/edit.js:761
 msgid "Scroll offset override (px)"
 msgstr ""
 
-#: src/edit.js:734
+#: src/edit.js:771
 msgid "Use −1 to inherit the site-wide offset from Settings → TOCguide."
 msgstr ""
 
-#: src/edit.js:741
+#: src/edit.js:778
 msgid "Export / print bar"
 msgstr ""
 
-#: src/edit.js:746
+#: src/edit.js:783
 msgid "Adds Copy, Download (.md), Download (.doc), and Print buttons below the outline. Useful for writers and researchers."
 msgstr ""
 
-#: src/edit.js:755
+#: src/edit.js:792
 msgid "Study Tools"
 msgstr ""
 
-#: src/edit.js:759
+#: src/edit.js:796
 msgid "Reader-facing tools — stored locally in each visitor's browser. No account or server calls required."
 msgstr ""
 
-#: src/edit.js:771
+#: src/edit.js:808
 msgid "A thin bar shows readers how far through the article they are (0–100 %)."
 msgstr ""
 
-#: src/edit.js:783
+#: src/edit.js:820
 msgid "Remembers the reader's last position. A \"Resume\" button appears on their next visit to jump back."
 msgstr ""
 
-#: src/edit.js:795
+#: src/edit.js:832
 msgid "Readers can jot personal notes per section (📝). Notes are saved privately in their browser — great for research and study."
 msgstr ""
 
-#: src/edit.js:814
+#: src/edit.js:851
 msgid "Show the opening sentence of each section in a floating tooltip when hovering over its TOC link. Works on its own — no need to enable the full Reading Guide."
 msgstr ""
 
-#: src/edit.js:821
-msgid "Full Reading Guide"
-msgstr ""
-
-#: src/edit.js:826
-msgid "Adds inline section previews, read-time estimates, density bars, reading progress, reactions, and per-section citations."
-msgstr ""
-
-#: src/edit.js:835
-msgid "Section previews"
-msgstr ""
-
-#: src/edit.js:840
-msgid "Show the opening sentence of each section beneath its TOC link."
-msgstr ""
-
-#: src/edit.js:847
-msgid "Section length bars"
-msgstr ""
-
-#: src/edit.js:855
-msgid "Thin bar showing relative word count — readers see which sections are short vs long at a glance."
-msgstr ""
-
-#: src/edit.js:862
-msgid "Read-time estimates"
+#: src/edit.js:863
+msgid "Show an estimate such as ~3 min beside each link on the published page."
 msgstr ""
 
 #: src/edit.js:870
+msgid "Full Reading Guide"
+msgstr ""
+
+#: src/edit.js:875
+msgid "Adds inline section previews, read-time estimates, density bars, reading progress, reactions, and per-section citations."
+msgstr ""
+
+#: src/edit.js:884
+msgid "Section previews"
+msgstr ""
+
+#: src/edit.js:889
+msgid "Show the opening sentence of each section beneath its TOC link."
+msgstr ""
+
+#: src/edit.js:896
+msgid "Section length bars"
+msgstr ""
+
+#: src/edit.js:904
+msgid "Thin bar showing relative word count — readers see which sections are short vs long at a glance."
+msgstr ""
+
+#: src/edit.js:911
+msgid "Read-time estimates"
+msgstr ""
+
+#: src/edit.js:919
 msgid "Show ~N min alongside each section link."
 msgstr ""
 
-#: src/edit.js:882
+#: src/edit.js:931
 msgid "Fade sections as the reader scrolls past them."
 msgstr ""
 
-#: src/edit.js:894
+#: src/edit.js:943
 msgid "Readers react per section (💡 ⭐ 🤔 ✅). Stored in their browser — no account needed."
 msgstr ""
 
-#: src/edit.js:901
+#: src/edit.js:950
 msgid "Per-section citations"
 msgstr ""
 
-#: src/edit.js:909
+#: src/edit.js:958
 msgid "One-click copy of a formatted academic citation (APA, MLA, Chicago, etc.) for any section. Perfect for research content."
 msgstr ""
 
-#: src/edit.js:918
+#: src/edit.js:967
 msgid "Citation format"
 msgstr ""
 
-#: src/edit.js:955
+#: src/edit.js:1004
 msgid "Section Planner"
 msgstr ""
 
-#: src/edit.js:959
+#: src/edit.js:1008
 msgid "Track writing status per section and add reader-facing teasers (shown in Reading Guide mode)."
 msgstr ""
 
-#: src/edit.js:966
+#: src/edit.js:1015
 msgid "Add Heading blocks to this post and they will appear here."
 msgstr ""
 
-#: src/edit.js:984
+#: src/edit.js:1033
 msgid "— No status —"
 msgstr ""
 
-#: src/edit.js:991
+#: src/edit.js:1040
 msgid "✏️ Draft"
 msgstr ""
 
-#: src/edit.js:995
+#: src/edit.js:1044
 msgid "🔄 In progress"
 msgstr ""
 
-#: src/edit.js:1002
+#: src/edit.js:1051
 msgid "✅ Done"
 msgstr ""
 
 #. translators: %s: heading text.
-#: src/edit.js:1021
+#: src/edit.js:1070
 #, js-format
 msgid "Reader teaser for “%s” (optional)"
 msgstr ""
 
-#: src/edit.js:1039
+#: src/edit.js:1088
 msgid "Teaser or hook for this section…"
 msgstr ""
 
-#: src/edit.js:1095
+#: src/edit.js:1144
 msgid "Add Heading blocks to this post and they will appear here. Headings with the class no-toc are skipped."
 msgstr ""
 
