@@ -89,6 +89,9 @@ Every error found in the plugin or its docs since 1.6.15, and what was done abou
 - Heading ids are added to the finished content (`the_content`, priority 999) instead of block by block. `TOCguide_Headings::add_heading_ids()` is removed.
 - Requires WordPress 6.6 or newer. The editor script never loaded on 6.4 or 6.5, so the block was missing there.
 - On WordPress 6.6 to 6.8 with a classic theme, an outline printed by a theme template gets its stylesheet in the footer. To keep it in the head, enqueue `tocguide-table-of-contents-style` on `wp_enqueue_scripts` at a priority above 20.
+- New TOCguide logo in the block inserter and on the settings screen, with colors to match.
+- The shortcode list under Settings → TOCguide → Docs & Support is a table you can scan.
+- Redesigned the README, docs, and support pages. The docs site serves its own fonts.
 
 ### Development
 - Jest tests cover the page and editor scripts.

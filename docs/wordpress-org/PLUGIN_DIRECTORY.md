@@ -62,3 +62,24 @@ Would require: one block, almost no PHP, **no Settings screens**, no ads, no acc
 ## Contact
 
 Plugins team: `plugins@wordpress.org` (they aim to reply within 7 business days). Security reports go there too; no public issues for vulns (see `SECURITY.md`).
+
+## How TOCguide meets the guidelines
+
+| Guideline | How TOCguide handles it |
+| --- | --- |
+| **1 GPL** | Entire zip is GPLv2 or later (`LICENSE` / `license.txt`). |
+| **4 Human-readable** | Unminified `src/` ships; `npm run build` is documented. |
+| **5 No trialware** | Full feature set in this free plugin. |
+| **7 No tracking** | No analytics, no phone-home, no accounts. See [`PRIVACY.md`](PRIVACY.md). |
+| **8 No remote code** | No CDN JS/CSS in the plugin. Assets enqueued from `build/`. |
+| **10 No forced credits** | No front-end “powered by” link. |
+| **11 Admin** | Settings under **Settings → TOCguide**. Welcome notice is dismissible. |
+| **12 Readme** | Five tags. Copy is for humans, not keyword stuffing. |
+| **13 Core libraries** | No bundled jQuery. Gutenberg packages via `wp-scripts`. |
+| **17 Trademarks** | Independent name **TOCguide** / slug **`tocguide`**. |
+
+**Third-party services:** none.
+
+**Capabilities:** settings require `manage_options`. Dismissing the welcome notice uses a nonce (`tocguide_dismiss_welcome`).
+
+**Uninstall:** `uninstall.php` runs on delete, not on deactivate. Options are removed only if the owner opted in.

@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Brand typography: no serif
 
-TOCguide branding is **bold sans-serif only**. Never introduce a serif typeface.
+TOCguide branding follows the matthummel.com design system and is **sans-serif only**. Never introduce a serif typeface.
 
 ## Never use
 
@@ -15,10 +15,17 @@ TOCguide branding is **bold sans-serif only**. Never introduce a serif typeface.
 
 ## Do use
 
-- Marketing / GitHub Pages (`docs/*.html`): **Outfit** at 600 (body), 700 (UI), 800 (headings). Stack: `Outfit, "Segoe UI", system-ui, sans-serif`
-- SVG wordmarks and mockups: system UI sans (`-apple-system`, `"Segoe UI"`, `sans-serif`) at 600–800
+- Marketing / GitHub Pages (`docs/*.html`): **Inter** 800–900 for headings, **IBM Plex Sans** 400–600 for body, **IBM Plex Mono** 500 for labels and code. Self-hosted in `docs/assets/fonts`; never load them from a CDN. Tokens live in `docs/assets/site.css`
+- SVG logo, banner, and README art: Inter and IBM Plex converted to outlines, so they render the same everywhere
 - Admin chrome (`admin/css/admin.css`): inherit wp-admin sans; brand `h1` at `font-weight: 800`
 - Monospace is allowed for code, slugs, and CLI (e.g. `ui-monospace`, `Menlo`)
+
+## Logo and color
+
+- Mark: a navy T whose stem runs to a blue "you are here" dot, on a lime-to-cyan tile (`#a3e635` to `#22d3ee`)
+- Wordmark: `TOCguide` in Inter 900, green-to-blue (`#15803d` to `#1d5fd6`) on light, white on navy
+- Accent `#1d5fd6`, links and focus `#1650b8`, navy `#0f2a52`, line `#bcc8dc`. Never use lime or cyan for text on white
+- wp-admin keeps native controls and uses the accent colors only
 
 ## Front-end TOC block
 
@@ -26,4 +33,4 @@ Do **not** inject a branded font on the published Table of Contents (`src/style.
 
 ## If you add a new surface
 
-Default to a geometric sans at 600–800. If a design draft uses serif, convert it to sans before shipping.
+Use Inter for headings and IBM Plex Sans for body. If a design draft uses serif, convert it to sans before shipping.

@@ -127,7 +127,7 @@ msgid "Compatibility"
 msgstr ""
 
 #: admin/views/settings.php:68
-msgid "TOCguide works with every major theme, SEO plugin, and multilingual plugin. It inherits your theme's fonts and colors, makes zero remote calls, and loads no third-party assets."
+msgid "TOCguide is built to work alongside your theme, SEO plugin, and page builder. Exclude theme styles (on by default) keeps list numbers and fonts independent of the theme. It makes no remote calls and loads no third-party assets."
 msgstr ""
 
 #: admin/views/settings.php:71
@@ -175,7 +175,7 @@ msgid "Astra, Kadence, GeneratePress, Blocksy"
 msgstr ""
 
 #: admin/views/settings.php:91
-msgid "Any theme - inherits your colors &amp; fonts"
+msgid "Any theme - keep its styles or exclude them"
 msgstr ""
 
 #: admin/views/settings.php:95

@@ -4,71 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOCguide support</title>
-<meta name="description" content="Support policy, bug reports, and security contact for the TOCguide WordPress plugin.">
+<meta name="description" content="Fix common TOCguide problems, report a bug, or ask a question. See what to include and what support covers.">
 <link rel="canonical" href="https://matthummel-pa.github.io/tocguide/support.html">
 <meta property="og:title" content="TOCguide support">
-<meta property="og:description" content="How to get help, what we cover, and how to report a security issue.">
+<meta property="og:description" content="Fix common TOCguide problems, report a bug, or ask a question. See what to include and what support covers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthummel-pa.github.io/tocguide/support.html">
 <meta property="og:image" content="https://matthummel-pa.github.io/tocguide/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--paper:#f3eee4;--ink:#1c1915;--muted:#5c564c;--moss:#275c3e;--line:rgba(28,25,21,.12);--card:#fffaf3;--sans:Outfit,"Segoe UI",system-ui,sans-serif}
-  body{margin:0;background:var(--paper);color:var(--ink);font:600 18px/1.6 var(--sans)}
-  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 64px}
-  a{color:var(--moss)}
-  h1,h2{font-family:var(--sans);letter-spacing:-.03em;font-weight:800}
-  h1{font-size:42px}
-  h2{font-size:26px;margin-top:32px}
-  .kicker{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--moss);font-family:var(--sans);font-weight:700}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:16px 0}
-  footer{padding:36px 0 0;color:var(--muted);font-size:15px;border-top:1px solid var(--line);margin-top:48px}
-</style>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="assets/tocguide-mark.svg">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <p><a href="index.html">← TOCguide home</a> · <a href="documentation.html">Documentation</a></p>
-  <p class="kicker">Support policy</p>
-  <h1>We answer the plugin, not the whole site.</h1>
-  <p>TOCguide is an independent plugin by Matt Hummel (slug <code>tocguide</code>). It is not affiliated with any other company or plugin. Support is in English. The canonical channel is GitHub. Envato buyers also use the item support tab during their support window.</p>
-
-  <div class="card">
-    <p><strong>Bugs &amp; features</strong><br>
-    <a href="https://github.com/matthummel-pa/tocguide/issues">github.com/matthummel-pa/tocguide/issues</a></p>
-    <p><strong>Docs</strong><br>
-    <a href="documentation.html">documentation.html</a> · in wp-admin: Settings → TOCguide → Docs &amp; Support</p>
-    <p><strong>Security</strong><br>
-    Do not file a public issue. Email <a href="mailto:matt@matthummel.com">matt@matthummel.com</a> — see <a href="https://github.com/matthummel-pa/tocguide/blob/main/SECURITY.md">SECURITY.md</a>.</p>
-  </div>
-
-  <h2>Include in a bug report</h2>
-  <ul>
-    <li>WordPress, PHP, and TOCguide versions</li>
-    <li>Theme name</li>
-    <li>Block, shortcode, or auto-insert</li>
-    <li>Steps and a screenshot if the outline is wrong</li>
-  </ul>
-
-  <h2>Covered</h2>
-  <p>TOC generation, anchors, auto-insert, shortcode, settings, compatibility with the advertised WordPress version.</p>
-
-  <h2>Not covered</h2>
-  <p>Custom theme CSS beyond documented classes, general WordPress admin, hosting, or same-day SLAs. We will still try to name a conflicting plugin when <code>the_content</code> is rewritten.</p>
-
-  <h2>Privacy</h2>
-  <p>TOCguide does not collect personal data, set marketing cookies, or call remote APIs. Optional JSON-LD is printed in page HTML only if you enable it. Full note: <a href="https://github.com/matthummel-pa/tocguide/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
-</div>
-<footer>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
   <div class="wrap">
-    © 2026 <a href="https://matthummel.com">Matt Hummel</a> ·
-    <a href="index.html">Home</a> ·
-    <a href="documentation.html">Docs</a> ·
-    <a href="mailto:matt@matthummel.com">matt@matthummel.com</a> ·
-    GPLv2 or later
+    <a class="brand" href="index.html"><img src="assets/tocguide-logo.svg" alt="TOCguide home" width="149" height="34"></a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html">Overview</a><a href="documentation.html">Docs</a><a href="support.html" aria-current="page">Support</a><a href="https://github.com/matthummel-pa/tocguide">GitHub</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow">Support</p>
+  <h1><span class="grad">Get help with TOCguide</span></h1>
+  <p class="lede">Most problems have a quick fix below. If yours does not, send a report and include the details listed on this page.</p>
+</div></div>
+
+<section class="band" id="fixes"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Try this first</p><h2>Common fixes</h2></div>
+  <div class="faq">
+<details><summary>The outline is empty or missing</summary><p>Use real Heading blocks, not bold paragraphs. Check that their levels are turned on in the block sidebar. The outline also stays hidden on posts with fewer headings than your minimum, which is 2 by default.</p></details>
+<details><summary>Links do not jump to the heading</summary><p>Save the post and clear your cache. If you use a page builder, make sure the page uses the <code>[tocguide]</code> shortcode so the anchors can be added.</p></details>
+<details><summary>My sticky header covers the heading after a jump</summary><p>Raise <strong>Settings → TOCguide → Reading → Scroll offset</strong>. The default is 96px.</p></details>
+<details><summary>Auto-insert skips a post</summary><p>Check that its post type is selected. Posts that already have the block or shortcode are skipped on purpose.</p></details>
+<details><summary>Fixed left stays inside the post</summary><p>It needs a single post or page on a screen at least 1100px wide. Archives and smaller screens keep the outline in the post.</p></details>
+<details><summary>The outline does not match my theme</summary><p>Turn off <strong>Exclude theme styles</strong> on the Design tab to use your theme’s font and list styles. You can also set colors and type there.</p></details>
+<details><summary>The block disappeared after updating from an old version</summary><p>Versions before 1.5.0 used different names. Insert the block again and save your settings once.</p></details>
+</div>
+  <p style="margin-top:24px">The <a href="documentation.html">documentation</a> covers every setting.</p>
+</div></section>
+
+<section class="band alt" id="contact"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Contact</p><h2>Send it to the right place</h2></div>
+  <div class="cards">
+    <article class="card key"><h3>Bugs and ideas</h3><p>Open an issue on GitHub. You can see what is already reported and follow the fix.</p><a class="btn btn-cta" href="https://github.com/matthummel-pa/tocguide/issues/new/choose">Open an issue</a></article>
+    <article class="card"><h3>Questions</h3><p>Ask in the WordPress.org forum. The answer will be there for the next person too.</p><a class="btn" href="https://wordpress.org/support/plugin/tocguide/">Go to the forum</a></article>
+    <article class="card"><h3>Security problems</h3><p>Please do not post these in public. Email <a href="mailto:matt@matthummel.com">matt@matthummel.com</a> and read the <a href="https://github.com/matthummel-pa/tocguide/blob/main/SECURITY.md">security policy</a>.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="report"><div class="wrap"><div class="split">
+  <div><p class="eyebrow">Reports</p><h2>What to include</h2><p>These details usually save a round of questions. You can copy the list and fill it in.</p></div>
+  <pre tabindex="0"><code>TOCguide version:
+WordPress version:
+PHP version:
+Theme:
+Block, shortcode, or auto-insert:
+Page builder, if any:
+
+What I did:
+What I expected:
+What happened:</code></pre>
+</div></div></section>
+
+<section class="band alt" id="policy"><div class="wrap">
+  <div class="band-head"><p class="eyebrow">Policy</p><h2>What support covers</h2><p>Support is in English. There is no guaranteed reply time.</p></div>
+  <div class="cards two">
+    <article class="card"><h3>Covered</h3><ul class="checks"><li>Problems with the outline, links, and anchors</li><li>Auto-insert, the shortcode, and settings</li><li>Compatibility with the WordPress version we list as tested</li><li>How a setting is meant to work</li></ul></article>
+    <article class="card"><h3>Not covered</h3><ul class="checks no"><li>Custom theme CSS beyond the <code>.tocguide</code> classes</li><li>Hosting, migrations, and general WordPress help</li><li>Fixing another plugin, though we will try to name the conflict</li></ul></article>
+  </div>
+  <p style="margin:28px 0 0">CodeCanyon buyers can also use the item’s support tab during their support window.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="wordmark" href="https://matthummel.com"><span class="grad">MATT HUMMEL</span></a>
+      <p>TOCguide is free software, GPLv2 or later. © 2026 Matt Hummel</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="documentation.html">Documentation</a>
+      <a href="support.html">Support</a>
+      <a href="https://wordpress.org/plugins/tocguide/">WordPress.org</a>
+      <a href="https://github.com/matthummel-pa/tocguide/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/matthummel-pa/tocguide/blob/main/PRIVACY.md">Privacy</a>
+    </nav>
   </div>
 </footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

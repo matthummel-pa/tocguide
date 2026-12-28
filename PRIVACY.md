@@ -20,6 +20,6 @@ When an author enables study tools, the following keys may be written to `localS
 
 ## Third-party services
 
-None. Guideline 7: no tracking or external contact. The GitHub Pages marketing site (`docs/*.html`) may load the Outfit font from Google Fonts; that is **not** part of the plugin zip and is not loaded on WordPress sites that install TOCguide.
+None. Guideline 7: no tracking or external contact. The docs site (`docs/*.html`) serves its own fonts and loads nothing from a font CDN.
 
 Security reports: see [SECURITY.md](SECURITY.md) or email **matt@matthummel.com**.
