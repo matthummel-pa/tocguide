@@ -372,6 +372,7 @@
 				const on = other === tab;
 				other.classList.toggle( 'is-active', on );
 				other.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				other.tabIndex = on ? 0 : -1;
 			} );
 			document
 				.querySelectorAll( '[id^="tocguide-section-"]' )
@@ -403,12 +404,19 @@
 			}
 		};
 
+		// One Tab stop for the row; the arrow keys move inside it.
 		tabs.forEach( function ( tab, index ) {
+			tab.tabIndex = tab.classList.contains( 'is-active' ) ? 0 : -1;
 			tab.addEventListener( 'click', function ( event ) {
 				event.preventDefault();
 				show( tab );
 			} );
 			tab.addEventListener( 'keydown', function ( event ) {
+				if ( ' ' === event.key ) {
+					event.preventDefault();
+					show( tab );
+					return;
+				}
 				if (
 					'ArrowRight' !== event.key &&
 					'ArrowLeft' !== event.key &&
