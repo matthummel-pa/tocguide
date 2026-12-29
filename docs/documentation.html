@@ -37,7 +37,6 @@
 <li><a href="#settings">Site settings</a><ul><li><a href="#auto-insert">Auto-insert</a></li><li><a href="#design">Style editor</a></li></ul></li>
 <li><a href="#shortcode">Shortcode</a></li>
 <li><a href="#compatibility">Compatibility</a><ul><li><a href="#seo-plugins">SEO plugins</a></li><li><a href="#themes">Themes</a></li><li><a href="#page-builders">Page builders</a></li><li><a href="#multilingual">Translation</a></li></ul></li>
-<li><a href="#dev-build">Build from source</a></li>
 <li><a href="#dev-filters">PHP filter</a></li>
 <li><a href="#privacy">Privacy</a></li>
 </ul></details></nav>
@@ -246,14 +245,6 @@
 </tbody></table></div>
 <h3 id="multilingual">Translation</h3>
 <p>All plugin text uses the <code>tocguide</code> text domain, and a template is in <code>languages/tocguide.pot</code>. The outline itself uses the headings in your post, in whatever language they are written.</p>
-
-<h2 id="dev-build">Build from source</h2>
-<p>You need Node.js 20 or later. Clone the repo into <code>wp-content/plugins</code>:</p>
-<pre tabindex="0"><code>git clone https://github.com/matthummel-pa/tocguide.git
-cd tocguide
-npm install
-npm run build</code></pre>
-<p>Use <code>npm run start</code> to rebuild as you work. Source is in <code>src/</code>, and compiled files go to <code>build/</code>. The <a href="https://github.com/matthummel-pa/tocguide/blob/main/docs/DEVELOPER_SOP.md">developer guide</a> covers testing and releases.</p>
 
 <h2 id="dev-filters">PHP filter</h2>
 <p>Use <code>tocguide_headings</code> to change the list before it is printed. It receives the headings and the post ID. Each heading has a <code>level</code>, <code>text</code>, and <code>slug</code>.</p>
