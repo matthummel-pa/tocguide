@@ -140,4 +140,4 @@ On the Heading block: **Advanced → Additional CSS class(es)** → `no-toc` (or
 
 ## 10. Getting help
 
-[GitHub Issues](https://github.com/matthummel-pa/tocguide/issues) — include WordPress version, theme, and a screenshot. Policy: [SUPPORT.md](../SUPPORT.md).
+[GitHub Issues](https://github.com/matthummel-pa/tocguide/issues) — include WordPress version, theme, and a screenshot. Policy: [TOCguide support](../SUPPORT.md).
